@@ -35,6 +35,14 @@ Short log of engineering decisions. Add an entry before implementing anything th
 - Decision and rationale: Process lessons (requirement tracking, TDD discipline, evidence, budget, secrets) apply. Technical choices are made fresh for this exercise.
 - Consequences: Subject, embedding model, vector index, GraphRAG implementation, answering model, tokenizer and chunking remain **open** and need approval via a new decision entry each.
 
+### D-004: Subject and document sources
+- Date / Status: 2026-12-19 / Accepted (subject by the student; sources by the student's instruction "no Wikipedia, verify every source's licence")
+- Context: M1a-M1b. The repo is public (D-002), so every stored text must be redistributable. The syllabus reference, Alberts MBoC 7th ed. ch. 17, is copyrighted.
+- Alternatives: (a) Alberts and NCBI Bookshelf books (MBoC 4th ed., Cooper's *The Cell*): copyrighted, free to read only; Bookshelf also blocks automated access with reCAPTCHA, so no licence could be verified. (b) OpenStax Biology 2e, LibreTexts pages under BY-NC / BY-NC-SA, PMC articles without a CC licence: non-commercial or unlicensed, excluded to keep redistribution simple. (c) Wikipedia: excluded by the student. (d) Chosen: LibreTexts pages whose page tag is CC BY or CC BY-SA, and PMC review articles with CC BY 4.0 (checked in the JATS XML and in Europe PMC isOpenAccess).
+- Decision and rationale: Subject = the cell cycle and its biochemical regulation. Collection D01-D08: three open textbook pages (D01-D03) and five peer-reviewed open-access reviews (D04-D08) covering cyclin-CDK control, G1/S, p53-p21-RB, APC/C and the spindle checkpoint, DNA damage, and links to cancer. Mapping to Alberts ch. 17: cell-cycle control system (D01, D02, D05, D07), G1/S and DNA-damage arrest (D04, D05), APC/C and mitotic exit (D06, D07, D08), cancer (D03, D04, D08).
+- Trade-offs: Documents are excerpts (first ~1,500 words, cut at a paragraph boundary, text only). Truncation drops later sections of the reviews. Share-alike (D01, D02) obliges attribution and the same licence for those texts. No Alberts text is used, only its topics.
+- Consequences: `NOTICE.md` carries attribution. Collection hash `data/manifest.json` must be recorded at comparison time (M1e). D01-D03 licence versions and author names come from the source pages, which should be checked before any redistribution outside coursework. Evaluation questions (M1c) are not written yet.
+
 ## Pending decisions (not yet made)
 
-Subject and sources · embedding model (must fit 8 GB RAM, ~7.8 GB free disk) · vector index · GraphRAG implementation (LightRAG suggested, not required) · answering model and OpenRouter budget · tokenizer for the 2,000-token limit · TDD function and its behaviours · chunking and passage ID scheme · project layout and dependency tooling.
+Embedding model (must fit 8 GB RAM, ~7.8 GB free disk) · vector index · GraphRAG implementation (LightRAG suggested, not required) · answering model and OpenRouter budget · tokenizer for the 2,000-token limit · TDD function and its behaviours · chunking and passage ID scheme · project layout and dependency tooling.

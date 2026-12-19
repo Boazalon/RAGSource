@@ -12,7 +12,7 @@ Nothing is marked Verified without evidence. Four tracks are kept apart: **Impl*
 | G1 | GitHub repo (written text says private; see D-002), instructor `dk8827` invited (p.1) | Visibility per D-002; invitation pending or accepted | Not started | Not started | Repo is public per settled decision D-002. Pending invitation for `dk8827` reported in earlier inspection, to re-verify |
 | G2 | Commit and push after meaningful changes (p.1) | Regular pushed history | In progress | Not started | One initial commit only |
 | G3 | Python CLI is sufficient; student plans and builds (p.1) | CLI entry point runs | Not started | Not started | |
-| G4 | Interesting, non-trivial task choice, explained in video (p.1) | Subject justified as useful and challenging | Not started | Not started | Subject not chosen yet |
+| G4 | Interesting, non-trivial task choice, explained in video (p.1) | Subject justified as useful and challenging | In progress | Not started | Subject approved by student: the cell cycle and its biochemical regulation for medical admission exam preparation (syllabus: Alberts, MBoC 7th ed., ch. 17) |
 | G5 | Read about each new tool; one change at a time: run, test, review, commit (p.1) | Student can explain each tool; small commits | In progress | Not started | |
 | G6 | Proper logging with a logging library (p.1) | Timestamps, levels, run/operation context, key stages, timings, errors with exceptions, no secrets, no print-only | Not started | Not started | Logs also shown in video (p.11) |
 | G7 | Budget discipline (p.1) | Balance checked before/after experiments; cheap models; limits on calls/output; enough left for Assignment 4 | Not started | Not started | Course key not present in env; record balances here |
@@ -23,8 +23,8 @@ Nothing is marked Verified without evidence. Four tracks are kept apart: **Impl*
 
 | ID | Requirement (page) | Acceptance criteria | Impl | Verif | Evidence / notes |
 |---|---|---|---|---|---|
-| M1a | Collection: 8-12 short documents saved locally via Exa (p.2) | Texts stored; each has title, source URL, retrieval date, stable doc ID | Not started | Not started | |
-| M1b | Subject with entities recurring across documents and relationships (p.2) | Entities appear in several docs | Not started | Not started | |
+| M1a | Collection: 8-12 short documents saved locally via Exa (p.2) | Texts stored; each has title, source URL, retrieval date, stable doc ID | Implemented | Verified (live, 2026-12-19) | 8 docs D01-D08 in `data/docs/`, `data/manifest.json`, `NOTICE.md`; rebuild with `scripts/build_collection.py`. Exa: 3 search/contents calls, about $0.03 in total. PMC full text came from NCBI E-utilities (free), licences checked per source (D-004). Pending: student review of the collection |
+| M1b | Subject with entities recurring across documents and relationships (p.2) | Entities appear in several docs | Implemented | In progress | Regex count over the saved texts: cyclin and CDK in 8/8 docs, checkpoint 6/8, DNA damage 5/8, cancer 5/8, p53/G1-S/p21/mitosis 4/8, RB/APC-C/Cdc20/E2F 3/8. Relationships still to be checked by reading when questions are drafted |
 | M1c | Eight evaluation questions: 2 direct, 2 multi-document, 2 unclear/conflicting, 2 absent (p.2) | Categories checked against saved documents | Not started | Not started | |
 | M1d | Expected answers saved; supporting passage IDs added after M3; empty list allowed for absent; kept out of indexes and prompts (p.2) | Eval data file; grep confirms expected answers not in index/prompt inputs | Not started | Not started | |
 | M1e | Separate development questions; collection fixed during comparison (p.2) | Dev questions distinct from the eight; collection hash recorded at comparison | Not started | Not started | |
@@ -81,5 +81,5 @@ Nothing is marked Verified without evidence. Four tracks are kept apart: **Impl*
 
 ## E. Open items
 
-- Subject, embedding model, vector index, GraphRAG implementation, answering model, tokenizer: undecided (need approval).
+- Subject approved (cell cycle, D-004); collection D01-D08 awaiting student sign-off. Embedding model, vector index, GraphRAG implementation, answering model, tokenizer: undecided (need approval).
 - Moodle deadline: not in the PDF; student to record here.

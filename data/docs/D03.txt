@@ -1,0 +1,59 @@
+19.5: Disruption of the Cell Cycle Checkpoints Can Cause Cancer
+
+
+
+If a checkpoint fails or if a cell suffers physical damage to chromosomes during cell division, or if it suffers a debilitating somatic mutation in a prior S phase, it may selfdestruct in response to a consequent biochemical anomaly. This is another example of apoptosis. On the other hand, when cells die from external injury, they undergo necrosis, an accidental rather than a programmed death. In the cells shown below, apoptosis or necrosis were chemically induced, followed and identified as apoptotic or necrotic using fluorescent markers (propidium iodide, green; acridine orange, orange).
+
+Only green-fluorescing (apoptotic) cells eventually formed apoptotic bodies. In contrast, necrotic (orange-fluorescing) cells lose their plasma membranes, do not form such ‘bodies’ and will eventually disintegrate. (400x magnification). Differences in ultrastructure between necrosis and apoptosis are also seen in electron micrographs of cone and rod cells (left and right, respectively) below. An asterisk indicates the cytoplasmic swelling characteristic of necrotic cone. White arrows point to nuclei characteristic of apoptosis of in rod cells.
+
+As we’ve noted, cycling cells continue to divide until they attain G0 in the terminally differentiated state. Most terminally differentiated cells are cleared by apoptosis when they reach the end of their effective lives, to be replaced by stem cells. We also noted that accidental signaling can bring cells out of G0, leading to renewed cell proliferation. While these cells are obviously abnormal, they are not detected by apoptotic defense mechanisms. Thus, they undergo uncontrolled cell divisions, becoming cancer cells. Likewise, physically damaged or mutated cells may sometimes escape apoptotic clearance. When they do, they may also become cancer cells. Apoptotic clearance and uncontrolled cancer cell proliferation are compared below
+
+346 Apoptosis (Programmed Cell Death) vs. Necrosis
+
+## A. P53 Protein Mediates Normal Cell Cycle Control
+
+Cancerous growth could result if a normal dividing cell should suffer a somatic mutation that disrupts normal cell cycle control. Think an over-expression of cdk for example. Alternatively, imagine cyclin levels in daughter cells that never drop; such cells would never stop cycling.
+
+Other possibilities include a cell in G0 that is stimulated to begin cycling again by an inappropriate encounter with a hormone or other signal. If undetected, these anomalies can transform cells to cancer cells. The p53 protein (illustrated below) is a DNA-binding, gene-regulatory protein that detects some of these anomalies and enables dividing cells to repair the damage before proceeding through cell cycle check points…, or failing that, will lead to apoptosis of the cell.
+
+Not surprisingly, mutations in the gene for the P53 protein (called TP53 in humans) are associated with many human cancers (pancreatic, lung, renal cell, breast, etc.). As many as half of human cancers are associated with mutated p53 genes. Thus, p53 is one of a class of tumor suppressor proteins. Studies of humans with a condition known as LFS (Li-Fraumeni syndrome) have at least one mutated p53 allele. The mutation leads to a ~100% lifetime risk of cancer, beginning in childhood. In cultured cells, mutagenized p53 genes exhibit key characteristics of cancer cells, including unregulated cell proliferation and suppression of apoptosis.
+
+#### 1. How p53 Works
+
+The p53 protein is normally bound to an active Mdm2 protein. To enable cell cycle checkpoints, p53-Mdm2 must separate and be kept separate to allow p53 time to act. In dividing cells, physical stress or chemical stress such as DNA damage during cell growth can activate an ATM kinase. ATM kinase in turn, phosphorylates Mdm2, causing it to dissociate from p53. The same kinase also phosphorylates another kinase, Chk2, as well as the now ‘free’ p53. ATM kinase-initiated events are further detailed below.
+
+Each of the proteins and enzymes phosphorylated by the ATM kinase has a role in cell cycle checkpoint function and cell cycle arrest while errors are corrected:
+
+- Now separated from Mdm2, Phospho-p53 actively up-regulates several genes, including the p21 gene.
+- The P21 protein binds to cdks; cyclins can’t bind P21-cdks.
+- Active Phospho-Chk2 catalyzes cyclin phosphorylation; phospho-cyclins can’t bind to p21-cdks.
+- The inability of cyclins to bind cdks specifically blocks the cell cycle between the G1 and S, and the G2-to- M phases.
+
+These kinase-mediated events at cell cycle checkpoints are illustrated below.
+
+The cell cycle is remains arrested while the cell attempts to finish essential biochemical activities necessary to correct stress-induced or other physical or chemical aberrations before moving on to the next phase of the cycle. If DNA repairs or other corrections are successful, the cell can progress to the next phase.
+
+If not, proteasomes target the Chk2-cyclin complex for degradation. Likewise, any P53 remaining bound to unphosphorylated Mdm2 is also targeted for proteasome destruction. The result is that any cell unable to correct effects of stress or chemical damage, or to repair DNA damage, is target for apoptosis.
+
+The levels and activity of p53 as well as the other proteins discussed above, control both the amount of p53 protein available to respond to cell cycling anomalies, and the responses themselves. Phosphorylation (activation) of p53 not only leads to a rapid arrest of the cell cycle, but also to the activation of genes encoding proteins required for DNA repair and of proteins required for apoptosis (in the event that repair efforts fail). The interactions of p53 with different proteins leading to alternate cell fates are summarized below.
+
+To sum up, p53 suppresses malignant tumor growth either by
+
+- allowing DNA or other cellular repair before resumption of normal cell cycling, preventing unregulated cell divisions; after repair, p53 and other proteins are inactivated and/or destroyed and the cell cycle can resume.
+- The inability to repair/correct cell cycling problems sets in motion events leading to apoptosis, thereby also blocking tumorigenesis by killing off damaged cells.
+
+It should be clear now why a mutant p53 that reduces or eliminates p21 protein production or blocks essential DNA repair protein production, will allow damaged cells to enter S and keep them replicating and dividing, transforming such them into cancer cells. In an interesting twist, it seems that compared to humans, few whales or elephants die from cancer, despite having thousands of times more cells than humans. The reason seems to be that, at least for elephants, they have as many as 20 copies (40 alleles) of their p53 genes! Thus a mutation in one allele of one of them may have little effect, while the tumor-repressing effects of the remaining p53 genes prevails. Read about this recent research at Whales and Elephants Don't Get Cancer!
+
+#### 2. The Centrality of p53 Action in Cell Cycle Regulation
+
+Because of its multiple roles in regulating and promoting DNA repair, and in controlling cell cycle checkpoints, p53 has been called “ the Guardian of the Genome”! Here is further evidence of this central role.
+
+###### a) 'Oncogenic Viruses'
+
+Cancer causing viruses include Human Papilloma Virus (HPV), Epstein Barr Virus (EBV), human immunodeficiency virus (HIV), Hepatitis B and C viruses (HBV, HCV), Human herpes virus 8 (HHV-8) and simian virus 40 (SV40).
+
+There is a demonstrated link between SV40, p53 and cancer. SV40 is a viral contaminant of polio vaccines that were used in the 1960s. The virus is tumorigenic in mammals, though an association of SV40 and cancer in humans is unproven. In infected cells, SV40 DNA enters the nucleus where it can integrate into the host cell genome. SV40 infections are usually latent, (i.e., they cause no harm). However, activation can lead to cellular transformation and the growth of malignant sarcomas in muscles as well as tumors in other organs. The RNA polymerase II in infected cells transcribes the SV40 genes, producing proteins that replicate and encapsulate the viral DNA in a membrane to make new viral particles. However, the relatively small SV40 genome does not encode all of the enzymes and factors need for viral DNA replication. The infected cells themselves provide these factors, producing them only during the S phase. At that time, the SV40 large T antigen (made soon after infection) enters the host cell nucleus where it regulates transcription of genes essential to viral replication and viral particle formation. The large T antigen also binds to p53, interfering with transcription of proteins whose genes are regulated by p53. Unable to exercise checkpoint functions, the host cell divides uncontrollably, forming cancerous tumors. Deregulation of the cell cycle by large T antigen ensures progress to the S phase and unregulated co-replication of viral and host cell DNA.
+
+###### b) p53 and Signal Transduction
+
+Stress can activate signal transduction pathways. For example, mutations affecting the MAPK (MAP kinase) signaling pathway can lead to tumorigenesis. This can be explained by the observation that when activated, the MAPK pathway leads to amplified production of a kinase that phosphorylates p53. Active phospho-p53 in turn augments activation of the MAPK signal transduction pathway. You may recall that MAPK signal transduction typically ends with a mitogenic response.
