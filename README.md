@@ -28,3 +28,12 @@ HF_HUB_OFFLINE=1 uv run python -m ragsource            # choose rag or graph, th
 ```
 
 GraphRAG needs `index/graph.json` (built once with `uv run python -m scripts.build_graph --full`, which calls the paid model; or rebuilt offline from the saved evidence with `--merge-only`). Inside a session: `/method` switches method, `/graph <entity>` shows a graph node with its relationships, quotes and source passages, `/passage <ID>` shows a stored passage, `exit` quits. Offline checks of the graph: `uv run python -m scripts.verify_graph` and `HF_HUB_OFFLINE=1 uv run python -m scripts.check_graph_retrieval`.
+
+## Evaluation (protocol frozen in `eval/protocol.json`)
+
+```
+uv run python -m scripts.run_eval --dev DQ3 --method graph --tracer local   # one development question, at most 2 model requests and $0.02
+uv run python -m scripts.run_eval --measured --approved-by-student          # the 16 measured runs; not run yet
+```
+
+Both modes first compare the live pipeline with the frozen protocol and stop on any difference. The measured mode needs the student's explicit approval. Langfuse (`--tracer langfuse`) needs keys in `.env` and the `langfuse` package (see D-016).
