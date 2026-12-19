@@ -1,7 +1,7 @@
 {
   "purpose": "final evaluation (8 questions)",
   "collection_sha256": "1e5023a600dc8e7016d141618139294f34609172e43f22c22b7b8ddad73f9aa4",
-  "status": "draft: scoring and model settings not frozen yet",
+  "status": "frozen: scoring, model settings and limits are fixed in eval/protocol.json (D-016)",
   "questions": [
     {
       "id": "EQ1",

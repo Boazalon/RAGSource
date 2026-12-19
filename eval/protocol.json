@@ -1,0 +1,127 @@
+{
+ "protocol_id": "eval-protocol-v1",
+ "status": "frozen",
+ "frozen_on": "2026-12-19",
+ "note": "Any change to a value below creates a new protocol_id; measured runs refuse to start when the live pipeline differs from this file (ragsource/evaluation.py, check_protocol).",
+ "collection_sha256": "1e5023a600dc8e7016d141618139294f34609172e43f22c22b7b8ddad73f9aa4",
+ "questions": {
+  "file": "eval/eval_questions.json",
+  "sha256": "8cedf943f7a316eea34db6d5591961076e1b9336e1599b6028921f0395303022",
+  "ids": [
+   "EQ1",
+   "EQ2",
+   "EQ3",
+   "EQ4",
+   "EQ5",
+   "EQ6",
+   "EQ7",
+   "EQ8"
+  ],
+  "fields_given_to_the_runner": [
+   "id",
+   "category",
+   "question"
+  ]
+ },
+ "methods": [
+  "rag",
+  "graph"
+ ],
+ "order": "for each question in file order: rag, then graph; sequential, one process, no concurrency",
+ "answering": {
+  "model": "google/gemma-4-31b-it",
+  "temperature": 0,
+  "max_tokens": 500,
+  "seed": null,
+  "response_format": "json_object",
+  "timeout_seconds": 60,
+  "max_http_retries": 2,
+  "max_format_reasks": 1,
+  "instructions_sha256": "7aaa7a126dcfc9fbf02675a9df77d3791651ec2fb8d21a7a7623bbd2338795fd",
+  "messages_per_call": "exactly [system, user]; no conversation history, no examples, no previous answers"
+ },
+ "evidence": {
+  "limit_tokens": 2000,
+  "counted_text": "the evidence block exactly as sent (IDs, passage texts, graph labels)",
+  "excluded_from_limit": "fixed answer instructions and the question",
+  "tokenizer": "google/gemma-4-31B-it, revision 842da3794eaa0b77d5f08bae87a17459d91ff475 (same for both methods)",
+  "candidates_per_question": 30
+ },
+ "graph": {
+  "relation_weight": 0.3,
+  "max_edges": 12,
+  "max_relations_per_passage": 3,
+  "semantic_k": 3,
+  "semantic_threshold": 0.5,
+  "min_form_chars": 2,
+  "graph_sha256": "c93b245ada40704d23ee15d14a7eb9174248ce72fe6e8c3c12a56e9f0f20409d",
+  "extraction_prompt_sha256": "d01f2d06d7e33d404ebe79855366888c0d9ab6613f03b4e212233ade57655ad2"
+ },
+ "isolation": {
+  "conversation_history": "none; every question is a fresh request",
+  "answer_and_query_caches": "none in the application (no memoisation of retrieval, evidence or model answers); the provider's own prompt caching cannot be switched off from the client and is not measured",
+  "indexes": "saved vector index and saved graph are loaded, not rebuilt (build cost is recorded separately)",
+  "expected_answers": "never read by the runner or placed in any prompt; they are loaded only by scripts/upload_dataset.py and by the judging step"
+ },
+ "budget": {
+  "price_usd_per_token": {
+   "prompt": 2e-07,
+   "completion": 4e-07,
+   "source": "OpenRouter model list, read 2026-12-19"
+  },
+  "worst_case_call": {
+   "prompt_tokens": 3200,
+   "completion_tokens": 500
+  },
+  "dev_trace": {
+   "max_model_requests": 2,
+   "max_usd": 0.02
+  },
+  "measured_run": {
+   "max_model_requests": 48,
+   "max_usd": 0.03,
+   "max_complete_runs": 2
+  },
+  "counting": "every HTTP request to the model counts, retries and format re-asks included; the run stops with outcome budget_stopped when a cap would be exceeded"
+ },
+ "records": {
+  "per_run": [
+   "outcome",
+   "status",
+   "answer",
+   "citations",
+   "evidence_ids",
+   "evidence_tokens",
+   "prompt_tokens",
+   "completion_tokens",
+   "http_requests",
+   "elapsed_seconds",
+   "estimated_cost_usd",
+   "error"
+  ],
+  "failed_runs": "kept in the results with the error, status code, attempts and elapsed time; never dropped or silently re-run",
+  "unavailable": "a value that could not be measured is null, never 0",
+  "timing": "elapsed_seconds covers the whole question: retrieval, evidence building, every model call and citation checking; indexing and graph-build time are recorded separately"
+ },
+ "judgments": {
+  "judged_by": "the student, reading the cited passages (proposed interpretation, D-016)",
+  "answer_correctness": {
+   "values": [
+    "correct",
+    "partly_correct",
+    "incorrect"
+   ],
+   "rule": "compared with the expected answer; for absent questions a correct answer says the documents do not contain it; for conflicting questions a correct answer reports the disagreement"
+  },
+  "citation_support": {
+   "values": [
+    "supported",
+    "partly_supported",
+    "unsupported",
+    "not_applicable"
+   ],
+   "rule": "judged separately from correctness, by reading the passages actually cited: do they state what the answer claims? not_applicable only for a not_in_documents answer with no citations"
+  },
+  "separate": "the two judgments are recorded independently; a correct answer may be unsupported and a supported answer may be incorrect"
+ }
+}

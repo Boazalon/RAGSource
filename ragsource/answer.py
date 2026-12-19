@@ -72,6 +72,8 @@ class AnswerResult:
     used_relations: list = field(default_factory=list)  # graph relations shown to the model (GraphRAG only)
     graph_trace: dict = field(default_factory=dict)  # how the graph influenced retrieval (GraphRAG only)
     raw_output: str = field(default="", repr=False)
+    evidence_ids: list = field(default_factory=list)  # IDs of the passages actually sent, in the order sent
+    evidence_text: str = field(default="", repr=False)  # the exact evidence block sent (what a trace must show)
 
 
 def build_messages(question, evidence_text):
@@ -123,7 +125,8 @@ def answer_question(question, retrieve, llm, count_tokens, tokenizer_label, evid
                   tokenizer=tokenizer_label, model=response.model, prompt_tokens=prompt_tokens,
                   completion_tokens=completion_tokens, model_calls=calls,
                   elapsed_seconds=time.perf_counter() - started, raw_output=response.text,
-                  used_relations=used_relations)
+                  used_relations=used_relations, evidence_ids=[item["id"] for item in evidence.items],
+                  evidence_text=evidence.text)
     if parsed is None:
         return AnswerResult(status="failed", answer="", citations=[], unknown_ids=[], verified=False,
                             note=f"UNVERIFIED: no valid JSON from the model ({error})", **common)
