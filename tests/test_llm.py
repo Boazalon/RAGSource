@@ -106,5 +106,58 @@ class OpenRouterClientTests(unittest.TestCase):
                 os.environ["OPENROUTER_API_KEY"] = old
 
 
+class QuestionRequestCapTests(unittest.TestCase):
+    """At most 3 API requests per interactive question, whatever mix of retries and JSON re-asks occurs."""
+
+    def setUp(self):
+        import json as _json
+        self.json = _json
+        self.sent = []
+
+    def client(self, replies):
+        from ragsource.llm import OpenRouterClient, RequestCap
+
+        def inner(url, headers, body, timeout):
+            self.sent.append(body)
+            return replies.pop(0)
+
+        self.cap = RequestCap(3, inner)
+        return OpenRouterClient(api_key="k", model="m", max_retries=2, sleep=lambda s: None, transport=self.cap)
+
+    def reply(self, content):
+        body = self.json.dumps({"model": "m", "choices": [{"message": {"content": content}}],
+                                "usage": {"prompt_tokens": 10, "completion_tokens": 2}}).encode()
+        return 200, body, {}
+
+    def ask(self, llm):
+        from ragsource.answer import answer_question
+        passages = [{"id": "D01-P1", "text": "p21 inhibits Cdk.", "source_url": "u"}]
+        return answer_question("q?", lambda q: passages, llm, lambda t: len(t.split()), "words")
+
+    def test_retries_and_the_json_reask_share_one_cap_of_three(self):
+        from ragsource.llm import RequestCapExceeded
+        llm = self.client([(429, b"x", {}), (429, b"x", {}), self.reply("not json"), self.reply('{"status":"answered","answer":"a","cited_ids":[]}')])
+        with self.assertRaises(RequestCapExceeded):
+            self.ask(llm)
+        self.assertEqual(3, len(self.sent))  # the fourth request was never sent
+
+    def test_a_clean_answer_uses_one_request_and_reset_gives_the_next_question_a_fresh_allowance(self):
+        good = '{"status":"answered","answer":"a","cited_ids":["D01-P1"]}'
+        llm = self.client([self.reply(good), self.reply(good)])
+        self.assertTrue(self.ask(llm).verified)
+        self.assertEqual(1, self.cap.count)
+        self.cap.reset()
+        self.assertTrue(self.ask(llm).verified)
+        self.assertEqual(2, len(self.sent))
+
+    def test_key_stages_of_a_question_are_logged_with_durations(self):
+        llm = self.client([self.reply('{"status":"answered","answer":"a","cited_ids":["D01-P1"]}')])
+        with self.assertLogs("ragsource.answer", level="INFO") as logged:
+            self.ask(llm)
+        text = "\n".join(logged.output)
+        for expected in ("question received", "retrieval done", "in 0.", "evidence:", "query complete", "elapsed="):
+            self.assertIn(expected, text)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -50,6 +50,31 @@ def _retry_after(headers):
     return int(value) if value.strip().isdigit() else None
 
 
+class RequestCapExceeded(RuntimeError):
+    """The per-question cap on HTTP requests was reached; nothing was sent."""
+
+
+class RequestCap:
+    """Transport wrapper that allows at most ``max_requests`` HTTP requests between two ``reset()`` calls.
+
+    Every request counts, including retries after 429/5xx and the re-ask after invalid JSON, because
+    the client's retries happen inside the transport calls. The cap is checked before sending.
+    """
+
+    def __init__(self, max_requests, inner=urllib_transport):
+        self.max_requests, self._inner, self.count = max_requests, inner, 0
+
+    def reset(self):
+        self.count = 0
+
+    def __call__(self, url, headers, body, timeout):
+        if self.count >= self.max_requests:
+            log.warning("request cap reached: %d of %d requests already sent for this question", self.count, self.max_requests)
+            raise RequestCapExceeded(f"request cap of {self.max_requests} per question reached; no further request was sent")
+        self.count += 1
+        return self._inner(url, headers, body, timeout)
+
+
 class OpenRouterClient:
     def __init__(self, api_key=None, model=DEFAULT_MODEL, timeout=60, max_retries=2, max_wait=30,
                  transport=urllib_transport, sleep=time.sleep, url=BASE_URL):

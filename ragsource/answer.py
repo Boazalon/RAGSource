@@ -98,7 +98,10 @@ def answer_question(question, retrieve, llm, count_tokens, tokenizer_label, evid
     started = time.perf_counter()
     say = progress or (lambda message: None)
     say("retrieving passages")
+    log.info("question received (%d characters): %s", len(question), question[:200])
+    retrieval_started = time.perf_counter()
     ranked = retrieve(question)
+    log.info("retrieval done: %d candidates in %.3fs", len(ranked), time.perf_counter() - retrieval_started)
     evidence = build_evidence(ranked, count_tokens, evidence_limit)
     say(f"evidence: {len(evidence.items)} passages, {evidence.tokens}/{evidence.limit} tokens")
     log.info("evidence: %d passages, %d/%d tokens (%s), skipped=%d", len(evidence.items), evidence.tokens,
@@ -128,10 +131,14 @@ def answer_question(question, retrieve, llm, count_tokens, tokenizer_label, evid
                   used_relations=used_relations, evidence_ids=[item["id"] for item in evidence.items],
                   evidence_text=evidence.text)
     if parsed is None:
+        log.error("answer failed: no valid JSON after %d call(s): %s; elapsed %.2fs", calls, error, common["elapsed_seconds"])
         return AnswerResult(status="failed", answer="", citations=[], unknown_ids=[], verified=False,
                             note=f"UNVERIFIED: no valid JSON from the model ({error})", **common)
     say("checking citations")
     resolved = resolve_citations(parsed.cited_ids, evidence.items)
     verified, note = _verdict(parsed, resolved)
+    log.info("query complete: status=%s verified=%s cited=%s unknown=%s model_calls=%d prompt_tokens=%d completion_tokens=%d "
+             "elapsed=%.2fs", parsed.status, verified, [c.passage_id for c in resolved.citations], resolved.unknown_ids, calls,
+             prompt_tokens, completion_tokens, common["elapsed_seconds"])
     return AnswerResult(status=parsed.status, answer=parsed.answer, citations=resolved.citations,
                         unknown_ids=resolved.unknown_ids, verified=verified, note=note, **common)

@@ -5,15 +5,17 @@ import os
 import sys
 import time
 import uuid
+from contextlib import contextmanager
 from pathlib import Path
 
-from ragsource.llm import LLMError
+from ragsource.llm import LLMError, RequestCap
 
 log = logging.getLogger("ragsource.cli")
 ROOT = Path(__file__).resolve().parent.parent
 TEST_COMMAND = "uv run python -m unittest discover -s tests -t . -v"
 EXIT_WORDS = {"exit", "quit", "q", "/exit"}
 METHODS = {"rag": "ordinary RAG", "graph": "GraphRAG"}
+QUESTION_REQUEST_CAP = 3  # API requests per interactive question, retries and JSON re-asks included
 
 
 class Session:
@@ -99,10 +101,11 @@ class Session:
                 self.command(line)
                 continue
             engine, _info = self.engines[self.method]
+            log.info("session question method=%s", self.method)
             try:
                 self.show(engine(line, lambda message: self.write(f"  ... {message}")))
             except (LLMError, RuntimeError) as error:
-                log.error("question failed: %s", error)
+                log.exception("question failed (%s): %s", type(error).__name__, error)
                 self.write(f"The model call failed: {error}\nNo answer was produced. You can ask again or exit.")
         self.write("Bye.")
 
@@ -113,6 +116,19 @@ def setup_logging(run_id):
     handler.setFormatter(logging.Formatter(f"%(asctime)s %(levelname)s run={run_id} %(name)s %(message)s"))
     logging.getLogger().addHandler(handler)
     logging.getLogger().setLevel(logging.INFO)
+
+
+@contextmanager
+def stage(name):
+    """Log the start, the duration and any failure of one start-up stage."""
+    started = time.perf_counter()
+    log.info("stage start: %s", name)
+    try:
+        yield
+    except Exception:
+        log.exception("stage failed: %s after %.2fs", name, time.perf_counter() - started)
+        raise
+    log.info("stage done: %s in %.2fs", name, time.perf_counter() - started)
 
 
 def build_engines():
@@ -136,14 +152,20 @@ def build_engines():
     from ragsource.tokens import (GEMMA_LABEL, MODEL_NAME, MODEL_REVISION, TOKENIZER_LABEL,
                                   load_counter, load_gemma_counter)
 
-    documents, sha = load_collection()
-    embedder = MiniLMEmbedder()
-    index, reused = load_or_build(ROOT / "index", documents, sha, embedder, load_counter(), MODEL_NAME,
-                                  MODEL_REVISION, TOKENIZER_LABEL, 200)
-    llm = OpenRouterClient()
-    retrieve, count = make_retriever(index, embedder, k=30), load_gemma_counter()
+    with stage("load collection"):
+        documents, sha = load_collection()
+    with stage("load embedding model"):
+        embedder = MiniLMEmbedder()
+    with stage("load or build vector index"):
+        index, reused = load_or_build(ROOT / "index", documents, sha, embedder, load_counter(), MODEL_NAME,
+                                      MODEL_REVISION, TOKENIZER_LABEL, 200)
+    cap = RequestCap(QUESTION_REQUEST_CAP)
+    llm = OpenRouterClient(transport=cap)
+    with stage("load Gemma tokenizer"):
+        retrieve, count = make_retriever(index, embedder, k=30), load_gemma_counter()
 
     def rag_engine(question, progress):
+        cap.reset()
         return answer_question(question, retrieve, llm, count, GEMMA_LABEL, progress=progress)
 
     engines = {"rag": (rag_engine, {"model": llm.model, "index_reused": reused})}
@@ -151,12 +173,14 @@ def build_engines():
     engines["rag"][1]["passage"] = lambda pid: show_passage(passages, pid)
     unavailable = {}
     try:
-        graph = load_graph(ROOT / "index" / "graph.json",
-                           {"collection_sha256": sha, "model": "google/gemma-4-31b-it",
-                            "prompt_sha256": prompt_sha256(INSTRUCTIONS)})
-        retriever = GraphRetriever(index, graph, embedder, k=30)
+        with stage("load graph"):
+            graph = load_graph(ROOT / "index" / "graph.json",
+                               {"collection_sha256": sha, "model": "google/gemma-4-31b-it",
+                                "prompt_sha256": prompt_sha256(INSTRUCTIONS)})
+            retriever = GraphRetriever(index, graph, embedder, k=30)
 
         def graph_engine(question, progress):
+            cap.reset()
             result = answer_question(question, retriever, llm, count, GEMMA_LABEL, progress=progress)
             return replace(result, graph_trace=retriever.last_trace)
 
