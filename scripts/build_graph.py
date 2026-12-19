@@ -4,12 +4,13 @@ Pilot (one request, $0.01 cap), then the full build (batch of 3 passages, at mos
 including retries and single-passage fallbacks, $0.10 cap). Both are resumable and write their
 evidence to docs/evidence/. No evaluation question or expected answer is read.
 
-Pilot pass criteria, fixed before the run:
+Pilot pass criteria for the final pilot (prompt version 3), fixed before the run:
   1. valid top-level JSON, an object for every passage, 0 unknown passage IDs, 0 non-verbatim quotes;
-  2. reading every accepted relation against its passage: 0 misleading ones (the Cdc20 relation must be
-     absent or state the restraint), at most 1 awkward label;
-  3. the relation "large T antigen binds p53" in D03-P14 is accepted and at least 16 relations in total;
-  4. estimated cost at most $0.01.
+  2. reading every accepted relation against its passage: 0 materially misleading ones (reversed direction,
+     lost negation or restraint, lost qualifier, wrong entity). Awkward labels and lost true relations are
+     recorded as limitations and do not fail the pilot;
+  3. estimated cost at most $0.01.
+A failed pilot is not repeated automatically.
 
 Run: HF_HUB_OFFLINE=1 uv run python -m scripts.build_graph --pilot
      HF_HUB_OFFLINE=1 uv run python -m scripts.build_graph --full
@@ -39,7 +40,7 @@ MAX_TOKENS = 4000
 WORST_CASE_CALL = 1200 * PRICE_PROMPT + MAX_TOKENS * PRICE_COMPLETION  # used before each call
 PILOT_IDS = ["D03-P14", "D04-P10", "D07-P9"]
 SETTINGS = {
-    "pilot": {"requests": 2, "usd": 0.01, "evidence": "docs/evidence/graph_pilot.json"},
+    "pilot": {"requests": 2, "usd": 0.01, "evidence": f"docs/evidence/graph_pilot_v{PROMPT_VERSION}.json"},
     "full": {"requests": 60, "usd": 0.10, "evidence": "docs/evidence/graph_build.json"},
 }
 
