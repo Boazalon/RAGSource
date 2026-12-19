@@ -12,6 +12,7 @@
           "section": "Regulation at Internal Checkpoints",
           "quote": "These checkpoints occur near the end of G1, at the G2/M transition, and during metaphase.",
           "role": "required",
+          "distinguishing_terms": [],
           "passage_ids": []
         }
       ]
@@ -26,6 +27,7 @@
           "section": "A. P53 Protein Mediates Normal Cell Cycle Control",
           "quote": "The mutation leads to a ~100% lifetime risk of cancer, beginning in childhood.",
           "role": "required",
+          "distinguishing_terms": [],
           "passage_ids": []
         }
       ]
@@ -40,6 +42,9 @@
           "section": "a) 'Oncogenic Viruses'",
           "quote": "The large T antigen also binds to p53, interfering with transcription of proteins whose genes are regulated by p53.",
           "role": "required",
+          "distinguishing_terms": [
+            "polio"
+          ],
           "passage_ids": []
         },
         {
@@ -47,6 +52,9 @@
           "section": "Open Questions",
           "quote": "Oncoproteins from small DNA tumor viruses such as adenovirus E1A protein, simian virus SV40 large tumor antigen, and human papillomavirus HPV E7 protein disrupt the interaction of RB with the E2F transcription factor family",
           "role": "required",
+          "distinguishing_terms": [
+            "E2F"
+          ],
           "passage_ids": []
         }
       ]
@@ -54,20 +62,26 @@
     {
       "id": "DQ4",
       "category": "multi_document",
-      "expected_answer": "APC/C-Cdc20 targets securin and cyclin B (D07; D08 also lists mitotic cyclins A and B and kinases such as Aurora A/B and Plk1). Securin inhibits separase, the protease that cleaves the bridge holding sister chromatids together, so its degradation permits anaphase onset. D06 identifies securin as the first non-cyclin APC/C substrate.",
+      "expected_answer": "The catalytic module consists of Apc11 (the RING domain subunit) and Apc2 (the cullin subunit) (D06). The Mitotic Checkpoint Complex (MCC), made of Mad2, BubR1-Bub3 and Cdc20, inhibits APC/C-Cdc20 activation until bipolar attachment (D07).",
       "supporting": [
         {
           "doc_id": "D06",
-          "section": "Introduction",
-          "quote": "securin/Cut2/Pds1 was identified as the first non-cyclin APC/C substrate required for sister chromatid separation",
+          "section": "Structure and mechanisms of the APC/C",
+          "quote": "The catalytic module consists of Apc11, the RING domain subunit and Apc2, the cullin subunit.",
           "role": "required",
+          "distinguishing_terms": [
+            "Apc11"
+          ],
           "passage_ids": []
         },
         {
           "doc_id": "D07",
-          "section": "Progression through mitosis: a cycle of Cdk1 activation/inactivation",
-          "quote": "APC/C Cdc20 also promotes the degradation of securin, an inhibitor of separase",
+          "section": "Mps1 and the SAC, in brief",
+          "quote": "The SAC inhibits APC/C Cdc20 activation by forming a diffusible Mitotic Checkpoint Complex (MCC)",
           "role": "required",
+          "distinguishing_terms": [
+            "Mad2"
+          ],
           "passage_ids": []
         }
       ]
@@ -82,6 +96,7 @@
           "section": "The G1 Checkpoint",
           "quote": "also called the restriction point (in yeast)",
           "role": "required",
+          "distinguishing_terms": [],
           "passage_ids": []
         },
         {
@@ -89,6 +104,7 @@
           "section": "Key Terms",
           "quote": "a point in the animal cell cycle at which the cell becomes “committed” to the cell cycle",
           "role": "required",
+          "distinguishing_terms": [],
           "passage_ids": []
         },
         {
@@ -96,6 +112,7 @@
           "section": "MODELS FOR S PHASE COMMITMENT",
           "quote": "The concept of an S phase commitment point (the restriction point) was first reported in 1974",
           "role": "corroborating",
+          "distinguishing_terms": [],
           "passage_ids": []
         }
       ]
@@ -110,6 +127,7 @@
           "section": "Positive Regulation of the Cell Cycle",
           "quote": "The levels of the four cyclin proteins fluctuate throughout the cell cycle in a predictable pattern.",
           "role": "required",
+          "distinguishing_terms": [],
           "passage_ids": []
         },
         {
@@ -117,6 +135,7 @@
           "section": "INTRODUCTION",
           "quote": "The three D-type cyclins, cyclin D1–3, associate with CDK4 and 6",
           "role": "required",
+          "distinguishing_terms": [],
           "passage_ids": []
         }
       ]

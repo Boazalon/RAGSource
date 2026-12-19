@@ -12,6 +12,7 @@
           "section": "Negative Regulation of the Cell Cycle",
           "quote": "As p53 levels rise, the production of p21 is triggered. p21 enforces the halt in the cycle dictated by p53 by binding to and inhibiting the activity of the Cdk/cyclin complexes.",
           "role": "required",
+          "distinguishing_terms": [],
           "passage_ids": []
         },
         {
@@ -19,6 +20,7 @@
           "section": "Abstract",
           "quote": "The release from repression can be prevented by the cyclin-dependent kinase inhibitor p21/CDKN1A.",
           "role": "corroborating",
+          "distinguishing_terms": [],
           "passage_ids": []
         }
       ]
@@ -33,6 +35,7 @@
           "section": "Mps1 and the SAC, in brief",
           "quote": "composed of the proteins Mad2, Bub3, BubR1, and Cdc20 itself",
           "role": "required",
+          "distinguishing_terms": [],
           "passage_ids": []
         },
         {
@@ -40,6 +43,7 @@
           "section": "The Role of Cdh1 and Cdc20 in Cell Cycle Regulation",
           "quote": "The MCC is composed of Mad2, BubR1, Bub3, and the APC/C-co-activator Cdc20",
           "role": "corroborating",
+          "distinguishing_terms": [],
           "passage_ids": []
         }
       ]
@@ -47,13 +51,17 @@
     {
       "id": "EQ3",
       "category": "multi_document",
-      "expected_answer": "DNA damage (reactive oxygen species, single and double strand breaks) activates ATM-p53 signalling, and p53 drives expression of the CDK inhibitor CDKN1A (p21), which represses S phase entry. High p21 results in RB-E2F complex formation and downregulation of many cell cycle genes, so the G1/S transition is blocked. RB bound to E2F blocks production of the proteins needed for G1/S.",
+      "expected_answer": "Reactive oxygen species, single strand breaks and double strand breaks activate ATM-p53 signalling, which represses S phase entry through p53-dependent expression of the CDK inhibitor CDKN1A (p21) (D05). High p21 then results in RB-E2F complex formation and downregulation of many cell cycle genes; the DREAM repressor complex can replace RB-E2F at E2F sites and also act through CHR sites, so repression is carried by both RB-E2F and DREAM (D04).",
       "supporting": [
         {
           "doc_id": "D05",
           "section": "INTRODUCTION",
           "quote": "ROS, SSBs and DSBs activate ataxia-telangiectasia mutated (ATM)-p53 signalling, repressing S phase entry through p53-dependent expression of the CDK inhibitor CDKN1A (which encodes p21)",
           "role": "required",
+          "distinguishing_terms": [
+            "ATM",
+            "SSBs"
+          ],
           "passage_ids": []
         },
         {
@@ -61,6 +69,19 @@
           "section": "Abstract",
           "quote": "High levels of p21 then result in RB-E2F complex formation and downregulation of a large number of cell cycle genes.",
           "role": "required",
+          "distinguishing_terms": [
+            "DREAM"
+          ],
+          "passage_ids": []
+        },
+        {
+          "doc_id": "D04",
+          "section": "Abstract",
+          "quote": "Mechanistically this can be explained by replacing RB-E2F complexes with the DREAM transcriptional repressor complex at E2F sites in target promoters.",
+          "role": "required",
+          "distinguishing_terms": [
+            "DREAM"
+          ],
           "passage_ids": []
         },
         {
@@ -68,6 +89,7 @@
           "section": "Negative Regulation of the Cell Cycle",
           "quote": "When Rb is bound to E2F, production of proteins necessary for the G1/S transition is blocked.",
           "role": "corroborating",
+          "distinguishing_terms": [],
           "passage_ids": []
         }
       ]
@@ -75,20 +97,16 @@
     {
       "id": "EQ4",
       "category": "multi_document",
-      "expected_answer": "The SAC inhibits APC/C-Cdc20 (through the MCC) until all chromosomes are bipolarly attached. Once it is released, APC/C-Cdc20 ubiquitylates securin (freeing separase to cleave the cohesion between sister chromatids) and cyclin B, so its degradation inactivates Cdk1. After Cdk1 inactivation, the coactivator Cdh1 binds and activates the APC/C (late mitosis and early G1).",
+      "expected_answer": "The SAC is not reactivated at anaphase onset because loss of chromatid cohesion lowers kinetochore tension, which would otherwise activate the SAC, but Cdk1 activity, which the SAC needs, falls at the same time: anaphase onset is coupled to degradation of cyclin B (D07). After Cdk1 inactivation the coactivator Cdh1 binds and activates the APC/C (D08).",
       "supporting": [
         {
           "doc_id": "D07",
-          "section": "Progression through mitosis: a cycle of Cdk1 activation/inactivation",
-          "quote": "final APC/C Cdc20 activation is under the control of the SAC, which inhibits APC/C Cdc20 until bipolar attachment of all replicated chromosomes",
+          "section": "Cdk1 and the SAC",
+          "quote": "This was shown to be due to the concomitant reduction of Cdk1 because of the mentioned coupling of anaphase onset with degradation of cyclin B",
           "role": "required",
-          "passage_ids": []
-        },
-        {
-          "doc_id": "D07",
-          "section": "Progression through mitosis: a cycle of Cdk1 activation/inactivation",
-          "quote": "Inactivation of Cdk1 at the end of mitosis instead depends on the ubiquitin-dependent degradation of cyclin B",
-          "role": "required",
+          "distinguishing_terms": [
+            "reactivated"
+          ],
           "passage_ids": []
         },
         {
@@ -96,6 +114,9 @@
           "section": "The Role of Cdh1 and Cdc20 in Cell Cycle Regulation",
           "quote": "After Cdk1-inactivation, the second regulator Cdh1 is able to bind and activate the APC/C.",
           "role": "required",
+          "distinguishing_terms": [
+            "Cdh1"
+          ],
           "passage_ids": []
         }
       ]
@@ -110,6 +131,7 @@
           "section": "Structure and mechanisms of the APC/C",
           "quote": "consists of 14 mostly highly conserved subunits",
           "role": "required",
+          "distinguishing_terms": [],
           "passage_ids": []
         },
         {
@@ -117,6 +139,7 @@
           "section": "The Role of Cdh1 and Cdc20 in Cell Cycle Regulation",
           "quote": "It consists of 13 subunits",
           "role": "required",
+          "distinguishing_terms": [],
           "passage_ids": []
         }
       ]
@@ -131,6 +154,7 @@
           "section": "MODELS FOR S PHASE COMMITMENT",
           "quote": "cumulative phosphorylation of Rb (hypophosphorylation), by cyclin D-CDK4/6 in early G1 phase, partially inhibits Rb and proportionally increases the activity of E2F",
           "role": "required",
+          "distinguishing_terms": [],
           "passage_ids": []
         },
         {
@@ -138,6 +162,7 @@
           "section": "MODELS FOR S PHASE COMMITMENT",
           "quote": "This mono-phosphorylation did not result in partial inactivation of Rb, nor promote E2F activity",
           "role": "required",
+          "distinguishing_terms": [],
           "passage_ids": []
         },
         {
@@ -145,6 +170,7 @@
           "section": "MODELS FOR S PHASE COMMITMENT",
           "quote": "hyperphosphorylation of Rb by cyclin E-CDK2 in late G1 phase inactivates Rb to allow full E2F activity and S phase entry",
           "role": "required",
+          "distinguishing_terms": [],
           "passage_ids": []
         }
       ]
@@ -158,7 +184,7 @@
     {
       "id": "EQ8",
       "category": "absent",
-      "expected_answer": "Not answerable from the collection: no document names a CDK4/6 inhibitor drug or any dose. A correct response says so (D04 mentions breast cancer and D05 mentions CDK4/6, but neither names a drug).",
+      "expected_answer": "Not answerable from the collection: D06 says the cryo-EM studies were high-resolution but no document gives a numerical resolution. A correct response says so rather than quoting a value.",
       "supporting": []
     }
   ]

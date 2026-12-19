@@ -1,7 +1,8 @@
 """Offline consistency checks for the evaluation data (M1c-M1e). No network, no LLM.
 
 Run:  python3 scripts/check_eval_data.py
-Checks structure, categories, collection hash, that every quoted passage occurs
+Checks structure, categories, collection hash, that multi-document questions need
+terms found in only one of their required documents, that every quoted passage occurs
 exactly once in its section of the saved document, and that expected answers
 stay out of the question files and the document texts.
 """
@@ -78,6 +79,20 @@ for name, expect_n in (("eval", 8), ("dev", 8)):
             err(f"{q['id']}: multi_document needs required passages from 2+ documents")
         if q["category"] == "unclear_or_conflicting" and len(req) < 2:
             err(f"{q['id']}: conflicting question needs 2+ required passages")
+        if q["category"] == "multi_document":
+            # Each required passage must bring a term found in its own document but in none of the
+            # other required documents, so no single document can supply the whole answer.
+            req_docs = {s["doc_id"] for s in req}
+            for s in req:
+                terms = s.get("distinguishing_terms", [])
+                if not terms:
+                    err(f"{q['id']}: required passage in {s['doc_id']} has no distinguishing_terms")
+                for term in terms:
+                    if term not in docs[s["doc_id"]][0]:
+                        err(f"{q['id']}: term '{term}' not in {s['doc_id']}")
+                    for other in req_docs - {s["doc_id"]}:
+                        if term in docs[other][0]:
+                            err(f"{q['id']}: term '{term}' also occurs in {other}, so it does not separate the documents")
         for s in sup:
             if s["doc_id"] not in docs:
                 err(f"{q['id']}: unknown doc {s['doc_id']}")

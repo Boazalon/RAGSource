@@ -16,12 +16,12 @@
     {
       "id": "EQ3",
       "category": "multi_document",
-      "question": "How does DNA damage lead to arrest at the G1/S transition through p53, p21 and RB-E2F?"
+      "question": "Which kinds of DNA damage activate the ATM-p53 signalling that blocks S phase entry, and through which transcriptional repressor complexes does p53-induced p21 then downregulate cell cycle genes?"
     },
     {
       "id": "EQ4",
       "category": "multi_document",
-      "question": "How are the spindle assembly checkpoint, APC/C-Cdc20 and cyclin B-Cdk1 linked at the end of metaphase, and which APC/C coactivator takes over once Cdk1 is inactivated?"
+      "question": "Why is the spindle assembly checkpoint not reactivated at anaphase onset, and which APC/C coactivator acts once Cdk1 has been inactivated?"
     },
     {
       "id": "EQ5",
@@ -41,7 +41,7 @@
     {
       "id": "EQ8",
       "category": "absent",
-      "question": "Which CDK4/6 inhibitor drugs are used to treat breast cancer, and at what doses?"
+      "question": "At what numerical resolution (in ångströms) were the cryo-EM structures of the APC/C obtained?"
     }
   ]
 }
