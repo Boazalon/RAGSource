@@ -1,0 +1,70 @@
+{
+ "reviewed_by": "Claude (one reader), 2026-12-19; to be sampled by the student",
+ "method": "20-relation sample (all D07-P9 plus a fixed-seed random sample) and a scan of the 11 passive 'by' labels; excluded edges are listed here and removed at merge time, the saved extraction evidence is untouched",
+ "excluded": [
+  {
+   "passage_id": "D05-P14",
+   "source": "cyclin E-CDK2",
+   "relation": "maintains",
+   "target": "Rb",
+   "quote": "cyclin E-CDK2 maintains Rb hyperphosphorylation",
+   "reason": "Lost the object's qualifier: the passage says cyclin E-CDK2 maintains Rb HYPERphosphorylation (which inactivates Rb); the edge reads as if it maintains Rb."
+  },
+  {
+   "passage_id": "D03-P8",
+   "source": "P53",
+   "relation": "is targeted for proteasome destruction",
+   "target": "unphosphorylated Mdm2",
+   "quote": "any P53 remaining bound to unphosphorylated Mdm2 is also targeted for proteasome destruction",
+   "reason": "Garbled: the passage says p53 that stays bound to unphosphorylated Mdm2 is destroyed; the edge makes Mdm2 the object of the destruction."
+  },
+  {
+   "passage_id": "D07-P6",
+   "source": "Cdk1",
+   "relation": "directly inhibited by",
+   "target": "PP1",
+   "quote": "The catalytic activity of PP1 is directly inhibited by Cdk1-dependent phosphorylation",
+   "reason": "Reversed: the passage says PP1 is inhibited by Cdk1-dependent phosphorylation."
+  },
+  {
+   "passage_id": "D07-P6",
+   "source": "Cdk1",
+   "relation": "stimulated by",
+   "target": "Greatwall kinase",
+   "quote": "Gwl is stimulated by Cdk1",
+   "reason": "Reversed: the passage says Gwl is stimulated by Cdk1."
+  },
+  {
+   "passage_id": "D07-P5",
+   "source": "Myt1",
+   "relation": "operated by",
+   "target": "cyclin B-cdk1 complex",
+   "quote": "These phosphorylations, operated by the Myt1 and Wee1 kinases, allow accumulation of enough inactive Cdk1",
+   "reason": "Wrong target: the phosphorylations of Cdk1 are operated by Myt1 and Wee1, not the reverse."
+  },
+  {
+   "passage_id": "D07-P5",
+   "source": "Wee1",
+   "relation": "operated by",
+   "target": "cyclin B-cdk1 complex",
+   "quote": "These phosphorylations, operated by the Myt1 and Wee1 kinases, allow accumulation of enough inactive Cdk1",
+   "reason": "Wrong target: the phosphorylations of Cdk1 are operated by Myt1 and Wee1, not the reverse."
+  },
+  {
+   "passage_id": "D07-P5",
+   "source": "Cdc25",
+   "relation": "granted by",
+   "target": "cyclin B-cdk1 complex",
+   "quote": "Dephosphorylation and activation of Cdk1 are granted by the dual-specificity phosphatase Cdc25",
+   "reason": "Reversed: dephosphorylation and activation of Cdk1 are granted by Cdc25."
+  },
+  {
+   "passage_id": "D08-P3",
+   "source": "cyclin-dependent kinases",
+   "relation": "regulated by",
+   "target": "cell cycle",
+   "quote": "The correct sequence of cell cycle phases is regulated by the cyclic activity of cyclin-dependent kinases (Cdk)",
+   "reason": "Reversed: the sequence of cell cycle phases is regulated by the cyclic activity of the Cdks."
+  }
+ ]
+}
