@@ -34,7 +34,7 @@ Nothing is marked Verified without evidence. Four tracks are kept apart: **Impl*
 | M2d | At least one real Refactor commit; no empty commits (p.3) | Tests green before/after | Implemented | Verified (live, 2026-12-19) | Refactor `cde9af6`: dedup extracted to `_unique_in_order`, seen-set removed. 7 tests green before and after |
 | M2e | Offline unit tests, fixed local data, test doubles for network/LLM; test command in CLI help or PDF (p.3) | Runs without API access and keys | Implemented | In progress | Offline, stdlib only, inline fixtures: `python3 -m unittest discover -s tests -t . -v` (also in README). The CLI help does not exist yet; add the command there in M3 |
 | M2f | Actual history preserved: no squashing or recreating (p.3) | History intact on GitHub | Implemented | In progress | Seven linear commits, all pushed to `origin/main`, no rewrite. Final check of the GitHub history stays for submission (S3) |
-| M3a | Ordinary RAG: split into passages with stable IDs, embeddings, saved vector index (pp.2-3) | Local embedding model; index reused on restart | Not started | Not started | |
+| M3a | Ordinary RAG: split into passages with stable IDs, embeddings, saved vector index (pp.2-3) | Local embedding model; index reused on restart | In progress | In progress | Done: `split_document` (118 passages, offsets and limit verified by 12 offline tests, 2026-12-19), token counter, dependencies installed with uv/Python 3.12 (`.venv` 820 MB, disk 7.00 -> 6.31 GiB), offline embedding smoke test passed (3 sentences, shape (3,384), related 0.862 vs unrelated 0.060, `scripts/embedding_smoke.py`, loaded the cached model, no download). Not done: index build/save/load. **Paused: free disk fell to 4.29 GiB (< 5 GiB limit); macOS swap used 5.8 of 7.2 GB, see section E** |
 | M3b | Retrieved passages with IDs go to the answering model (p.3) | | Not started | Not started | |
 | M3f | Interactive CLI: user selects method, asks a question, then can ask another or exit (p.2) | Repeated questions in one session; clean exit | Not started | Not started | |
 | M3c | CLI prints method and model, shows retrieval/answering progress (p.3) | | Not started | Not started | |
@@ -82,6 +82,7 @@ Nothing is marked Verified without evidence. Four tracks are kept apart: **Impl*
 ## E. Open items
 
 - Subject approved (cell cycle, D-004); collection D01-D08 approved 2026-12-19; question categories (D-005) approved. Embedding model, vector index, answering model, tokenizer, chunking and IDs: **accepted** with five conditions in D-007 to D-012 (2026-12-19); answering model recommended `google/gemma-4-31b-it:free`; nothing installed, downloaded or inferred yet; install and model download still need a go-ahead. GraphRAG implementation: undecided. TDD function and layout: D-006.
+- **Stop condition hit (2026-12-19):** free disk was 7.00 GiB before the install, 6.31 after, 5.31 after the unit tests plus the first smoke attempt, 4.29 after the smoke test. My project files are under 1 MB; the drops coincide with Torch runs and with heavy macOS swap (5.8 GB used), so the cause is memory pressure writing swap to the system disk. Work that loads Torch stays paused until the student decides how to free space or memory.
 - Moodle deadline: not in the PDF; student to record here.
 
 ## F. M2 TDD evidence (live, 2026-12-19, Python 3.14.7, `unittest`, no network)
