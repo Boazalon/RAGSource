@@ -51,6 +51,14 @@ Short log of engineering decisions. Add an entry before implementing anything th
 - Trade-offs: Quotes are tied to the exact saved texts, so any change to `data/docs` requires re-running the check. Conflicts between the documents are partly an artefact of excerpting and of mixing a textbook, a yeast-oriented summary and research reviews; this suits the test but should be said in the video.
 - Consequences: Before a measured run: freeze questions, answers, scoring rubric and model settings, and record the collection hash. Never index `eval/`. Keep the collection and check script green: `python3 scripts/check_eval_data.py`.
 
+### D-006: TDD function `resolve_citations` and its contract
+- Date / Status: 2026-12-19 / Accepted (function approved by the student; layout and API are the minimal proposal below)
+- Context: M2a-M2f and M3e. The model returns passage IDs; the program must turn them into citations whose text and URL come only from the stored passages, and must expose IDs the model invented.
+- Alternatives: pytest (nicer output, but a new dependency, forbidden without approval); a validation function that only returns True/False (too thin: no rules to test); raising an exception on the first unknown ID (hides the valid citations and the other unknown IDs).
+- Decision and rationale: Standard-library `unittest`, no dependencies. Code in `ragsource/citations.py`, tests in `tests/test_citations.py`. `resolve_citations(cited_ids, evidence_passages)`: `evidence_passages` are the passages actually sent to the model, each a mapping with `id`, `text`, `source_url`. Returns a `CitationResult` with `citations` (frozen `Citation(passage_id, text, source_url)`, in first-mention order, duplicates removed) and `unknown_ids` (IDs not in the evidence, same ordering and deduplication). Text and URL are copied from the evidence passage, never from the model output. Test command: `python3 -m unittest discover -s tests -t . -v`.
+- Trade-offs: IDs must match exactly (no trimming or case folding): a near-miss ID counts as unknown, which is the safe direction. Layout `ragsource/` is provisional for later milestones.
+- Consequences: M3 will call this function on the model's answer; M3e is verified end to end only then. Unit tests here prove the local rules only, not model behaviour.
+
 ## Pending decisions (not yet made)
 
-Embedding model (must fit 8 GB RAM, ~7.8 GB free disk) · vector index · GraphRAG implementation (LightRAG suggested, not required) · answering model and OpenRouter budget · tokenizer for the 2,000-token limit · TDD function and its behaviours · chunking and passage ID scheme · project layout and dependency tooling.
+Embedding model (must fit 8 GB RAM, ~7.8 GB free disk) · vector index · GraphRAG implementation (LightRAG suggested, not required) · answering model and OpenRouter budget · tokenizer for the 2,000-token limit · chunking and passage ID scheme · project layout and dependency tooling.
