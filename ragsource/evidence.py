@@ -14,8 +14,12 @@ class Evidence:
 
 
 def format_item(item):
-    """One evidence item as shown to the model: its ID label, then its stored text."""
-    return f"[{item['id']}] {item['text']}"
+    """One evidence item as shown to the model: its ID label, its stored text, then an optional graph label.
+
+    The label (GraphRAG only) is a hint derived from the graph; the stored text stays the authority.
+    """
+    label = item.get("label")
+    return f"[{item['id']}] {item['text']}" + (f"\n{label}" if label else "")
 
 
 def build_evidence(ranked_items, count_tokens, limit=EVIDENCE_LIMIT):

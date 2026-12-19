@@ -20,7 +20,7 @@ def unit(v):
 
 class FakeEmbed:
     """Maps known strings to fixed vectors; unknown strings get a vector orthogonal to everything used."""
-    table = {QUESTION: [1, 0.1, 0, 0], "cyclin D": [0.2, 0.2, 0.9, 0], "RB": [0, 0, 0.1, 1], "p53": [0, 1, 0, 0]}
+    table = {QUESTION: [1, 0.1, 0, 0], "cyclin D": [0.2, 0.2, 0.9, 0], "cyclin D1": [0.2, 0.2, 0.9, 0], "RB": [0, 0, 0.1, 1], "p53": [0, 1, 0, 0]}
 
     def __call__(self, texts):
         return np.stack([unit(self.table.get(t, [0, 0, 0, 0.01]) if t in self.table else [0.01, 0.01, 0.01, 1e-3])
@@ -48,6 +48,7 @@ GRAPH = {
 
 
 def make(**options):
+    options.setdefault("semantic_threshold", 0.9)  # the toy vectors are not meant to exercise semantic linking
     return GraphRetriever(make_index(), GRAPH, FakeEmbed(), k=4, relation_weight=1.0, **options)
 
 
@@ -68,6 +69,16 @@ class EntityLinkingTests(unittest.TestCase):
         plain = [p["id"] for p, _ in make_index().search(FakeEmbed()(["unrelated words"])[0], 4)]
         self.assertEqual(ranked, plain)
         self.assertEqual(retriever.last_trace["seeds"], [])
+
+
+class SemanticLinkingTests(unittest.TestCase):
+    def test_a_name_close_to_the_question_in_embedding_space_links_without_a_literal_match(self):
+        table = dict(FakeEmbed.table, **{"which kinase partner is involved": [0.0, 1.0, 0.05, 0]})
+        embed = lambda texts: np.stack([unit(table.get(t, [0.01, 0.01, 0.01, 1e-3])) for t in texts])
+        retriever = GraphRetriever(make_index(), GRAPH, embed, k=4, relation_weight=1.0, semantic_threshold=0.8)
+        retriever("which kinase partner is involved")
+        seeds = retriever.last_trace["seeds"]
+        self.assertEqual([(s["node"], s["how"]) for s in seeds], [("N3", "semantic")])
 
 
 class RelationInfluenceTests(unittest.TestCase):
