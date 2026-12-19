@@ -21,6 +21,8 @@ from ragsource.tokens import GEMMA_LABEL, load_gemma_counter
 log = logging.getLogger("live_smoke")
 ROOT = Path(__file__).resolve().parent.parent
 MAX_REQUESTS = 3
+# Manually selected order (D-011). The second model has the identical tokenizer.json (same SHA-256).
+MODELS = ["google/gemma-4-31b-it:free", "google/gemma-4-26b-a4b-it:free"]
 
 
 def load_env_file(path):
@@ -70,13 +72,22 @@ def main():
     before = key_info(api_key)
     show("balance before", before)
     transport = CappedTransport()
-    llm = OpenRouterClient(api_key=api_key, transport=transport)
     retrieve = make_retriever(load_index(ROOT / "index", {}), MiniLMEmbedder(), k=30)
-    try:
-        result = answer_question(question, retrieve, llm, load_gemma_counter(), GEMMA_LABEL, max_format_retries=1)
-    except (LLMError, RuntimeError) as error:
-        log.error("live call failed: %s (chat requests sent: %d)", error, transport.requests)
-        result = None
+    count = load_gemma_counter()
+    result = None
+    for model in MODELS:  # next model only after a 429 from the previous one; never automatic beyond this list
+        llm = OpenRouterClient(api_key=api_key, model=model, transport=transport, max_retries=0)
+        try:
+            result = answer_question(question, retrieve, llm, count, GEMMA_LABEL, max_format_retries=1)
+            break
+        except (LLMError, RuntimeError) as error:
+            log.error("model %s failed: %s | status=%s retry_after=%s elapsed=%s attempts=%s (chat requests so far: %d)",
+                      model, error, getattr(error, "status", "unavailable"),
+                      getattr(error, "retry_after", None) if getattr(error, "retry_after", None) is not None else "unavailable",
+                      f"{error.elapsed:.2f}s" if getattr(error, "elapsed", None) is not None else "unavailable",
+                      getattr(error, "attempts", "unavailable"), transport.requests)
+            if getattr(error, "status", None) != 429:
+                break
     show("balance after", key_info(api_key))
     log.info("chat requests sent: %d (cap %d)", transport.requests, MAX_REQUESTS)
     if result:
