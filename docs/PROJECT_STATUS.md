@@ -1,6 +1,6 @@
 # RAGSource — Project Status (Exercise 1)
 
-Source: official Assignment 3 PDF (page numbers below refer to it). Last updated: 2026-12-19 (M1 data complete, awaiting review).
+Source: official Assignment 3 PDF (page numbers below refer to it). Last updated: 2026-12-19 (M1 frozen; M2 TDD cycles done).
 
 **Status values:** `Not started` · `In progress` · `Implemented` (code exists, unverified) · `Verified` (check run, evidence linked) · `Blocked` · `Open question`.
 Nothing is marked Verified without evidence. Four tracks are kept apart: **Impl** (built), **Verif** (checked), **Demo** (shown in video), **Sub** (ready in submission package).
@@ -10,7 +10,7 @@ Nothing is marked Verified without evidence. Four tracks are kept apart: **Impl*
 | ID | Requirement (page) | Acceptance criteria | Impl | Verif | Evidence / notes |
 |---|---|---|---|---|---|
 | G1 | GitHub repo (written text says private; see D-002), instructor `dk8827` invited (p.1) | Visibility per D-002; invitation pending or accepted | Not started | Not started | Repo is public per settled decision D-002. Pending invitation for `dk8827` reported in earlier inspection, to re-verify |
-| G2 | Commit and push after meaningful changes (p.1) | Regular pushed history | In progress | Not started | One initial commit only |
+| G2 | Commit and push after meaningful changes (p.1) | Regular pushed history | In progress | Not started | Small commits pushed after each step (M1, M2) |
 | G3 | Python CLI is sufficient; student plans and builds (p.1) | CLI entry point runs | Not started | Not started | |
 | G4 | Interesting, non-trivial task choice, explained in video (p.1) | Subject justified as useful and challenging | In progress | Not started | Subject approved by student: the cell cycle and its biochemical regulation for medical admission exam preparation (syllabus: Alberts, MBoC 7th ed., ch. 17) |
 | G5 | Read about each new tool; one change at a time: run, test, review, commit (p.1) | Student can explain each tool; small commits | In progress | Not started | |
@@ -28,12 +28,12 @@ Nothing is marked Verified without evidence. Four tracks are kept apart: **Impl*
 | M1c | Eight evaluation questions: 2 direct, 2 multi-document, 2 unclear/conflicting, 2 absent (p.2) | Categories checked against saved documents | Implemented | Verified (offline, 2026-12-19) | `eval/eval_questions.json` (EQ1-EQ8). `python3 scripts/check_eval_data.py` checks categories 2/2/2/2, quotes found exactly once in their section, 2+ passages for conflicts, none for absent, and for multi-document questions that each required document brings a term absent from the other required documents (necessary, not sufficient, evidence that no single document answers). Revised after review: EQ3 and EQ4 were answerable from one document (D04, D08) and were rewritten to need D05+D04 and D07+D08; EQ8 replaced by a non-clinical absent question (numerical cryo-EM resolution of the APC/C). Negative tests fail as expected. Categories approved as D-005 |
 | M1d | Expected answers saved; supporting passage IDs added after M3; empty list allowed for absent; kept out of indexes and prompts (p.2) | Eval data file; grep confirms expected answers not in index/prompt inputs | Implemented | In progress | `eval/eval_expected_answers.json`: answer plus supporting document, section and verbatim quote (checked to occur exactly once in that section); `passage_ids` is `[]` and is filled in M3. Expected answers sit in separate files from the questions. Still open: the check that no index or prompt builder reads `eval/*_expected_answers.json` (needs the M3 code) |
 | M1e | Separate development questions; collection fixed during comparison (p.2) | Dev questions distinct from the eight; collection hash recorded at comparison | Implemented | In progress | `eval/dev_questions.json` (DQ1-DQ8, same 2/2/2/2 split, distinct text and topics from EQ1-EQ8, checked by the script). Collection hash `1e5023a600dc...` is stored in every eval file and in the manifest; the comparison run must record it again |
-| M2a | At least one substantial function developed with TDD, used by the app (p.3) | Several rules, normal + edge/error cases; not a print/constant/pass-through | Not started | Not started | Function not chosen yet |
-| M2b | At least two behaviours, each with separate Red then Green commit (p.3) | Pushed history shows failing test commit, then passing commit, per behaviour | Not started | Not started | |
-| M2c | Red failures are behavioural, not import/syntax/package errors (p.3) | Recorded failing output reviewed | Not started | Not started | |
-| M2d | At least one real Refactor commit; no empty commits (p.3) | Tests green before/after | Not started | Not started | |
-| M2e | Offline unit tests, fixed local data, test doubles for network/LLM; test command in CLI help or PDF (p.3) | Runs without API access and keys | Not started | Not started | |
-| M2f | Actual history preserved: no squashing or recreating (p.3) | History intact on GitHub | Not started | Not started | |
+| M2a | At least one substantial function developed with TDD, used by the app (p.3) | Several rules, normal + edge/error cases; not a print/constant/pass-through | Implemented | Not started | `resolve_citations` in `ragsource/citations.py` (D-006): dedup, order, unknown-ID separation, text/URL copied from evidence. 7 tests. **Not yet called by the app** (CLI arrives in M3), so M2a stays open for the "used by the app" clause |
+| M2b | At least two behaviours, each with separate Red then Green commit (p.3) | Pushed history shows failing test commit, then passing commit, per behaviour | Implemented | Verified (live, 2026-12-19) | Cycle 1: RED `eab6c41` -> GREEN `6aeb5c8`. Cycle 2: RED `908ee2c` -> GREEN `52fc307`. See section F |
+| M2c | Red failures are behavioural, not import/syntax/package errors (p.3) | Recorded failing output reviewed | Implemented | Verified (live, 2026-12-19) | Cycle 1 RED: 3 `AssertionError` (skeleton returns `[]`). Cycle 2 RED: 4 `KeyError` raised inside the function on unknown IDs. No import or syntax errors. Outputs in section F |
+| M2d | At least one real Refactor commit; no empty commits (p.3) | Tests green before/after | Implemented | Verified (live, 2026-12-19) | Refactor `cde9af6`: dedup extracted to `_unique_in_order`, seen-set removed. 7 tests green before and after |
+| M2e | Offline unit tests, fixed local data, test doubles for network/LLM; test command in CLI help or PDF (p.3) | Runs without API access and keys | Implemented | In progress | Offline, stdlib only, inline fixtures: `python3 -m unittest discover -s tests -t . -v` (also in README). The CLI help does not exist yet; add the command there in M3 |
+| M2f | Actual history preserved: no squashing or recreating (p.3) | History intact on GitHub | Implemented | In progress | Seven linear commits, all pushed to `origin/main`, no rewrite. Final check of the GitHub history stays for submission (S3) |
 | M3a | Ordinary RAG: split into passages with stable IDs, embeddings, saved vector index (pp.2-3) | Local embedding model; index reused on restart | Not started | Not started | |
 | M3b | Retrieved passages with IDs go to the answering model (p.3) | | Not started | Not started | |
 | M3f | Interactive CLI: user selects method, asks a question, then can ask another or exit (p.2) | Repeated questions in one session; clean exit | Not started | Not started | |
@@ -81,5 +81,22 @@ Nothing is marked Verified without evidence. Four tracks are kept apart: **Impl*
 
 ## E. Open items
 
-- Subject approved (cell cycle, D-004); collection D01-D08 approved 2026-12-19; question categories (D-005) approved. Embedding model, vector index, GraphRAG implementation, answering model, tokenizer: undecided (need approval).
+- Subject approved (cell cycle, D-004); collection D01-D08 approved 2026-12-19; question categories (D-005) approved. Embedding model, vector index, GraphRAG implementation, answering model, tokenizer: undecided (need approval). TDD function and layout: D-006.
 - Moodle deadline: not in the PDF; student to record here.
+
+## F. M2 TDD evidence (live, 2026-12-19, Python 3.14.7, `unittest`, no network)
+
+Test command: `python3 -m unittest discover -s tests -t . -v`
+
+| Step | Commit | Run result |
+|---|---|---|
+| Decision D-006 | `60260f1` | docs only |
+| Cycle 1 RED | `eab6c41` | 3 tests, `FAILED (failures=3)`: `AssertionError: Lists differ: [] != ['D05-P2', 'D01-P1']` (skeleton returns an empty result) |
+| Cycle 1 GREEN | `6aeb5c8` | `Ran 3 tests ... OK` |
+| Cycle 2 RED | `908ee2c` | 7 tests, `FAILED (errors=4)`: `KeyError: 'D99-P9'` etc., raised inside `resolve_citations` (it crashes on IDs missing from the evidence). 3 earlier tests still pass |
+| Cycle 2 GREEN | `52fc307` | `Ran 7 tests ... OK` |
+| REFACTOR | `cde9af6` | `Ran 7 tests ... OK` (before and after) |
+
+Refactoring rationale: after GREEN 2 one loop mixed deduplication (a `seen` set with `continue`), partitioning into known and unknown, and building citations. Extracting `_unique_in_order` (`dict.fromkeys`) makes each step a single clear job and removes the mutable `seen` state; behaviour is unchanged and the 7 tests are the safety net. Cycle-1 RED used a skeleton (types plus a function returning an empty result) so the failure is behavioural rather than an `ImportError`.
+
+Limits of this evidence: unit level only. It proves the local rules of `resolve_citations`; it says nothing about whether a real model returns valid IDs. Raw outputs were kept in the session scratchpad, not in the repo. The video still needs a live replay (V1).
