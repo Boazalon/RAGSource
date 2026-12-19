@@ -1,0 +1,85 @@
+# RAGSource — Project Status (Exercise 1)
+
+Source: official Assignment 3 PDF (page numbers below refer to it). Last updated: 2026-12-19.
+
+**Status values:** `Not started` · `In progress` · `Implemented` (code exists, unverified) · `Verified` (check run, evidence linked) · `Blocked` · `Open question`.
+Nothing is marked Verified without evidence. Four tracks are kept apart: **Impl** (built), **Verif** (checked), **Demo** (shown in video), **Sub** (ready in submission package).
+
+## A. General instructions
+
+| ID | Requirement (page) | Acceptance criteria | Impl | Verif | Evidence / notes |
+|---|---|---|---|---|---|
+| G1 | GitHub repo (written text says private; see D-002), instructor `dk8827` invited (p.1) | Visibility per D-002; invitation pending or accepted | Not started | Not started | Repo is public per settled decision D-002. Pending invitation for `dk8827` reported in earlier inspection, to re-verify |
+| G2 | Commit and push after meaningful changes (p.1) | Regular pushed history | In progress | Not started | One initial commit only |
+| G3 | Python CLI is sufficient; student plans and builds (p.1) | CLI entry point runs | Not started | Not started | |
+| G4 | Interesting, non-trivial task choice, explained in video (p.1) | Subject justified as useful and challenging | Not started | Not started | Subject not chosen yet |
+| G5 | Read about each new tool; one change at a time: run, test, review, commit (p.1) | Student can explain each tool; small commits | In progress | Not started | |
+| G6 | Proper logging with a logging library (p.1) | Timestamps, levels, run/operation context, key stages, timings, errors with exceptions, no secrets, no print-only | Not started | Not started | Logs also shown in video (p.11) |
+| G7 | Budget discipline (p.1) | Balance checked before/after experiments; cheap models; limits on calls/output; enough left for Assignment 4 | Not started | Not started | Course key not present in env; record balances here |
+| G8 | Keys kept out of Git/ZIP/recordings/traces/IDE settings; separate free Exa and Langfuse keys, no card (p.1) | Secret scan of repo and archive clean; `.env.example` has empty values | In progress | Not started | `.gitignore` created, scan pending |
+| G9 | Own voice in video; no AI video/narration/TTS (p.1, p.11) | Student-recorded video | Not started | n/a | Student responsibility |
+
+## B. Milestones
+
+| ID | Requirement (page) | Acceptance criteria | Impl | Verif | Evidence / notes |
+|---|---|---|---|---|---|
+| M1a | Collection: 8-12 short documents saved locally via Exa (p.2) | Texts stored; each has title, source URL, retrieval date, stable doc ID | Not started | Not started | |
+| M1b | Subject with entities recurring across documents and relationships (p.2) | Entities appear in several docs | Not started | Not started | |
+| M1c | Eight evaluation questions: 2 direct, 2 multi-document, 2 unclear/conflicting, 2 absent (p.2) | Categories checked against saved documents | Not started | Not started | |
+| M1d | Expected answers saved; supporting passage IDs added after M3; empty list allowed for absent; kept out of indexes and prompts (p.2) | Eval data file; grep confirms expected answers not in index/prompt inputs | Not started | Not started | |
+| M1e | Separate development questions; collection fixed during comparison (p.2) | Dev questions distinct from the eight; collection hash recorded at comparison | Not started | Not started | |
+| M2a | At least one substantial function developed with TDD, used by the app (p.3) | Several rules, normal + edge/error cases; not a print/constant/pass-through | Not started | Not started | Function not chosen yet |
+| M2b | At least two behaviours, each with separate Red then Green commit (p.3) | Pushed history shows failing test commit, then passing commit, per behaviour | Not started | Not started | |
+| M2c | Red failures are behavioural, not import/syntax/package errors (p.3) | Recorded failing output reviewed | Not started | Not started | |
+| M2d | At least one real Refactor commit; no empty commits (p.3) | Tests green before/after | Not started | Not started | |
+| M2e | Offline unit tests, fixed local data, test doubles for network/LLM; test command in CLI help or PDF (p.3) | Runs without API access and keys | Not started | Not started | |
+| M2f | Actual history preserved: no squashing or recreating (p.3) | History intact on GitHub | Not started | Not started | |
+| M3a | Ordinary RAG: split into passages with stable IDs, embeddings, saved vector index (pp.2-3) | Local embedding model; index reused on restart | Not started | Not started | |
+| M3b | Retrieved passages with IDs go to the answering model (p.3) | | Not started | Not started | |
+| M3f | Interactive CLI: user selects method, asks a question, then can ask another or exit (p.2) | Repeated questions in one session; clean exit | Not started | Not started | |
+| M3c | CLI prints method and model, shows retrieval/answering progress (p.3) | | Not started | Not started | |
+| M3d | Prints answer, supporting quotes, passage IDs, source URLs; explains missing/unclear evidence (p.3) | | Not started | Not started | |
+| M3e | Code validates cited IDs exist; quotes built from saved passages (p.3) | Fabricated ID rejected; quote text comes from store | Not started | Not started | |
+| M4a | GraphRAG: build and save graph from same documents (p.4) | Graph persisted and reused | Not started | Not started | |
+| M4b | Retrieval via entities and relationships; inspect a used relationship and its supporting passages (p.4) | Text list of nodes, relationships, passage IDs | Not started | Not started | |
+| M4c | User selects method; same answering model and instructions (p.1, p.4) | | Not started | Not started | |
+| M4d | Evidence to LLM at most 2,000 tokens (IDs, labels, graph descriptions, summaries); the question and fixed answer instructions are **excluded** from the allowance; same tokenizer for both; name and count displayed; label as estimate if tokenizer unavailable; collection larger than allowance (p.4) | Enforced in code and test; counts shown | Not started | Not started | |
+| M5a | Langfuse stores the eight-question dataset and traces both methods, including passages sent to model (p.4) | Dataset and traces visible in Langfuse | Not started | Not started | Free keys not yet configured |
+| M5b | Run both methods on all eight, same settings, no history; reuse indexes; query and LLM-response caches disabled (p.4) | Each run retrieves and generates | Not started | Not started | |
+| M5c | Per result: answer correct/partly/incorrect and citation support, judged against expected answers by reading cited text (p.4) | Judgments recorded | Not started | Not started | Student may judge |
+| M5f | Display every evaluated answer and its citations (p.4) | All 8 questions x 2 methods shown | Not started | Not started | |
+| M5d | Table: one row per question and method with both judgments, elapsed time, tokens or cost (p.4) | Failed runs included; unavailable marked | Not started | Not started | |
+| M5e | Full-query timing including retrieval-time model calls; indexing time and model usage recorded separately (p.4) | | Not started | Not started | |
+| OPT | Optional challenge: improve retrieval on fresh questions (p.4) | Only after all mandatory items are Verified | Not started | n/a | Not required |
+
+## C. Video demonstration (pp.4, 11) — 5-8 min, own voice, readable, keys hidden
+
+| ID | Item | Evidence source | Demo |
+|---|---|---|---|
+| V1 | TDD function: what, why tested, where used; commit history of both behaviours; one cycle's failing then passing run; passing tests after refactor with explanation; run current tests | Dev recording or rerun commits in separate checkout | Not started |
+| V2 | Collection and a saved document with original source URL | | Not started |
+| V3 | One question in both modes; answers; open cited passages | | Not started |
+| V4 | Multi-document question: graph relationships and source passages; did they help | | Not started |
+| V5 | Question with missing or conflicting information; does response match evidence | | Not started |
+| V6 | All eight results and indexing measurements; open one Langfuse trace, point to a decision that explains a result | | Not started |
+| V7 | Program logs displayed and explained (p.11) | | Not started |
+| V8 | Say what was recorded earlier if a provider is unavailable (p.11) | | Not started |
+
+## D. Submission (p.11)
+
+| ID | Requirement | Sub |
+|---|---|---|
+| S1 | Fresh-copy check of install and startup; dependency files, lock file if used, tests, example settings with empty keys; launch commands in help or PDF | Not started |
+| S2 | Package contents: saved document texts, source references, eight questions with expected answers, comparison results, index-building code, TDD tests and fixed test data | Not started |
+| S3 | TDD commit history on GitHub (not required in ZIP) | Not started |
+| S4 | Video on Google Drive, Anyone-with-link Viewer, tested signed out in private window | Not started |
+| S5 | `assignment3.pdf`: exercise number, project folder name, clickable repo and video links, `dk8827` access or active invitation confirmed | Not started |
+| S5b | PDF ends with the exact heading `What was not done:`. Write `None` only if all required work is complete and works; otherwise list each unfinished or broken part, its exercise and what happens. A completed experiment with model mistakes is valid | Not started |
+| S6 | `assignment3.zip` top level: PDF plus project folders; excludes secrets, `.env`, `.git`, venvs, model weights, caches, recordings; same PDF inside | Not started |
+| S6b | Upload **both** `assignment3.pdf` and `assignment3.zip` to Moodle; reopen uploaded files, check links and ZIP contents; videos stay on Drive | Not started |
+| S7 | Freeze submission revision once mandatory work and evidence are ready; local, remote and archive revisions agree | Not started |
+
+## E. Open items
+
+- Subject, embedding model, vector index, GraphRAG implementation, answering model, tokenizer: undecided (need approval).
+- Moodle deadline: not in the PDF; student to record here.

@@ -1,0 +1,46 @@
+# Secrets (keep .env.example with empty values tracked)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Local model caches (embedding / tokenizer / HF weights)
+.cache/
+huggingface/
+*.safetensors
+*.gguf
+
+# Local logs and scratch
+logs/
+*.log
+tmp/
+scratch/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Local recordings and archives (submission is assembled separately)
+*.mov
+*.mp4
+*.zip
