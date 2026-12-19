@@ -81,7 +81,8 @@ REAL = {
                "At that time, the SV40 large T antigen enters the host cell nucleus.",
     "D07-P9": "The SAC inhibits APC/C Cdc20 activation by forming a diffusible Mitotic Checkpoint Complex (MCC), "
               "composed of the proteins Mad2, Bub3, BubR1, and Cdc20 itself, in which Cdc20 is restrained from "
-              "activating APC/C. MCC forms at unattached kinetochores.",
+              "activating APC/C. MCC forms at unattached kinetochores. MCC formation requires the action of "
+              "crucial SAC kinases like Plk1, Aurora B, and Mps1.",
     "D04-P10": "RB function can be abrogated by viral oncoproteins. Mutations of the RB1 gene also matter.",
 }
 
@@ -162,6 +163,57 @@ class NegationRegressionTests(unittest.TestCase):
             "D07-P9", [alias_ent("SAC", "The SAC inhibits", []), alias_ent("APC/C Cdc20", "APC/C Cdc20 activation", [])],
             [rel("SAC", "inhibits", "APC/C Cdc20", "The SAC inhibits APC/C Cdc20 activation")])]}, REAL)
         self.assertEqual(len(report.accepted["D07-P9"].relations), 1)
+
+
+MCC = alias_ent("Mitotic Checkpoint Complex (MCC)", "Mitotic Checkpoint Complex (MCC)", ["MCC"], "complex")
+PLK1 = alias_ent("Plk1", "kinases like Plk1")
+REQ_QUOTE = "MCC formation requires the action of crucial SAC kinases like Plk1"
+
+
+class DirectionRegressionTests(unittest.TestCase):
+    """Conservative direction check: only an active label whose verb appears unchanged and active in the quote."""
+
+    def check(self, source, label, target, quote=REQ_QUOTE):
+        return validate_extraction({"passages": [block("D07-P9", [MCC, PLK1], [rel(source, label, target, quote)])]},
+                                   REAL).accepted["D07-P9"].relations, None
+
+    def test_reversed_active_relation_is_rejected(self):
+        # Pilot 2 accepted "Plk1 requires MCC"; the passage says MCC formation requires Plk1.
+        report = validate_extraction({"passages": [block("D07-P9", [MCC, PLK1], [rel("Plk1", "requires", "MCC", REQ_QUOTE)])]}, REAL)
+        self.assertEqual(report.accepted["D07-P9"].relations, [])
+        self.assertIn("direction", report.rejected[0]["reason"])
+
+    def test_correct_active_direction_is_accepted(self):
+        relations, _ = self.check("MCC", "requires", "Plk1")
+        self.assertEqual(len(relations), 1)
+
+    def test_passive_label_is_not_judged(self):
+        relations, _ = self.check("Plk1", "is required for", "MCC")
+        self.assertEqual(len(relations), 1)
+
+    def test_verb_in_a_different_form_is_not_judged(self):
+        # "abrogated" in the quote is passive; the active label "abrogate" with the agent as source is right.
+        report = validate_extraction({"passages": [block(
+            "D04-P10", [alias_ent("RB function", "RB function can be abrogated", []),
+                        alias_ent("viral oncoproteins", "viral oncoproteins", [])],
+            [rel("viral oncoproteins", "abrogate", "RB function", "RB function can be abrogated by viral oncoproteins")])]}, REAL)
+        self.assertEqual(len(report.accepted["D04-P10"].relations), 1)
+
+
+class QualifierTests(unittest.TestCase):
+    QUOTE = "RB function can be abrogated by viral oncoproteins"
+
+    def run_with(self, label):
+        return validate_extraction({"passages": [block(
+            "D04-P10", [alias_ent("RB function", "RB function can be abrogated", []),
+                        alias_ent("viral oncoproteins", "viral oncoproteins", [])],
+            [rel("viral oncoproteins", label, "RB function", self.QUOTE)])]}, REAL).accepted["D04-P10"].relations
+
+    def test_relation_with_a_dropped_hedge_is_kept_but_flagged(self):
+        self.assertTrue(self.run_with("abrogate")[0]["hedged"])
+
+    def test_relation_whose_label_keeps_the_hedge_is_not_flagged(self):
+        self.assertFalse(self.run_with("can abrogate")[0]["hedged"])
 
 
 if __name__ == "__main__":

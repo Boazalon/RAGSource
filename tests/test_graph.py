@@ -37,16 +37,33 @@ class MergeTests(unittest.TestCase):
         self.graph = merge_extractions(EXTRACTIONS)
         self.by_name = {n["name"]: n for n in self.graph["nodes"]}
 
-    def test_shared_alias_merges_mentions_from_two_passages(self):
-        node = self.by_name["SV40 large T antigen"]
-        self.assertEqual({m["passage_id"] for m in node["mentions"]}, {"D03-P14", "D04-P10"})
-        self.assertNotIn("large T antigen", self.by_name)
+    def test_alias_is_not_used_to_merge_across_documents(self):
+        # D03 lists "large T antigen" as an alias of the SV40 protein; D04 uses the same words for another protein.
+        self.assertIn("SV40 large T antigen", self.by_name)
+        self.assertIn("large T antigen", self.by_name)
+        self.assertEqual({m["passage_id"] for m in self.by_name["SV40 large T antigen"]["mentions"]}, {"D03-P14"})
+        self.assertEqual(len(self.graph["skipped_alias_merges"]), 1)
+        self.assertEqual(self.graph["skipped_alias_merges"][0]["key"], "largetantigen")
+
+    def test_alias_merges_mentions_inside_one_document(self):
+        graph = merge_extractions({
+            "D07-P5": {"entities": [ent("Mitotic Checkpoint Complex (MCC)", "complex", ["MCC"])], "relations": []},
+            "D07-P9": {"entities": [ent("MCC", "complex")], "relations": []}})
+        self.assertEqual(len(graph["nodes"]), 1)
+        self.assertEqual(len(graph["nodes"][0]["mentions"]), 2)
+
+    def test_identical_names_merge_across_documents(self):
+        graph = merge_extractions({"D03-P1": {"entities": [ent("p21")], "relations": []},
+                                   "D05-P2": {"entities": [ent("P21")], "relations": []}})
+        self.assertEqual(len(graph["nodes"]), 1)
 
     def test_same_relation_from_two_passages_is_one_edge_with_both_sources(self):
-        binds = [e for e in self.graph["edges"] if e["relation"].casefold() == "binds to"]
-        self.assertEqual(len(binds), 1)
-        self.assertEqual(binds[0]["passage_ids"], ["D03-P14", "D04-P10"])
-        self.assertEqual({x["quote"] for x in binds[0]["evidence"]}, {"q1", "q3"})
+        graph = merge_extractions({
+            "D03-P1": {"entities": [ent("A"), ent("B")], "relations": [rel("A", "binds to", "B", "q1")]},
+            "D05-P2": {"entities": [ent("a"), ent("b")], "relations": [rel("a", "Binds to", "b", "q3")]}})
+        self.assertEqual(len(graph["edges"]), 1)
+        self.assertEqual(graph["edges"][0]["passage_ids"], ["D03-P1", "D05-P2"])
+        self.assertEqual({x["quote"] for x in graph["edges"][0]["evidence"]}, {"q1", "q3"})
 
     def test_type_other_merges_with_a_typed_node_and_does_not_override_it(self):
         self.assertEqual(self.by_name["p53"]["type"], "protein")
