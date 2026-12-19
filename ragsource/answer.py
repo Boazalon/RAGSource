@@ -69,6 +69,8 @@ class AnswerResult:
     completion_tokens: int = 0
     model_calls: int = 0
     elapsed_seconds: float = 0.0
+    used_relations: list = field(default_factory=list)  # graph relations shown to the model (GraphRAG only)
+    graph_trace: dict = field(default_factory=dict)  # how the graph influenced retrieval (GraphRAG only)
     raw_output: str = field(default="", repr=False)
 
 
@@ -100,6 +102,7 @@ def answer_question(question, retrieve, llm, count_tokens, tokenizer_label, evid
     log.info("evidence: %d passages, %d/%d tokens (%s), skipped=%d", len(evidence.items), evidence.tokens,
              evidence.limit, tokenizer_label, len(evidence.skipped_ids))
     messages = build_messages(question, evidence.text)
+    used_relations = list({r['edge_id']: r for item in evidence.items for r in item.get('relations', [])}.values())
     calls = prompt_tokens = completion_tokens = 0
     parsed, error, response = None, "", None
     for _ in range(max_format_retries + 1):
@@ -119,7 +122,8 @@ def answer_question(question, retrieve, llm, count_tokens, tokenizer_label, evid
     common = dict(question=question, evidence_tokens=evidence.tokens, evidence_limit=evidence.limit,
                   tokenizer=tokenizer_label, model=response.model, prompt_tokens=prompt_tokens,
                   completion_tokens=completion_tokens, model_calls=calls,
-                  elapsed_seconds=time.perf_counter() - started, raw_output=response.text)
+                  elapsed_seconds=time.perf_counter() - started, raw_output=response.text,
+                  used_relations=used_relations)
     if parsed is None:
         return AnswerResult(status="failed", answer="", citations=[], unknown_ids=[], verified=False,
                             note=f"UNVERIFIED: no valid JSON from the model ({error})", **common)

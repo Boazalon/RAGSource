@@ -33,6 +33,32 @@ def run(llm, evidence_limit=2000, passages=PASSAGES, **kw):
     return answer_question("What does p21 do?", lambda q: passages, llm, words, "words", evidence_limit, **kw)
 
 
+class GraphEvidenceTests(unittest.TestCase):
+    RELATION = {"edge_id": "E1", "text": "p21 -[inhibits]-> CDK", "passage_id": "D04-P1", "quote": "p21 binds CDK"}
+
+    def labelled(self):
+        first = dict(PASSAGES[0], label="Graph relations from this passage: p21 -[inhibits]-> CDK", relations=[self.RELATION])
+        return [first, PASSAGES[1]]
+
+    def test_relations_and_label_reach_the_model_and_the_result_but_citations_stay_stored_text(self):
+        llm = FakeLLM(reply())
+        result = run(llm, passages=self.labelled())
+        self.assertIn("p21 -[inhibits]-> CDK", llm.messages[0][1]["content"])
+        self.assertEqual([r["edge_id"] for r in result.used_relations], ["E1"])
+        self.assertEqual(result.citations[0].text, PASSAGES[0]["text"])  # never the label
+        self.assertTrue(result.verified)
+
+    def test_a_passage_cut_by_the_limit_takes_its_relations_with_it(self):
+        result = run(FakeLLM(reply(status="not_in_documents", answer="n", ids=())), evidence_limit=1, passages=self.labelled())
+        self.assertEqual(result.used_relations, [])
+
+    def test_instructions_are_the_same_for_plain_and_labelled_evidence(self):
+        a, b = FakeLLM(reply()), FakeLLM(reply())
+        run(a)
+        run(b, passages=self.labelled())
+        self.assertEqual(a.messages[0][0], b.messages[0][0])
+
+
 class ParseAnswerTests(unittest.TestCase):
     def test_valid_and_fenced_output(self):
         self.assertEqual(parse_answer(reply()).cited_ids, ["D04-P1"])
