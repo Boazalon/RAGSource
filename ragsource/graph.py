@@ -58,13 +58,27 @@ def merge_extractions(extractions):
             i = parent[i]
         return i
 
-    by_key = {}
+    doc_of = [pid.split("-")[0] for pid, _ in records]
+    by_key, candidates = {}, []
     for i, (_, entity) in enumerate(records):
-        for form in [entity["name"], *entity.get("aliases", [])]:
-            for j in by_key.setdefault(_key(form), []):
-                if _compatible(entity["type"], records[j][1]["type"]):
-                    parent[find(i)] = find(j)
-            by_key[_key(form)].append(i)
+        forms = [(entity["name"], True), *((alias, False) for alias in entity.get("aliases", []))]
+        for form, is_name in forms:
+            key = _key(form)
+            for j, other_is_name in by_key.setdefault(key, []):
+                if not _compatible(entity["type"], records[j][1]["type"]):
+                    continue
+                if (is_name and other_is_name) or doc_of[i] == doc_of[j]:
+                    parent[find(i)] = find(j)  # same name anywhere, or any validated alias inside one document
+                else:
+                    candidates.append((key, i, j))  # an alias link across documents is ambiguous: not merged
+            by_key[key].append((i, is_name))
+    skipped = {}
+    for key, i, j in candidates:
+        if find(i) != find(j):
+            entry = skipped.setdefault(key, {"key": key, "mentions": set()})
+            entry["mentions"].update({(records[i][0], records[i][1]["name"]), (records[j][0], records[j][1]["name"])})
+    skipped_alias_merges = [{"key": e["key"], "mentions": [{"passage_id": p, "name": n} for p, n in sorted(e["mentions"])]}
+                            for e in sorted(skipped.values(), key=lambda e: e["key"])]
     groups = {}
     for i in range(len(records)):
         groups.setdefault(find(i), []).append(i)
@@ -96,13 +110,15 @@ def merge_extractions(extractions):
                 dropped_self_loops += 1
                 continue
             edge = edges.setdefault((src, relation["relation"].casefold(), dst), {
-                "source": src, "relation": relation["relation"], "target": dst, "evidence": []})
+                "source": src, "relation": relation["relation"], "target": dst, "evidence": [], "hedged": False})
             edge["evidence"].append({"passage_id": pid, "quote": relation["quote"]})
+            edge["hedged"] = edge["hedged"] or bool(relation.get("hedged"))
     edge_list = sorted(edges.values(), key=lambda e: (e["source"], e["relation"].casefold(), e["target"]))
     for number, edge in enumerate(edge_list, 1):
         edge["id"] = f"E{number:04d}"
         edge["passage_ids"] = sorted({e["passage_id"] for e in edge["evidence"]})
-    return {"nodes": nodes, "edges": edge_list, "dropped_self_loops": dropped_self_loops}
+    return {"nodes": nodes, "edges": edge_list, "dropped_self_loops": dropped_self_loops,
+            "skipped_alias_merges": skipped_alias_merges}
 
 
 def prompt_sha256(instructions):

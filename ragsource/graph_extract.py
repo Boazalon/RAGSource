@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 ENTITY_TYPES = ("protein", "gene", "complex", "process", "phase", "structure", "disease", "virus", "other")
 MAX_RELATION_WORDS = 6
 
-PROMPT_VERSION = "2"
+PROMPT_VERSION = "3"
 INSTRUCTIONS = (
     "You extract a knowledge graph from short passages. Each passage starts with its ID in square brackets. "
     "Work on each passage separately and use ONLY that passage's own words: no outside knowledge, no entities "
@@ -32,6 +32,9 @@ INSTRUCTIONS = (
     "noun phrases such as 'interference with' or 'dependence on'. "
     "If the passage says that something is restrained, prevented, inhibited, blocked, absent or does not happen, "
     "the label must say so (for example 'is restrained from activating'); never state the opposite of the passage. "
+    "If the passage limits or qualifies a relation (only, may, can, in one organism or phase), keep that "
+    "qualifier in the label or leave the relation out. The source must be the one that performs the verb: "
+    "for 'X requires Y' the source is X, the one that requires. "
     "A quote must be copied character for character; if you cannot quote support, leave the item out. "
     "A passage with nothing to extract gets empty lists."
 )
@@ -82,6 +85,48 @@ def _name_key(name):
 NEGATION_CUES = re.compile(
     r"(?<!\w)(?:not|no|never|cannot|unable|without|fail\w*|prevent\w*|restrain\w*|block\w*|inhibit\w*|"
     r"suppress\w*|repress\w*)(?!\w)", re.IGNORECASE)
+
+
+HEDGE_CUES = re.compile(
+    r"(?<!\w)(?:may|might|can|could|only|possibly|likely|probably|perhaps|often|sometimes|unless|although|"
+    r"suggest\w*|appear\w*)(?!\w)", re.IGNORECASE)
+BE_VERBS = {"is", "are", "was", "were", "be", "been", "being"}
+AUXILIARIES = {"can", "may", "might", "could", "would", "should", "will", "must", "does", "do", "did", "also", "not",
+               "cannot"}
+
+
+def _spans(forms, text):
+    """Start and end offsets of every whole-token occurrence of any form in ``text``."""
+    found = []
+    for form in forms:
+        pattern = r"(?<!\w)" + re.escape(_norm(form)) + r"(?!\w)"
+        found.extend((m.start(), m.end()) for m in re.finditer(pattern, text, re.IGNORECASE))
+    return found
+
+
+def contradicts_direction(label, quote, source_forms, target_forms):
+    """Conservative direction check: True only when the evidence clearly shows the ends are swapped.
+
+    It applies only to an active label (no form of "to be") whose first word occurs unchanged in the
+    quote, not preceded by a form of "to be" there, and only when the source occurs solely after that
+    verb and the target solely before it. Passive labels, other verb forms and every unclear case
+    are left alone (this is a safeguard, not a parser).
+    """
+    words = label.lower().split()
+    if not words or words[0] in AUXILIARIES or any(w in BE_VERBS for w in words):
+        return False
+    text = _norm(quote)
+    tokens = [(m.group().lower(), m.start()) for m in re.finditer(r"\w+", text)]
+    hits = [k for k, (word, _) in enumerate(tokens) if word == words[0]]
+    if not hits:
+        return False
+    k = hits[0]
+    if any(tokens[j][0] in BE_VERBS for j in (k - 1, k - 2) if j >= 0):
+        return False
+    verb_at = tokens[k][1]
+    sources, targets = _spans(source_forms, text), _spans(target_forms, text)
+    return bool(sources and targets and all(a >= verb_at for a, _ in sources)
+                and all(b <= verb_at for _, b in targets))
 
 
 def parse_json(text):
@@ -176,9 +221,14 @@ def validate_extraction(data, passage_texts):
                 reason = "quote must contain a name or validated alias of both source and target"
             elif NEGATION_CUES.search(quote) and not NEGATION_CUES.search(rel):
                 reason = "quote contains a negation or restraint cue that the relation label does not state"
+            elif contradicts_direction(rel, quote, *([graph.entities[i]["name"], *graph.entities[i]["aliases"]]
+                                                     for i in ends)):
+                reason = "relation direction contradicts the quote (active verb, ends swapped)"
             else:
-                graph.relations.append({"source": graph.entities[ends[0]]["name"], "relation": rel.strip(),
-                                        "target": graph.entities[ends[1]]["name"], "quote": quote})
+                graph.relations.append({
+                    "source": graph.entities[ends[0]]["name"], "relation": rel.strip(),
+                    "target": graph.entities[ends[1]]["name"], "quote": quote,
+                    "hedged": bool(HEDGE_CUES.search(quote) and not HEDGE_CUES.search(rel))})
                 continue
             reject(pid, "relation", relation, reason)
     report.missing_passages = [pid for pid in passage_texts if pid not in accepted]
