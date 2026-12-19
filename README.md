@@ -37,3 +37,5 @@ uv run python -m scripts.run_eval --measured --approved-by-student          # th
 ```
 
 Both modes first compare the live pipeline with the frozen protocol and stop on any difference. The measured mode needs the student's explicit approval. Langfuse (`--tracer langfuse`) needs keys in `.env` and the `langfuse` package (see D-016).
+
+Langfuse setup: put `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_HOST` in `.env`, then `uv run python -m scripts.upload_dataset` (uploads the eight items and reads them back) and `uv run python -m scripts.run_eval --dev DQ3 --method graph --tracer langfuse`.
