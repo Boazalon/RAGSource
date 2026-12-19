@@ -1,0 +1,264 @@
+{
+ "meta": {
+  "label": "live",
+  "mode": "pilot",
+  "model": "google/gemma-4-31b-it",
+  "prompt_version": "3",
+  "prompt_sha256": "d01f2d06d7e33d404ebe79855366888c0d9ab6613f03b4e212233ade57655ad2",
+  "collection_sha256": "1e5023a600dc8e7016d141618139294f34609172e43f22c22b7b8ddad73f9aa4",
+  "max_tokens": 4000,
+  "temperature": 0,
+  "batch_size": 3,
+  "caps": {
+   "requests": 2,
+   "usd": 0.01,
+   "evidence": "docs/evidence/graph_pilot_v3.json"
+  },
+  "price_per_token": [
+   2e-07,
+   4e-07
+  ],
+  "price_note": "listed price; real charge unavailable until provider usage updates",
+  "started": "2026-12-19",
+  "revision": "ed99c31"
+ },
+ "requests": 1,
+ "estimated_usd": 0.00064,
+ "calls": [
+  {
+   "passage_ids": [
+    "D03-P14",
+    "D04-P10",
+    "D07-P9"
+   ],
+   "status": "ok",
+   "raw_output": "{\"passages\": [{\"passage_id\": \"D03-P14\", \"entities\": [{\"name\": \"S phase\", \"type\": \"phase\", \"quote\": \"S phase\", \"aliases\": []}, {\"name\": \"SV40 large T antigen\", \"type\": \"protein\", \"quote\": \"SV40 large T antigen\", \"aliases\": [\"large T antigen\"]}, {\"name\": \"host cell nucleus\", \"type\": \"structure\", \"quote\": \"host cell nucleus\", \"aliases\": []}, {\"name\": \"p53\", \"type\": \"protein\", \"quote\": \"p53\", \"aliases\": []}, {\"name\": \"cancerous tumors\", \"type\": \"disease\", \"quote\": \"cancerous tumors\", \"aliases\": []}, {\"name\": \"cell cycle\", \"type\": \"process\", \"quote\": \"cell cycle\", \"aliases\": []}], \"relations\": [{\"source\": \"SV40 large T antigen\", \"relation\": \"enters\", \"target\": \"host cell nucleus\", \"quote\": \"SV40 large T antigen (made soon after infection) enters the host cell nucleus\"}, {\"source\": \"large T antigen\", \"relation\": \"binds to\", \"target\": \"p53\", \"quote\": \"large T antigen also binds to p53\"}, {\"source\": \"large T antigen\", \"relation\": \"deregulates\", \"target\": \"cell cycle\", \"quote\": \"Deregulation of the cell cycle by large T antigen\"}, {\"source\": \"large T antigen\", \"relation\": \"ensures progress to\", \"target\": \"S phase\", \"quote\": \"large T antigen ensures progress to the S phase\"}]}, {\"passage_id\": \"D04-P10\", \"entities\": [{\"name\": \"RB\", \"type\": \"protein\", \"quote\": \"RB\", \"aliases\": []}, {\"name\": \"RB1 gene\", \"type\": \"gene\", \"quote\": \"RB1 gene\", \"aliases\": []}, {\"name\": \"adenovirus E1A protein\", \"type\": \"protein\", \"quote\": \"adenovirus E1A protein\", \"aliases\": []}, {\"name\": \"simian virus SV40 large tumor antigen\", \"type\": \"protein\", \"quote\": \"simian virus SV40 large tumor antigen\", \"aliases\": []}, {\"name\": \"human papillomavirus HPV E7 protein\", \"type\": \"protein\", \"quote\": \"human papillomavirus HPV E7 protein\", \"aliases\": [\"HPV E7\"]}, {\"name\": \"E2F transcription factor family\", \"type\": \"protein\", \"quote\": \"E2F transcription factor family\", \"aliases\": []}, {\"name\": \"large T antigen\", \"type\": \"protein\", \"quote\": \"large T antigen\", \"aliases\": []}, {\"name\": \"Merkel cell polyomavirus\", \"type\": \"virus\", \"quote\": \"Merkel cell polyomavirus\", \"aliases\": [\"MCPyV\"]}, {\"name\": \"Merkel cell carcinoma\", \"type\": \"disease\", \"quote\": \"Merkel cell carcinoma\", \"aliases\": [\"MCC\"]}, {\"name\": \"human cancer\", \"type\": \"disease\", \"quote\": \"human cancer\", \"aliases\": []}], \"relations\": [{\"source\": \"adenovirus E1A protein\", \"relation\": \"disrupt the interaction of\", \"target\": \"RB\", \"quote\": \"adenovirus E1A protein, simian virus SV40 large tumor antigen, and human papillomavirus HPV E7 protein disrupt the interaction of RB with the E2F transcription factor family\"}, {\"source\": \"simian virus SV40 large tumor antigen\", \"relation\": \"disrupt the interaction of\", \"target\": \"RB\", \"quote\": \"adenovirus E1A protein, simian virus SV40 large tumor antigen, and human papillomavirus HPV E7 protein disrupt the interaction of RB with the E2F transcription factor family\"}, {\"source\": \"human papillomavirus HPV E7 protein\", \"relation\": \"disrupt the interaction of\", \"target\": \"RB\", \"quote\": \"adenovirus E1A protein, simian virus SV40 large tumor antigen, and human papillomavirus HPV E7 protein disrupt the interaction of RB with the E2F transcription factor family\"}, {\"source\": \"RB\", \"relation\": \"interacts with\", \"target\": \"E2F transcription factor family\", \"quote\": \"disrupt the interaction of RB with the E2F transcription factor family\"}, {\"source\": \"large T antigen\", \"relation\": \"contributes to the development of\", \"target\": \"Merkel cell carcinoma\", \"quote\": \"large T antigen expressed in cells infected with Merkel cell polyomavirus (MCPyV) contributes to the development of Merkel cell carcinoma (MCC)\"}, {\"source\": \"large T antigen\", \"relation\": \"forming complexes with\", \"target\": \"RB\", \"quote\": \"large T antigen expressed in cells infected with Merkel cell polyomavirus (MCPyV) contributes to the development of Merkel cell carcinoma (MCC) by forming complexes with RB\"}, {\"source\": \"HPV E7\", \"relation\": \"has a substantial impact on the development of\", \"target\": \"human cancer\", \"quote\": \"Particularly HPV E7 has a substantial impact on the development of human cancer\"}]}], \"relations\": []}",
+   "prompt_tokens": 947,
+   "completion_tokens": 1127,
+   "elapsed_seconds": 3.47,
+   "error": "",
+   "proposed": {
+    "entities": 16,
+    "relations": 11
+   }
+  }
+ ],
+ "passages": {
+  "D03-P14": {
+   "entities": [
+    {
+     "name": "S phase",
+     "type": "phase",
+     "quote": "S phase",
+     "aliases": []
+    },
+    {
+     "name": "SV40 large T antigen",
+     "type": "protein",
+     "quote": "SV40 large T antigen",
+     "aliases": [
+      "large T antigen"
+     ]
+    },
+    {
+     "name": "host cell nucleus",
+     "type": "structure",
+     "quote": "host cell nucleus",
+     "aliases": []
+    },
+    {
+     "name": "p53",
+     "type": "protein",
+     "quote": "p53",
+     "aliases": []
+    },
+    {
+     "name": "cancerous tumors",
+     "type": "disease",
+     "quote": "cancerous tumors",
+     "aliases": []
+    },
+    {
+     "name": "cell cycle",
+     "type": "process",
+     "quote": "cell cycle",
+     "aliases": []
+    }
+   ],
+   "relations": [
+    {
+     "source": "SV40 large T antigen",
+     "relation": "enters",
+     "target": "host cell nucleus",
+     "quote": "SV40 large T antigen (made soon after infection) enters the host cell nucleus",
+     "hedged": false
+    },
+    {
+     "source": "SV40 large T antigen",
+     "relation": "binds to",
+     "target": "p53",
+     "quote": "large T antigen also binds to p53",
+     "hedged": false
+    },
+    {
+     "source": "SV40 large T antigen",
+     "relation": "deregulates",
+     "target": "cell cycle",
+     "quote": "Deregulation of the cell cycle by large T antigen",
+     "hedged": false
+    },
+    {
+     "source": "SV40 large T antigen",
+     "relation": "ensures progress to",
+     "target": "S phase",
+     "quote": "large T antigen ensures progress to the S phase",
+     "hedged": false
+    }
+   ],
+   "call": 1
+  },
+  "D04-P10": {
+   "entities": [
+    {
+     "name": "RB",
+     "type": "protein",
+     "quote": "RB",
+     "aliases": []
+    },
+    {
+     "name": "RB1 gene",
+     "type": "gene",
+     "quote": "RB1 gene",
+     "aliases": []
+    },
+    {
+     "name": "adenovirus E1A protein",
+     "type": "protein",
+     "quote": "adenovirus E1A protein",
+     "aliases": []
+    },
+    {
+     "name": "simian virus SV40 large tumor antigen",
+     "type": "protein",
+     "quote": "simian virus SV40 large tumor antigen",
+     "aliases": []
+    },
+    {
+     "name": "human papillomavirus HPV E7 protein",
+     "type": "protein",
+     "quote": "human papillomavirus HPV E7 protein",
+     "aliases": [
+      "HPV E7"
+     ]
+    },
+    {
+     "name": "E2F transcription factor family",
+     "type": "protein",
+     "quote": "E2F transcription factor family",
+     "aliases": []
+    },
+    {
+     "name": "large T antigen",
+     "type": "protein",
+     "quote": "large T antigen",
+     "aliases": []
+    },
+    {
+     "name": "Merkel cell polyomavirus",
+     "type": "virus",
+     "quote": "Merkel cell polyomavirus",
+     "aliases": [
+      "MCPyV"
+     ]
+    },
+    {
+     "name": "Merkel cell carcinoma",
+     "type": "disease",
+     "quote": "Merkel cell carcinoma",
+     "aliases": [
+      "MCC"
+     ]
+    },
+    {
+     "name": "human cancer",
+     "type": "disease",
+     "quote": "human cancer",
+     "aliases": []
+    }
+   ],
+   "relations": [
+    {
+     "source": "adenovirus E1A protein",
+     "relation": "disrupt the interaction of",
+     "target": "RB",
+     "quote": "adenovirus E1A protein, simian virus SV40 large tumor antigen, and human papillomavirus HPV E7 protein disrupt the interaction of RB with the E2F transcription factor family",
+     "hedged": false
+    },
+    {
+     "source": "simian virus SV40 large tumor antigen",
+     "relation": "disrupt the interaction of",
+     "target": "RB",
+     "quote": "adenovirus E1A protein, simian virus SV40 large tumor antigen, and human papillomavirus HPV E7 protein disrupt the interaction of RB with the E2F transcription factor family",
+     "hedged": false
+    },
+    {
+     "source": "human papillomavirus HPV E7 protein",
+     "relation": "disrupt the interaction of",
+     "target": "RB",
+     "quote": "adenovirus E1A protein, simian virus SV40 large tumor antigen, and human papillomavirus HPV E7 protein disrupt the interaction of RB with the E2F transcription factor family",
+     "hedged": false
+    },
+    {
+     "source": "RB",
+     "relation": "interacts with",
+     "target": "E2F transcription factor family",
+     "quote": "disrupt the interaction of RB with the E2F transcription factor family",
+     "hedged": false
+    },
+    {
+     "source": "large T antigen",
+     "relation": "contributes to the development of",
+     "target": "Merkel cell carcinoma",
+     "quote": "large T antigen expressed in cells infected with Merkel cell polyomavirus (MCPyV) contributes to the development of Merkel cell carcinoma (MCC)",
+     "hedged": false
+    },
+    {
+     "source": "large T antigen",
+     "relation": "forming complexes with",
+     "target": "RB",
+     "quote": "large T antigen expressed in cells infected with Merkel cell polyomavirus (MCPyV) contributes to the development of Merkel cell carcinoma (MCC) by forming complexes with RB",
+     "hedged": false
+    }
+   ],
+   "call": 1
+  }
+ },
+ "rejected": [
+  {
+   "passage_id": "D04-P10",
+   "kind": "relation",
+   "item": {
+    "source": "HPV E7",
+    "relation": "has a substantial impact on the development of",
+    "target": "human cancer",
+    "quote": "Particularly HPV E7 has a substantial impact on the development of human cancer"
+   },
+   "reason": "relation longer than 6 words"
+  }
+ ],
+ "failed": {},
+ "stopped_by": "",
+ "balance_before": {
+  "usage": 0.20260681,
+  "limit_remaining": 9.79739319
+ },
+ "missing": [
+  "D07-P9"
+ ],
+ "balance_after": {
+  "usage": 0.20260681,
+  "limit_remaining": 9.79739319
+ },
+ "elapsed_seconds": 3.5,
+ "key_in_evidence": false
+}
