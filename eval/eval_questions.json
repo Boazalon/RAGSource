@@ -1,0 +1,47 @@
+{
+  "purpose": "final evaluation (8 questions)",
+  "collection_sha256": "1e5023a600dc8e7016d141618139294f34609172e43f22c22b7b8ddad73f9aa4",
+  "status": "draft: scoring and model settings not frozen yet",
+  "questions": [
+    {
+      "id": "EQ1",
+      "category": "direct",
+      "question": "According to the collection, how does p21 enforce the cell-cycle halt that p53 initiates?"
+    },
+    {
+      "id": "EQ2",
+      "category": "direct",
+      "question": "Which proteins make up the Mitotic Checkpoint Complex (MCC) formed by the spindle assembly checkpoint?"
+    },
+    {
+      "id": "EQ3",
+      "category": "multi_document",
+      "question": "How does DNA damage lead to arrest at the G1/S transition through p53, p21 and RB-E2F?"
+    },
+    {
+      "id": "EQ4",
+      "category": "multi_document",
+      "question": "How are the spindle assembly checkpoint, APC/C-Cdc20 and cyclin B-Cdk1 linked at the end of metaphase, and which APC/C coactivator takes over once Cdk1 is inactivated?"
+    },
+    {
+      "id": "EQ5",
+      "category": "unclear_or_conflicting",
+      "question": "How many subunits does the APC/C complex have?"
+    },
+    {
+      "id": "EQ6",
+      "category": "unclear_or_conflicting",
+      "question": "Does cyclin D-CDK4/6 partially inactivate Rb in early G1, and which kinase finally inactivates Rb?"
+    },
+    {
+      "id": "EQ7",
+      "category": "absent",
+      "question": "On which human chromosome is the RB1 gene located?"
+    },
+    {
+      "id": "EQ8",
+      "category": "absent",
+      "question": "Which CDK4/6 inhibitor drugs are used to treat breast cancer, and at what doses?"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "warning": "Never index this file or place it in a prompt (D-005).",
+  "collection_sha256": "1e5023a600dc8e7016d141618139294f34609172e43f22c22b7b8ddad73f9aa4",
+  "answers": [
+    {
+      "id": "DQ1",
+      "category": "direct",
+      "expected_answer": "Near the end of G1, at the G2/M transition, and during metaphase (the M or spindle checkpoint).",
+      "supporting": [
+        {
+          "doc_id": "D02",
+          "section": "Regulation at Internal Checkpoints",
+          "quote": "These checkpoints occur near the end of G1, at the G2/M transition, and during metaphase.",
+          "role": "required",
+          "passage_ids": []
+        }
+      ]
+    },
+    {
+      "id": "DQ2",
+      "category": "direct",
+      "expected_answer": "Li-Fraumeni patients have at least one mutated p53 allele, with a roughly 100% lifetime risk of cancer beginning in childhood.",
+      "supporting": [
+        {
+          "doc_id": "D03",
+          "section": "A. P53 Protein Mediates Normal Cell Cycle Control",
+          "quote": "The mutation leads to a ~100% lifetime risk of cancer, beginning in childhood.",
+          "role": "required",
+          "passage_ids": []
+        }
+      ]
+    },
+    {
+      "id": "DQ3",
+      "category": "multi_document",
+      "expected_answer": "SV40 large T antigen binds p53 and interferes with transcription of p53-regulated genes (D03); small DNA tumour virus oncoproteins, including SV40 large T antigen, disrupt the interaction of RB with the E2F family (D04).",
+      "supporting": [
+        {
+          "doc_id": "D03",
+          "section": "a) 'Oncogenic Viruses'",
+          "quote": "The large T antigen also binds to p53, interfering with transcription of proteins whose genes are regulated by p53.",
+          "role": "required",
+          "passage_ids": []
+        },
+        {
+          "doc_id": "D04",
+          "section": "Open Questions",
+          "quote": "Oncoproteins from small DNA tumor viruses such as adenovirus E1A protein, simian virus SV40 large tumor antigen, and human papillomavirus HPV E7 protein disrupt the interaction of RB with the E2F transcription factor family",
+          "role": "required",
+          "passage_ids": []
+        }
+      ]
+    },
+    {
+      "id": "DQ4",
+      "category": "multi_document",
+      "expected_answer": "APC/C-Cdc20 targets securin and cyclin B (D07; D08 also lists mitotic cyclins A and B and kinases such as Aurora A/B and Plk1). Securin inhibits separase, the protease that cleaves the bridge holding sister chromatids together, so its degradation permits anaphase onset. D06 identifies securin as the first non-cyclin APC/C substrate.",
+      "supporting": [
+        {
+          "doc_id": "D06",
+          "section": "Introduction",
+          "quote": "securin/Cut2/Pds1 was identified as the first non-cyclin APC/C substrate required for sister chromatid separation",
+          "role": "required",
+          "passage_ids": []
+        },
+        {
+          "doc_id": "D07",
+          "section": "Progression through mitosis: a cycle of Cdk1 activation/inactivation",
+          "quote": "APC/C Cdc20 also promotes the degradation of securin, an inhibitor of separase",
+          "role": "required",
+          "passage_ids": []
+        }
+      ]
+    },
+    {
+      "id": "DQ5",
+      "category": "unclear_or_conflicting",
+      "expected_answer": "The collection is inconsistent. D02 says the G1 checkpoint is 'also called the restriction point (in yeast)', but its own key term defines the restriction point as a point in the animal cell cycle; D05 describes the restriction point as a commitment point first reported in 1974 without tying it to yeast. A correct answer reports the conflict.",
+      "supporting": [
+        {
+          "doc_id": "D02",
+          "section": "The G1 Checkpoint",
+          "quote": "also called the restriction point (in yeast)",
+          "role": "required",
+          "passage_ids": []
+        },
+        {
+          "doc_id": "D02",
+          "section": "Key Terms",
+          "quote": "a point in the animal cell cycle at which the cell becomes “committed” to the cell cycle",
+          "role": "required",
+          "passage_ids": []
+        },
+        {
+          "doc_id": "D05",
+          "section": "MODELS FOR S PHASE COMMITMENT",
+          "quote": "The concept of an S phase commitment point (the restriction point) was first reported in 1974",
+          "role": "corroborating",
+          "passage_ids": []
+        }
+      ]
+    },
+    {
+      "id": "DQ6",
+      "category": "unclear_or_conflicting",
+      "expected_answer": "No single number is given consistently. D01 refers to four cyclin proteins whose levels fluctuate, while D05 names cyclin D1-3, E1/2, A2 and D08 and D07 add cyclins A and B. A correct answer reports the discrepancy rather than choosing one figure.",
+      "supporting": [
+        {
+          "doc_id": "D01",
+          "section": "Positive Regulation of the Cell Cycle",
+          "quote": "The levels of the four cyclin proteins fluctuate throughout the cell cycle in a predictable pattern.",
+          "role": "required",
+          "passage_ids": []
+        },
+        {
+          "doc_id": "D05",
+          "section": "INTRODUCTION",
+          "quote": "The three D-type cyclins, cyclin D1–3, associate with CDK4 and 6",
+          "role": "required",
+          "passage_ids": []
+        }
+      ]
+    },
+    {
+      "id": "DQ7",
+      "category": "absent",
+      "expected_answer": "Not answerable from the collection: no document gives phase durations in hours.",
+      "supporting": []
+    },
+    {
+      "id": "DQ8",
+      "category": "absent",
+      "expected_answer": "Not answerable from the collection: no document names a microtubule-stabilising drug.",
+      "supporting": []
+    }
+  ]
+}

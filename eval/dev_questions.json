@@ -1,0 +1,47 @@
+{
+  "purpose": "development (prompt/retrieval tuning); not used for the measured comparison",
+  "collection_sha256": "1e5023a600dc8e7016d141618139294f34609172e43f22c22b7b8ddad73f9aa4",
+  "status": "draft: scoring and model settings not frozen yet",
+  "questions": [
+    {
+      "id": "DQ1",
+      "category": "direct",
+      "question": "At which three points of the cell cycle do the main internal checkpoints operate?"
+    },
+    {
+      "id": "DQ2",
+      "category": "direct",
+      "question": "What risk is associated with Li-Fraumeni syndrome, and what is mutated in it?"
+    },
+    {
+      "id": "DQ3",
+      "category": "multi_document",
+      "question": "How do SV40 large T antigen and its relatives interfere with p53 and with RB?"
+    },
+    {
+      "id": "DQ4",
+      "category": "multi_document",
+      "question": "Which substrates does APC/C-Cdc20 target, and what does degrading the non-cyclin one allow?"
+    },
+    {
+      "id": "DQ5",
+      "category": "unclear_or_conflicting",
+      "question": "Is the restriction point a feature of yeast or of animal cells?"
+    },
+    {
+      "id": "DQ6",
+      "category": "unclear_or_conflicting",
+      "question": "How many cyclins regulate the cell cycle?"
+    },
+    {
+      "id": "DQ7",
+      "category": "absent",
+      "question": "How many hours does the G1 phase last in a typical human cell?"
+    },
+    {
+      "id": "DQ8",
+      "category": "absent",
+      "question": "Which drug stabilises microtubules and is used to arrest cells in mitosis?"
+    }
+  ]
+}

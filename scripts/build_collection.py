@@ -20,6 +20,18 @@ LIBRETEXTS = [  # (doc_id, url, license label, license url)
     ("D02", "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/General_Biology_(Boundless)/10%3A_Cell_Reproduction/10.03%3A_Control_of_the_Cell_Cycle/10.3B%3A_Regulation_of_the_Cell_Cycle_at_Internal_Checkpoints"),
     ("D03", "https://bio.libretexts.org/Bookshelves/Cell_and_Molecular_Biology/Basic_Cell_and_Molecular_Biology_(Bergtrom)/19%3A_Cell_Division_and_the_Cell_Cycle/19.05%3A_Disruption_of_the_Cell_Cycle_Checkpoints_Can_Cause_Cancer"),
 ]
+# Verified on the LibreTexts page tags (authorname:, license:, licenseversion:) and page text, 2026-12-19.
+LT_META = {
+    "D01": dict(authors=["Boundless (now Lumen Learning)"], book="General Biology (Boundless)", license="CC BY-SA 4.0",
+                license_url="https://creativecommons.org/licenses/by-sa/4.0/",
+                license_evidence="page tags license:ccbysa + licenseversion:40; page lists upstream OpenStax (CC BY) and Wikipedia/Wiktionary (CC BY-SA) sources"),
+    "D02": dict(authors=["Boundless (now Lumen Learning)"], book="General Biology (Boundless)", license="CC BY-SA 4.0",
+                license_url="https://creativecommons.org/licenses/by-sa/4.0/",
+                license_evidence="page tags license:ccbysa + licenseversion:40"),
+    "D03": dict(authors=["Gerald Bergtrom"], book="Basic Cell and Molecular Biology (Bergtrom)", license="CC BY (version not stated on page)",
+                license_url=None, source_listed_on_page="https://dc.uwm.edu/biosci_facbooks_bergtrom/10/",
+                license_evidence="page tag license:ccby, no licenseversion tag; the UWM source page returned no content to an automated request"),
+}
 PMC = [("D04", "PMC9090780"), ("D05", "PMC7736809"), ("D06", "PMC6534075"),
        ("D07", "PMC6993828"), ("D08", "PMC9273091")]
 
@@ -123,6 +135,8 @@ def libretexts_docs(key, retrieved):
                          license_evidence="page license tag 'license:%s' in LibreTexts HTML" % next(iter(tag)),
                          text="\n\n".join([r["title"], ""] + kept), words=words,
                          truncated=len(kept) < len(paras), retrieved=retrieved))
+    for d in docs:
+        d.update(LT_META[d["doc_id"]])
     return docs
 
 

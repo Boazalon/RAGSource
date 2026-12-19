@@ -9,15 +9,18 @@
       "journal": null,
       "year": null,
       "doi": null,
-      "authors": [],
-      "license": "CC BY-SA",
-      "license_url": null,
-      "license_evidence": "page license tag 'license:ccbysa' in LibreTexts HTML",
+      "authors": [
+        "Boundless (now Lumen Learning)"
+      ],
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license_evidence": "page tags license:ccbysa + licenseversion:40; page lists upstream OpenStax (CC BY) and Wikipedia/Wiktionary (CC BY-SA) sources",
       "words": 1369,
       "truncated": false,
       "retrieved": "2026-12-19",
       "sha256": "d0cbd2787a0d75ad1dd94a13cfd0ff3f43019ee9c46fa0f0051a4cc5a213a8ae",
-      "words_in_file": 1376
+      "words_in_file": 1376,
+      "book": "General Biology (Boundless)"
     },
     {
       "doc_id": "D02",
@@ -27,15 +30,18 @@
       "journal": null,
       "year": null,
       "doi": null,
-      "authors": [],
-      "license": "CC BY-SA",
-      "license_url": null,
-      "license_evidence": "page license tag 'license:ccbysa' in LibreTexts HTML",
+      "authors": [
+        "Boundless (now Lumen Learning)"
+      ],
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "license_evidence": "page tags license:ccbysa + licenseversion:40",
       "words": 716,
       "truncated": false,
       "retrieved": "2026-12-19",
       "sha256": "3a9b9c9e571b4717f5f0c456763a6a82cbd23187c46f9e6060db35baba25bc45",
-      "words_in_file": 725
+      "words_in_file": 725,
+      "book": "General Biology (Boundless)"
     },
     {
       "doc_id": "D03",
@@ -45,15 +51,19 @@
       "journal": null,
       "year": null,
       "doi": null,
-      "authors": [],
-      "license": "CC BY",
+      "authors": [
+        "Gerald Bergtrom"
+      ],
+      "license": "CC BY (version not stated on page)",
       "license_url": null,
-      "license_evidence": "page license tag 'license:ccby' in LibreTexts HTML",
+      "license_evidence": "page tag license:ccby, no licenseversion tag; the UWM source page returned no content to an automated request",
       "words": 1470,
       "truncated": true,
       "retrieved": "2026-12-19",
       "sha256": "2023dd603a07c24b8b245dc768eb3b8fc994ac1199f62a5d7c461e1fd8d9fd15",
-      "words_in_file": 1480
+      "words_in_file": 1480,
+      "book": "Basic Cell and Molecular Biology (Bergtrom)",
+      "source_listed_on_page": "https://dc.uwm.edu/biosci_facbooks_bergtrom/10/"
     },
     {
       "doc_id": "D04",
