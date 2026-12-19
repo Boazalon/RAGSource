@@ -81,7 +81,7 @@ Nothing is marked Verified without evidence. Four tracks are kept apart: **Impl*
 
 ## E. Open items
 
-- Subject approved (cell cycle, D-004); collection D01-D08 approved 2026-12-19; question categories (D-005) approved. Embedding model, vector index, answering model, tokenizer, chunking and IDs: **proposed** in D-007 to D-012, awaiting approval (nothing installed or called). GraphRAG implementation: undecided. TDD function and layout: D-006.
+- Subject approved (cell cycle, D-004); collection D01-D08 approved 2026-12-19; question categories (D-005) approved. Embedding model, vector index, answering model, tokenizer, chunking and IDs: **accepted** with five conditions in D-007 to D-012 (2026-12-19); answering model recommended `google/gemma-4-31b-it:free`; nothing installed, downloaded or inferred yet; install and model download still need a go-ahead. GraphRAG implementation: undecided. TDD function and layout: D-006.
 - Moodle deadline: not in the PDF; student to record here.
 
 ## F. M2 TDD evidence (live, 2026-12-19, Python 3.14.7, `unittest`, no network)
