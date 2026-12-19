@@ -1,0 +1,132 @@
+{
+ "run_id": "83c9fe20",
+ "date": "2026-12-19",
+ "judged_by": "management review, as reported by the student; recorded verbatim, not re-judged by the assistant",
+ "scales": {
+  "answer_correctness": [
+   "correct",
+   "partly_correct",
+   "incorrect"
+  ],
+  "citation_support": [
+   "supported",
+   "partly_supported",
+   "unsupported",
+   "not_applicable"
+  ]
+ },
+ "judgments": [
+  {
+   "question": "EQ1",
+   "method": "rag",
+   "answer_correctness": "correct",
+   "citation_support": "supported",
+   "note": ""
+  },
+  {
+   "question": "EQ1",
+   "method": "graph",
+   "answer_correctness": "correct",
+   "citation_support": "supported",
+   "note": ""
+  },
+  {
+   "question": "EQ2",
+   "method": "rag",
+   "answer_correctness": "correct",
+   "citation_support": "supported",
+   "note": ""
+  },
+  {
+   "question": "EQ2",
+   "method": "graph",
+   "answer_correctness": "correct",
+   "citation_support": "supported",
+   "note": ""
+  },
+  {
+   "question": "EQ3",
+   "method": "rag",
+   "answer_correctness": "correct",
+   "citation_support": "supported",
+   "note": ""
+  },
+  {
+   "question": "EQ3",
+   "method": "graph",
+   "answer_correctness": "partly_correct",
+   "citation_support": "supported",
+   "note": "omitted the specific DNA damage types"
+  },
+  {
+   "question": "EQ4",
+   "method": "rag",
+   "answer_correctness": "correct",
+   "citation_support": "supported",
+   "note": ""
+  },
+  {
+   "question": "EQ4",
+   "method": "graph",
+   "answer_correctness": "correct",
+   "citation_support": "supported",
+   "note": ""
+  },
+  {
+   "question": "EQ5",
+   "method": "rag",
+   "answer_correctness": "correct",
+   "citation_support": "supported",
+   "note": ""
+  },
+  {
+   "question": "EQ5",
+   "method": "graph",
+   "answer_correctness": "correct",
+   "citation_support": "supported",
+   "note": ""
+  },
+  {
+   "question": "EQ6",
+   "method": "rag",
+   "answer_correctness": "correct",
+   "citation_support": "supported",
+   "note": ""
+  },
+  {
+   "question": "EQ6",
+   "method": "graph",
+   "answer_correctness": "correct",
+   "citation_support": "supported",
+   "note": ""
+  },
+  {
+   "question": "EQ7",
+   "method": "rag",
+   "answer_correctness": "correct",
+   "citation_support": "not_applicable",
+   "note": ""
+  },
+  {
+   "question": "EQ7",
+   "method": "graph",
+   "answer_correctness": "correct",
+   "citation_support": "not_applicable",
+   "note": ""
+  },
+  {
+   "question": "EQ8",
+   "method": "rag",
+   "answer_correctness": "correct",
+   "citation_support": "supported",
+   "note": ""
+  },
+  {
+   "question": "EQ8",
+   "method": "graph",
+   "answer_correctness": "correct",
+   "citation_support": "not_applicable",
+   "note": ""
+  }
+ ]
+}

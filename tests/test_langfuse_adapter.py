@@ -192,5 +192,24 @@ class ComparisonTableTests(unittest.TestCase):
         self.assertIn("\"stored text\"", text)  # cited text comes from the saved passage
 
 
+    def test_recorded_judgments_fill_the_columns_and_the_summary_counts_them(self):
+        from scripts.make_comparison import markdown, rows_for, summary
+
+        judgments = [{"question": "EQ1", "method": "rag", "answer_correctness": "correct", "citation_support": "supported", "note": ""},
+                     {"question": "EQ1", "method": "graph", "answer_correctness": "partly_correct", "citation_support": "not_applicable", "note": "n"}]
+        records = [self.record(), self.record(method="graph")]
+        rows = rows_for(records, {}, judgments)
+        self.assertEqual(["correct", "partly_correct"], [r["answer_correctness"] for r in rows])
+        self.assertIn("| GraphRAG | 0 | 1 | 0 | 0 | 0 | 0 | 1 |", "\n".join(summary(rows)))
+        self.assertIn("note: n", markdown(records, rows, {"EQ1": {"expected_answer": "ref", "supporting": []}}, {}))
+
+    def test_the_judgment_file_uses_only_allowed_values_and_covers_all_sixteen_runs(self):
+        data = json.loads((ROOT / "eval" / "runs" / "judgments_83c9fe20.json").read_text())
+        self.assertEqual(16, len({(j["question"], j["method"]) for j in data["judgments"]}))
+        for j in data["judgments"]:
+            self.assertIn(j["answer_correctness"], data["scales"]["answer_correctness"])
+            self.assertIn(j["citation_support"], data["scales"]["citation_support"])
+
+
 if __name__ == "__main__":
     unittest.main()
