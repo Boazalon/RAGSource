@@ -1,45 +1,56 @@
 # RAGSource
 
-Python CLI that answers questions over a fixed document collection with RAG or GraphRAG and verified citations (Assignment 3, Exercise 1).
+Python CLI that answers questions about a fixed collection of eight open-licensed documents on the cell cycle, with ordinary RAG or GraphRAG, and shows the exact passages behind each answer (Assignment 3, Exercise 1). Every citation is checked by code: the displayed quote and URL always come from the saved passages, never from the model.
 
-## Tests
+Requirements, decisions and evidence: [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md), [docs/DECISIONS.md](docs/DECISIONS.md), [docs/evidence/](docs/evidence/). Sources and licences of the documents: [NOTICE.md](NOTICE.md).
 
-Offline unit tests (standard library only, no network or API keys):
+## Setup (fresh clone)
 
-```
-uv run python -m unittest discover -s tests -t . -v
-```
-
-Evaluation data consistency check: `python3 scripts/check_eval_data.py`
-
-## Setup and index
+Needs [uv](https://docs.astral.sh/uv/) and about 1 GB of disk for the environment plus about 120 MB for the model files.
 
 ```
-uv sync                                   # Python 3.12 environment
-uv run python -m scripts.fetch_models     # fetches the pinned embedding model and the Gemma tokenizer files if missing
-HF_HUB_OFFLINE=1 uv run python -m scripts.build_index   # builds the index, or reuses the saved one
-uv run python -m scripts.map_eval_passages --check      # eval quotes still map to the same passages
+uv sync                                  # locked environment (uv.lock), Python 3.12
+cp .env.example .env                     # then fill in the keys you need (see "Keys")
+uv run python -m scripts.fetch_models    # downloads the pinned embedding model and the Gemma tokenizer files if missing (network, once)
+HF_HUB_OFFLINE=1 uv run python -m scripts.build_index        # builds the vector index (reused if already valid)
+uv run python -m scripts.build_graph --merge-only            # rebuilds the graph offline from docs/evidence/graph_build.json (no model call)
 ```
+
+`index/` is git-ignored and rebuilt by these two commands. Building the graph from scratch (`--full`) calls the paid model and is not needed.
 
 ## Using the CLI
 
 ```
-HF_HUB_OFFLINE=1 uv run python -m ragsource            # choose rag or graph, then ask questions
+HF_HUB_OFFLINE=1 uv run python -m ragsource            # choose rag or graph, then ask questions; --help lists the options and the test command
+HF_HUB_OFFLINE=1 uv run python -m ragsource --method graph
 ```
 
-GraphRAG needs `index/graph.json` (built once with `uv run python -m scripts.build_graph --full`, which calls the paid model; or rebuilt offline from the saved evidence with `--merge-only`). Inside a session: `/method` switches method, `/graph <entity>` shows a graph node with its relationships, quotes and source passages, `/passage <ID>` shows a stored passage, `exit` quits. Offline checks of the graph: `uv run python -m scripts.verify_graph` and `HF_HUB_OFFLINE=1 uv run python -m scripts.check_graph_retrieval`.
+In a session: type a question; `/method` switches the method; `/graph <entity>` shows a graph node with its relationships, quotes and source passages; `/passage <ID>` shows a stored passage; `exit` quits. The CLI prints the method, the model and the evidence token count and tokenizer, and marks answers whose citations could not be verified. **Each question uses at most 3 API requests** (retries and JSON re-asks included); this needs `OPENROUTER_API_KEY` and spends a few hundredths of a cent per question.
 
-## Evaluation (protocol frozen in `eval/protocol.json`)
+Logs: `logs/ragsource.log` (git-ignored), one line per event with timestamp, level, run ID and component: start-up stages with durations, question received, retrieval duration, each model call (status, time), query completion (status, citations, tokens, time) and errors with tracebacks. Keys are never logged.
+
+## Tests and verification (offline, no keys, no network, no paid calls)
 
 ```
-uv run python -m scripts.run_eval --dev DQ3 --method graph --tracer local   # one development question, at most 2 model requests and $0.02
-uv run python -m scripts.run_eval --measured --approved-by-student          # the 16 measured runs; not run yet
+uv run python -m unittest discover -s tests -t . -v        # all automated tests
+python3 scripts/check_eval_data.py                          # evaluation data: categories, quotes, collection hash
+uv run python -m scripts.map_eval_passages --check          # evaluation quotes still map to the same passage IDs
+uv run python -m scripts.verify_graph                       # graph provenance: every stored quote occurs in its passage
+HF_HUB_OFFLINE=1 uv run python -m scripts.check_graph_retrieval   # GraphRAG retrieval on the development questions
 ```
 
-Both modes first compare the live pipeline with the frozen protocol and stop on any difference. The measured mode needs the student's explicit approval. Langfuse (`--tracer langfuse`) needs keys in `.env` and the `langfuse` package (see D-016).
+The TDD function is `resolve_citations` (`ragsource/citations.py`, tests in `tests/test_citations.py`); its Red, Green and Refactor commits are in the Git history.
 
-Langfuse setup: put `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_BASE_URL` in `.env`, then `uv run python -m scripts.upload_dataset` (uploads the eight items and reads them back) and `uv run python -m scripts.run_eval --dev DQ3 --method graph --tracer langfuse`.
+## Evaluation (done once; frozen)
 
-Check a trace remotely against its local report: `uv run python -m scripts.verify_trace docs/evidence/dev_trace_DQ3_graph_langfuse.json`.
+The protocol is frozen in `eval/protocol.json`. The measured run `83c9fe20` (8 questions x 2 methods) is saved in `eval/runs/` together with the judgments and the comparison table (`comparison_83c9fe20.md`, `.csv`). **Do not rerun it to improve results.** The runner refuses to start unless the live pipeline equals the protocol and the student passes `--approved-by-student`; it is paid (about $0.008) and needs Langfuse keys. Rebuild the table from the saved records, offline:
 
-Measured run and scoring: `uv run python -m scripts.run_eval --measured --approved-by-student --tracer langfuse` (done once, run `83c9fe20`; do not rerun to improve results), `uv run python -m scripts.verify_measured_links eval/runs/measured_83c9fe20.jsonl` (reads every trace and link back from Langfuse), `uv run python -m scripts.make_comparison eval/runs/measured_83c9fe20.jsonl` (rebuilds the table in `eval/runs/comparison_83c9fe20.md` and `.csv` for manual scoring).
+```
+uv run python -m scripts.make_comparison eval/runs/measured_83c9fe20.jsonl
+```
+
+Commands that need keys and network (not required to use or test the program): `scripts.run_eval`, `scripts.upload_dataset`, `scripts.verify_trace`, `scripts.verify_measured_links` (Langfuse), `scripts.build_collection` (Exa), `scripts.build_graph --full`, `scripts.live_smoke`.
+
+## Keys
+
+Keys live only in `.env` (git-ignored; `.env.example` has empty values): `OPENROUTER_API_KEY` (the CLI), `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL` (Langfuse scripts), `EXA_API_KEY` (only to rebuild the collection). The CLI needs only the first.
