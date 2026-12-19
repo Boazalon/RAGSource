@@ -327,14 +327,18 @@ def _from_result(base, result, trace_source):
 
 # --- a whole run ----------------------------------------------------------------------------------------------
 
-def run_evaluation(questions, engines, protocol, budget, tracer=None, sink=None):
+def run_evaluation(questions, engines, protocol, budget, tracer=None, sink=None, checkpoint=None, skip=(), run_id=None):
     """Run every question with every method (protocol order). ``engines[method]`` is a dict with ``retrieve``,
     ``llm``, ``count_tokens``, ``tokenizer_label`` and optional ``trace_source``. Each record goes to ``sink``
-    as soon as it exists, so a crash keeps earlier results. Failed runs are kept, not retried."""
-    run_id = uuid.uuid4().hex[:8]
+    as soon as it exists, so a crash keeps earlier results. Failed runs are kept, not retried. ``checkpoint(record)``
+    is called once, after the first record (it may raise to stop the run); ``skip`` holds (question id, method) pairs
+    that already have a record (resuming), which are never run again."""
+    run_id = run_id or uuid.uuid4().hex[:8]
     records = []
     for question in questions:
         for method in protocol["methods"]:
+            if (question["id"], method) in skip:
+                continue
             engine = engines[method]
             record = evaluate_question(question, method, engine["retrieve"], engine["llm"], engine["count_tokens"],
                                        engine["tokenizer_label"], protocol, budget, tracer,
@@ -342,6 +346,8 @@ def run_evaluation(questions, engines, protocol, budget, tracer=None, sink=None)
             records.append(record)
             if sink:
                 sink(record)
+            if checkpoint and len(records) == 1:
+                checkpoint(record)
     return records
 
 
@@ -358,3 +364,12 @@ def totals(records):
 
 def record_as_dict(record):
     return asdict(record)
+
+
+def resume_state(saved, budget):
+    """From records saved by an interrupted run: the pairs already done, and the budget charged with their usage."""
+    for r in saved:
+        budget.requests += r["http_requests"]
+        budget.prompt_tokens += r["prompt_tokens"] or 0
+        budget.completion_tokens += r["completion_tokens"] or 0
+    return {(r["question_id"], r["method"]) for r in saved}

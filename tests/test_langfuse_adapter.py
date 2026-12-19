@@ -12,6 +12,14 @@ ROOT = Path(__file__).resolve().parent.parent
 PROTOCOL = load_protocol(ROOT / "eval" / "protocol.json")
 
 
+_keys = iter(range(1000))
+
+
+def _unique_key():
+    """The SDK shares one client per public key, so every test needs its own key (and its own exporter)."""
+    return f"pk-test-{next(_keys)}"
+
+
 class Remote:
     def __init__(self, item):
         self.id, self.input, self.expected_output, self.metadata = item["id"], item["input"], item["expected_output"], item["metadata"]
@@ -54,7 +62,7 @@ class TracerTests(unittest.TestCase):
         from ragsource.langfuse_tracer import LangfuseTracer
 
         exporter = InMemorySpanExporter()
-        client = Langfuse(public_key="pk-test", secret_key="sk-test", base_url="http://127.0.0.1:9", span_exporter=exporter,
+        client = Langfuse(public_key=_unique_key(), secret_key="sk-test", base_url="http://127.0.0.1:9", span_exporter=exporter,
                           tracing_enabled=True)
         tracer = LangfuseTracer(client)
         with tracer.observe("span", "question EQX / rag", input={"question": "q"}, metadata={"method": "rag"},
@@ -78,6 +86,84 @@ class TracerTests(unittest.TestCase):
         self.assertIn("[D01-P1] text", generation["langfuse.observation.input"])
         self.assertEqual("retriever", spans["retrieve"].attributes["langfuse.observation.type"])
         self.assertIn("rag", root_span.attributes["langfuse.trace.tags"])
+
+
+
+class LinkageTests(unittest.TestCase):
+    def tracer(self):
+        from langfuse import Langfuse
+
+        from ragsource.langfuse_tracer import LangfuseTracer
+
+        exporter = InMemorySpanExporter()
+        client = Langfuse(public_key=_unique_key(), secret_key="sk-test", base_url="http://127.0.0.1:9", span_exporter=exporter)
+        tracer = LangfuseTracer(client)
+        tracer.link_to_dataset("ds-1", "proj-1", ["EQ1", "EQ2"], {"rag": "run-rag", "graph": "run-graph"})
+        return tracer, client, exporter
+
+    def spans(self, client, exporter):
+        client._resources.tracer_provider.force_flush()
+        return {s.name: s for s in exporter.get_finished_spans()}
+
+    def test_root_and_children_carry_the_dataset_item_run_attributes(self):
+        import hashlib
+
+        tracer, client, exporter = self.tracer()
+        with tracer.observe("span", "q", metadata={"question_id": "EQ2", "method": "graph"}):
+            with tracer.observe("retriever", "retrieve"):
+                pass
+        spans = self.spans(client, exporter)
+        expected_id = hashlib.sha256(json.dumps(["langfuse-experiment-v1", "proj-1", "ds-1", "run-graph"],
+                                                separators=(",", ":")).encode()).hexdigest()[:16]
+        for name in ("q", "retrieve"):
+            a = spans[name].attributes
+            self.assertEqual((expected_id, "run-graph", "ds-1", "EQ2"),
+                             (a["langfuse.experiment.id"], a["langfuse.experiment.name"],
+                              a["langfuse.experiment.dataset.id"], a["langfuse.experiment.item.id"]), name)
+            self.assertEqual("sdk-experiment", a["langfuse.environment"], name)
+        self.assertEqual(format(spans["q"].context.span_id, "016x"),
+                         spans["retrieve"].attributes["langfuse.experiment.item.root_observation_id"])
+
+    def test_the_two_methods_of_one_question_belong_to_different_runs(self):
+        tracer, client, exporter = self.tracer()
+        for method in ("rag", "graph"):
+            with tracer.observe("span", f"q {method}", metadata={"question_id": "EQ1", "method": method}):
+                pass
+        spans = self.spans(client, exporter)
+        ids = {spans[f"q {m}"].attributes["langfuse.experiment.id"] for m in ("rag", "graph")}
+        self.assertEqual(2, len(ids))
+
+    def test_a_question_that_is_not_a_dataset_item_is_refused(self):
+        tracer, _, _ = self.tracer()
+        with self.assertRaises(ValueError):
+            with tracer.observe("span", "q", metadata={"question_id": "DQ1", "method": "rag"}):
+                pass
+
+    def test_unlinked_roots_stay_plain_traces(self):
+        from langfuse import Langfuse
+
+        from ragsource.langfuse_tracer import LangfuseTracer
+
+        exporter = InMemorySpanExporter()
+        client = Langfuse(public_key=_unique_key(), secret_key="sk-test", base_url="http://127.0.0.1:9", span_exporter=exporter)
+        with LangfuseTracer(client).observe("span", "plain", metadata={"question_id": "EQ1", "method": "rag"}):
+            pass
+        client._resources.tracer_provider.force_flush()
+        self.assertNotIn("langfuse.experiment.id", exporter.get_finished_spans()[0].attributes)
+
+    def test_linkage_check_accepts_the_right_item_and_rejects_wrong_ones(self):
+        from types import SimpleNamespace as NS
+
+        from scripts.verify_trace import check_linkage
+
+        record = {"trace_id": "t1", "question_id": "EQ1"}
+        good = NS(trace_id="t1", experiment_item_id="EQ1", experiment_dataset_id="ds-1", experiment_name="run-rag", expected_output={"a": 1})
+        self.assertTrue(all(ok for _, ok, _ in check_linkage([good], record, "ds-1", "run-rag")))
+        for field, value in (("experiment_item_id", "EQ2"), ("experiment_dataset_id", "other"), ("experiment_name", "run-graph")):
+            bad = NS(**{**good.__dict__, field: value})
+            self.assertFalse(all(ok for _, ok, _ in check_linkage([bad], record, "ds-1", "run-rag")), field)
+        self.assertFalse(check_linkage([], record, "ds-1", "run-rag")[0][1])
+        self.assertFalse(check_linkage([good, good], record, "ds-1", "run-rag")[0][1])
 
 
 if __name__ == "__main__":

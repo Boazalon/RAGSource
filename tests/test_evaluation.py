@@ -7,7 +7,7 @@ from pathlib import Path
 from ragsource.answer import INSTRUCTIONS
 from ragsource.evaluation import (BudgetExceeded, NullTracer, QuestionFileError, RecordingTracer, RunBudget,
                                   check_protocol, evaluate_question, file_sha256, load_protocol, load_questions,
-                                  run_evaluation, text_sha256, totals)
+                                  resume_state, run_evaluation, text_sha256, totals)
 from ragsource.llm import OpenRouterClient
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -182,6 +182,44 @@ class WholeRunTests(unittest.TestCase):
         summary = totals(records)
         self.assertEqual((2, 1, 4), (summary["runs"], summary["runs_without_cost"], summary["http_requests"]))
         self.assertAlmostEqual(1000 * 2e-7 + 50 * 4e-7, summary["estimated_cost_usd"])
+
+
+class CheckpointAndResumeTests(unittest.TestCase):
+    engines = staticmethod(lambda rag, graph: WholeRunTests().engines(rag, graph))
+
+    def test_checkpoint_runs_once_after_the_first_record_and_can_stop_the_run(self):
+        rig, saved, seen = Rig([http(GOOD)] * 4), [], []
+
+        def checkpoint(record):
+            seen.append(record.method)
+            raise SystemExit("stop")
+
+        with self.assertRaises(SystemExit):
+            run_evaluation([QUESTION], self.engines(rig, rig), PROTOCOL, rig.budget, sink=saved.append, checkpoint=checkpoint)
+        self.assertEqual((["rag"], 1, 1), (seen, len(saved), len(rig.sent)))  # the first record is kept, nothing else ran
+
+    def test_resume_skips_finished_pairs_and_charges_their_usage_to_the_caps(self):
+        first = Rig([http(GOOD, 1000, 50), http(GOOD)])
+        done = run_evaluation([QUESTION], self.engines(first, first), PROTOCOL, first.budget)[:1]
+        rig = Rig([http(GOOD)])
+        skip = resume_state([r.__dict__ for r in done], rig.budget)
+        self.assertEqual({("EQX", "rag")}, skip)
+        self.assertEqual((1, 1000, 50), (rig.budget.requests, rig.budget.prompt_tokens, rig.budget.completion_tokens))
+        records = run_evaluation([QUESTION], self.engines(rig, rig), PROTOCOL, rig.budget, skip=skip)
+        self.assertEqual([("EQX", "graph")], [(r.question_id, r.method) for r in records])
+        self.assertEqual(1, len(rig.sent))
+
+
+class MeasuredModeGuardTests(unittest.TestCase):
+    def test_measured_mode_needs_approval_and_a_langfuse_tracer(self):
+        from scripts.run_eval import main
+
+        with self.assertRaises(SystemExit) as no_approval:
+            main(["--measured"])
+        self.assertIn("approval", str(no_approval.exception))
+        with self.assertRaises(SystemExit) as no_tracer:
+            main(["--measured", "--approved-by-student", "--tracer", "local"])
+        self.assertIn("--tracer langfuse", str(no_tracer.exception))
 
 
 class PromptIsolationTests(unittest.TestCase):
