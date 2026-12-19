@@ -20,9 +20,10 @@ from ragsource.tokens import GEMMA_LABEL, load_gemma_counter
 
 log = logging.getLogger("live_smoke")
 ROOT = Path(__file__).resolve().parent.parent
-MAX_REQUESTS = 3
+MAX_REQUESTS = 2  # student cap for the paid run, retries and JSON re-asks included
+SPEND_ALLOWANCE = 0.02  # USD
 # Manually selected order (D-011). The second model has the identical tokenizer.json (same SHA-256).
-MODELS = ["google/gemma-4-31b-it:free", "google/gemma-4-26b-a4b-it:free"]
+MODELS = [sys.argv[2]] if len(sys.argv) > 2 else ["google/gemma-4-31b-it:free", "google/gemma-4-26b-a4b-it:free"]
 
 
 def load_env_file(path):
@@ -53,6 +54,18 @@ class CappedTransport:
             raise RuntimeError(f"request cap of {MAX_REQUESTS} reached")
         self.requests += 1
         return urllib_transport(url, headers, body, timeout)
+
+
+def pricing(model):
+    """(prompt, completion) USD per token from the public model list, or None when unavailable."""
+    try:
+        with urllib.request.urlopen("https://openrouter.ai/api/v1/models", timeout=30) as response:
+            for m in json.load(response)["data"]:
+                if m["id"] == model:
+                    return float(m["pricing"]["prompt"]), float(m["pricing"]["completion"])
+    except Exception as error:
+        log.warning("pricing unavailable: %s", type(error).__name__)
+    return None
 
 
 def show(label, info):
@@ -98,6 +111,12 @@ def main():
                  result.prompt_tokens or "unavailable", result.completion_tokens or "unavailable",
                  result.evidence_tokens, result.evidence_limit, result.tokenizer)
         log.info("elapsed=%.2fs model_calls=%d", result.elapsed_seconds, result.model_calls)
+        price = pricing(result.model.split(":")[0] if False else MODELS[0])
+        if price and result.prompt_tokens:
+            cost = result.prompt_tokens * price[0] + result.completion_tokens * price[1]
+            log.info("estimated cost from usage x listed price: $%.6f (allowance $%.2f)", cost, SPEND_ALLOWANCE)
+        else:
+            log.info("estimated cost: unavailable")
         log.info("cited=%s unknown=%s expected supporting=%s", [c.passage_id for c in result.citations],
                  result.unknown_ids, [i for s in expected["supporting"] for i in s["passage_ids"]])
         for c in result.citations:
