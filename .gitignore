@@ -44,3 +44,6 @@ scratch/
 *.mov
 *.mp4
 *.zip
+
+# Built vector index (rebuilt by scripts/build_index.py)
+index/
