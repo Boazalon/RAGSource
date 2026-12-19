@@ -1,0 +1,392 @@
+{
+  "label": "live",
+  "date": "2026-12-19",
+  "model": "google/gemma-4-31b-it",
+  "revision": "efd7bc6",
+  "settings": {
+    "temperature": 0,
+    "max_tokens": 3000,
+    "passage_ids": [
+      "D03-P14",
+      "D04-P10",
+      "D07-P9"
+    ],
+    "max_requests": 2,
+    "allowance_usd": 0.01
+  },
+  "chat_requests": 1,
+  "attempts": [
+    {
+      "prompt_tokens": 755,
+      "completion_tokens": 2011,
+      "elapsed_seconds": 9.21,
+      "raw_output": "{\"passages\": [{\"passage_id\": \"D03-P14\", \"entities\": [{\"name\": \"S phase\", \"type\": \"phase\", \"quote\": \"S phase\"}, {\"name\": \"SV40 large T antigen\", \"type\": \"protein\", \"quote\": \"SV40 large T antigen\"}, {\"name\": \"host cell nucleus\", \"type\": \"structure\", \"quote\": \"host cell nucleus\"}, {\"name\": \"p53\", \"type\": \"protein\", \"quote\": \"p53\"}, {\"name\": \"cancerous tumors\", \"type\": \"disease\", \"quote\": \"cancerous tumors\"}, {\"name\": \"cell cycle\", \"type\": \"process\", \"quote\": \"cell cycle\"}, {\"name\": \"viral and host cell DNA\", \"type\": \"other\", \"quote\": \"viral and host cell DNA\"}], \"relations\": [{\"source\": \"SV40 large T antigen\", \"relation\": \"enters\", \"target\": \"host cell nucleus\", \"quote\": \"SV40 large T antigen (made soon after infection) enters the host cell nucleus\"}, {\"source\": \"SV40 large T antigen\", \"relation\": \"binds to\", \"target\": \"p53\", \"quote\": \"large T antigen also binds to p53\"}, {\"source\": \"SV40 large T antigen\", \"relation\": \"deregulates\", \"target\": \"cell cycle\", \"quote\": \"Deregulation of the cell cycle by large T antigen\"}, {\"source\": \"SV40 large T antigen\", \"relation\": \"ensures progress to\", \"target\": \"S phase\", \"quote\": \"large T antigen ensures progress to the S phase\"}]}, {\"passage_id\": \"D04-P10\", \"entities\": [{\"name\": \"RB\", \"type\": \"protein\", \"quote\": \"RB\"}, {\"name\": \"RB1 gene\", \"type\": \"gene\", \"quote\": \"RB1 gene\"}, {\"name\": \"adenovirus E1A protein\", \"type\": \"protein\", \"quote\": \"adenovirus E1A protein\"}, {\"name\": \"simian virus SV40 large tumor antigen\", \"type\": \"protein\", \"quote\": \"simian virus SV40 large tumor antigen\"}, {\"name\": \"human papillomavirus HPV E7 protein\", \"type\": \"protein\", \"quote\": \"human papillomavirus HPV E7 protein\"}, {\"name\": \"E2F transcription factor family\", \"type\": \"protein\", \"quote\": \"E2F transcription factor family\"}, {\"name\": \"large T antigen\", \"type\": \"protein\", \"quote\": \"large T antigen\"}, {\"name\": \"Merkel cell polyomavirus (MCPyV)\", \"type\": \"virus\", \"quote\": \"Merkel cell polyomavirus (MCPyV)\"}, {\"name\": \"Merkel cell carcinoma (MCC)\", \"type\": \"disease\", \"quote\": \"Merkel cell carcinoma (MCC)\"}, {\"name\": \"HPV E7\", \"type\": \"protein\", \"quote\": \"HPV E7\"}], \"relations\": [{\"source\": \"adenovirus E1A protein\", \"relation\": \"disrupt the interaction of\", \"target\": \"RB\", \"quote\": \"adenovirus E1A protein, simian virus SV40 large tumor antigen, and human papillomavirus HPV E7 protein disrupt the interaction of RB with the E2F transcription factor family\"}, {\"source\": \"simian virus SV40 large tumor antigen\", \"relation\": \"disrupt the interaction of\", \"target\": \"RB\", \"quote\": \"adenovirus E1A protein, simian virus SV40 large tumor antigen, and human papillomavirus HPV E7 protein disrupt the interaction of RB with the E2F transcription factor family\"}, {\"source\": \"human papillomavirus HPV E7 protein\", \"relation\": \"disrupt the interaction of\", \"target\": \"RB\", \"quote\": \"adenovirus E1A protein, simian virus SV40 large tumor antigen, and human papillomavirus HPV E7 protein disrupt the interaction of RB with the E2F transcription factor family\"}, {\"source\": \"RB\", \"relation\": \"interacts with\", \"target\": \"E2F transcription factor family\", \"quote\": \"interaction of RB with the E2F transcription factor family\"}, {\"source\": \"large T antigen\", \"relation\": \"forms complexes with\", \"target\": \"RB\", \"quote\": \"large T antigen expressed in cells infected with Merkel cell polyomavirus (MCPyV) contributes to the development of Merkel cell carcinoma (MCC) by forming complexes with RB\"}, {\"source\": \"large T antigen\", \"relation\": \"contributes to the development of\", \"target\": \"Merkel cell carcinoma (MCC)\", \"quote\": \"large T antigen expressed in cells infected with Merkel cell polyomavirus (MCPyV) contributes to the development of Merkel cell carcinoma (MCC)\"}, {\"source\": \"HPV E7\", \"relation\": \"interference with\", \"target\": \"RB\", \"quote\": \"HPV E7 has a substantial impact on the development of human cancer through interference with RB function\"}] }, {\"passage_id\": \"D07-P9\", \"entities\": [{\"name\": \"SAC\", \"type\": \"complex\", \"quote\": \"SAC\"}, {\"name\": \"APC/C Cdc20\", \"type\": \"complex\", \"quote\": \"APC/C Cdc20\"}, {\"name\": \"Mitotic Checkpoint Complex (MCC)\", \"type\": \"complex\", \"quote\": \"Mitotic Checkpoint Complex (MCC)\"}, {\"name\": \"Mad2\", \"type\": \"protein\", \"quote\": \"Mad2\"}, {\"name\": \"Bub3\", \"type\": \"protein\", \"quote\": \"Bub3\"}, {\"name\": \"BubR1\", \"type\": \"protein\", \"quote\": \"BubR1\"}, {\"name\": \"Cdc20\", \"type\": \"protein\", \"quote\": \"Cdc20\"}, {\"name\": \"APC/C\", \"type\": \"complex\", \"quote\": \"APC/C\"}, {\"name\": \"kinetochores\", \"type\": \"structure\", \"quote\": \"kinetochores\"}, {\"name\": \"Plk1\", \"type\": \"protein\", \"quote\": \"Plk1\"}, {\"name\": \"Aurora B\", \"type\": \"protein\", \"quote\": \"Aurora B\"}, {\"name\": \"Mps1\", \"type\": \"protein\", \"quote\": \"Mps1\"}, {\"name\": \"Cdk1\", \"type\": \"protein\", \"quote\": \"Cdk1\"}], \"relations\": [{\"source\": \"SAC\", \"relation\": \"inhibits\", \"target\": \"APC/C Cdc20\", \"quote\": \"The SAC inhibits APC/C Cdc20 activation\"}, {\"source\": \"SAC\", \"relation\": \"forms\", \"target\": \"Mitotic Checkpoint Complex (MCC)\", \"quote\": \"The SAC inhibits APC/C Cdc20 activation by forming a diffusible Mitotic Checkpoint Complex (MCC)\"}, {\"source\": \"Mitotic Checkpoint Complex (MCC)\", \"relation\": \"composed of\", \"target\": \"Mad2\", \"quote\": \"Mitotic Checkpoint Complex (MCC), composed of the proteins Mad2, Bub3, BubR1, and Cdc20 itself\"}, {\"source\": \"Mitotic Checkpoint Complex (MCC)\", \"relation\": \"composed of\", \"target\": \"Bub3\", \"quote\": \"Mitotic Checkpoint Complex (MCC), composed of the proteins Mad2, Bub3, BubR1, and Cdc20 itself\"}, {\"source\": \"Mitotic Checkpoint Complex (MCC)\", \"relation\": \"composed of\", \"target\": \"BubR1\", \"quote\": \"Mitotic Checkpoint Complex (MCC), composed of the proteins Mad2, Bub3, BubR1, and Cdc20 itself\"}, {\"source\": \"Mitotic Checkpoint Complex (MCC)\", \"relation\": \"composed of\", \"target\": \"Cdc20\", \"quote\": \"Mitotic Checkpoint Complex (MCC), composed of the proteins Mad2, Bub3, BubR1, and Cdc20 itself\"}, {\"source\": \"Cdc20\", \"relation\": \"activating\", \"target\": \"APC/C\", \"quote\": \"Cdc20 is restrained from activating APC/C\"}, {\"source\": \"Mitotic Checkpoint Complex (MCC)\", \"relation\": \"forms at\", \"target\": \"kinetochores\", \"quote\": \"MCC forms at unattached kinetochores\"}, {\"source\": \"Plk1\", \"relation\": \"requires the action of\", \"target\": \"Mitotic Checkpoint Complex (MCC)\", \"quote\": \"MCC formation requires the action of crucial SAC kinases like Plk1, Aurora B, and Mps1\"}, {\"source\": \"Aurora B\", \"relation\": \"requires the action of\", \"target\": \"Mitotic Checkpoint Complex (MCC)\", \"quote\": \"MCC formation requires the action of crucial SAC kinases like Plk1, Aurora B, and Mps1\"}, {\"source\": \"Mps1\", \"relation\": \"requires the action of\", \"target\": \"Mitotic Checkpoint Complex (MCC)\", \"quote\": \"MCC formation requires the action of crucial SAC kinases like Plk1, Aurora B, and Mps1\"}, {\"source\": \"Mps1\", \"relation\": \"dependence on\", \"target\": \"Cdk1\", \"quote\": \"regulation of Mps1 in SAC control and its dependence on Cdk1 activity\"}]}]}"
+    }
+  ],
+  "error": "",
+  "usage": {
+    "prompt_tokens": 755,
+    "completion_tokens": 2011,
+    "estimated_cost_usd": 0.000955,
+    "price_source": "listed price per token (D-013); real charge unavailable until provider usage updates"
+  },
+  "balance_before": {
+    "usage": 0.2007529,
+    "limit_remaining": 9.7992471
+  },
+  "balance_after": {
+    "usage": 0.2007529,
+    "limit_remaining": 9.7992471
+  },
+  "key_in_output": false,
+  "proposed": {
+    "entities": 30,
+    "relations": 23
+  },
+  "accepted": {
+    "D03-P14": {
+      "entities": [
+        {
+          "name": "S phase",
+          "type": "phase",
+          "quote": "S phase"
+        },
+        {
+          "name": "SV40 large T antigen",
+          "type": "protein",
+          "quote": "SV40 large T antigen"
+        },
+        {
+          "name": "host cell nucleus",
+          "type": "structure",
+          "quote": "host cell nucleus"
+        },
+        {
+          "name": "p53",
+          "type": "protein",
+          "quote": "p53"
+        },
+        {
+          "name": "cancerous tumors",
+          "type": "disease",
+          "quote": "cancerous tumors"
+        },
+        {
+          "name": "cell cycle",
+          "type": "process",
+          "quote": "cell cycle"
+        },
+        {
+          "name": "viral and host cell DNA",
+          "type": "other",
+          "quote": "viral and host cell DNA"
+        }
+      ],
+      "relations": [
+        {
+          "source": "SV40 large T antigen",
+          "relation": "enters",
+          "target": "host cell nucleus",
+          "quote": "SV40 large T antigen (made soon after infection) enters the host cell nucleus"
+        }
+      ]
+    },
+    "D04-P10": {
+      "entities": [
+        {
+          "name": "RB",
+          "type": "protein",
+          "quote": "RB"
+        },
+        {
+          "name": "RB1 gene",
+          "type": "gene",
+          "quote": "RB1 gene"
+        },
+        {
+          "name": "adenovirus E1A protein",
+          "type": "protein",
+          "quote": "adenovirus E1A protein"
+        },
+        {
+          "name": "simian virus SV40 large tumor antigen",
+          "type": "protein",
+          "quote": "simian virus SV40 large tumor antigen"
+        },
+        {
+          "name": "human papillomavirus HPV E7 protein",
+          "type": "protein",
+          "quote": "human papillomavirus HPV E7 protein"
+        },
+        {
+          "name": "E2F transcription factor family",
+          "type": "protein",
+          "quote": "E2F transcription factor family"
+        },
+        {
+          "name": "large T antigen",
+          "type": "protein",
+          "quote": "large T antigen"
+        },
+        {
+          "name": "Merkel cell polyomavirus (MCPyV)",
+          "type": "virus",
+          "quote": "Merkel cell polyomavirus (MCPyV)"
+        },
+        {
+          "name": "Merkel cell carcinoma (MCC)",
+          "type": "disease",
+          "quote": "Merkel cell carcinoma (MCC)"
+        },
+        {
+          "name": "HPV E7",
+          "type": "protein",
+          "quote": "HPV E7"
+        }
+      ],
+      "relations": [
+        {
+          "source": "adenovirus E1A protein",
+          "relation": "disrupt the interaction of",
+          "target": "RB",
+          "quote": "adenovirus E1A protein, simian virus SV40 large tumor antigen, and human papillomavirus HPV E7 protein disrupt the interaction of RB with the E2F transcription factor family"
+        },
+        {
+          "source": "simian virus SV40 large tumor antigen",
+          "relation": "disrupt the interaction of",
+          "target": "RB",
+          "quote": "adenovirus E1A protein, simian virus SV40 large tumor antigen, and human papillomavirus HPV E7 protein disrupt the interaction of RB with the E2F transcription factor family"
+        },
+        {
+          "source": "human papillomavirus HPV E7 protein",
+          "relation": "disrupt the interaction of",
+          "target": "RB",
+          "quote": "adenovirus E1A protein, simian virus SV40 large tumor antigen, and human papillomavirus HPV E7 protein disrupt the interaction of RB with the E2F transcription factor family"
+        },
+        {
+          "source": "RB",
+          "relation": "interacts with",
+          "target": "E2F transcription factor family",
+          "quote": "interaction of RB with the E2F transcription factor family"
+        },
+        {
+          "source": "large T antigen",
+          "relation": "forms complexes with",
+          "target": "RB",
+          "quote": "large T antigen expressed in cells infected with Merkel cell polyomavirus (MCPyV) contributes to the development of Merkel cell carcinoma (MCC) by forming complexes with RB"
+        },
+        {
+          "source": "large T antigen",
+          "relation": "contributes to the development of",
+          "target": "Merkel cell carcinoma (MCC)",
+          "quote": "large T antigen expressed in cells infected with Merkel cell polyomavirus (MCPyV) contributes to the development of Merkel cell carcinoma (MCC)"
+        },
+        {
+          "source": "HPV E7",
+          "relation": "interference with",
+          "target": "RB",
+          "quote": "HPV E7 has a substantial impact on the development of human cancer through interference with RB function"
+        }
+      ]
+    },
+    "D07-P9": {
+      "entities": [
+        {
+          "name": "SAC",
+          "type": "complex",
+          "quote": "SAC"
+        },
+        {
+          "name": "APC/C Cdc20",
+          "type": "complex",
+          "quote": "APC/C Cdc20"
+        },
+        {
+          "name": "Mitotic Checkpoint Complex (MCC)",
+          "type": "complex",
+          "quote": "Mitotic Checkpoint Complex (MCC)"
+        },
+        {
+          "name": "Mad2",
+          "type": "protein",
+          "quote": "Mad2"
+        },
+        {
+          "name": "Bub3",
+          "type": "protein",
+          "quote": "Bub3"
+        },
+        {
+          "name": "BubR1",
+          "type": "protein",
+          "quote": "BubR1"
+        },
+        {
+          "name": "Cdc20",
+          "type": "protein",
+          "quote": "Cdc20"
+        },
+        {
+          "name": "APC/C",
+          "type": "complex",
+          "quote": "APC/C"
+        },
+        {
+          "name": "kinetochores",
+          "type": "structure",
+          "quote": "kinetochores"
+        },
+        {
+          "name": "Plk1",
+          "type": "protein",
+          "quote": "Plk1"
+        },
+        {
+          "name": "Aurora B",
+          "type": "protein",
+          "quote": "Aurora B"
+        },
+        {
+          "name": "Mps1",
+          "type": "protein",
+          "quote": "Mps1"
+        },
+        {
+          "name": "Cdk1",
+          "type": "protein",
+          "quote": "Cdk1"
+        }
+      ],
+      "relations": [
+        {
+          "source": "SAC",
+          "relation": "inhibits",
+          "target": "APC/C Cdc20",
+          "quote": "The SAC inhibits APC/C Cdc20 activation"
+        },
+        {
+          "source": "SAC",
+          "relation": "forms",
+          "target": "Mitotic Checkpoint Complex (MCC)",
+          "quote": "The SAC inhibits APC/C Cdc20 activation by forming a diffusible Mitotic Checkpoint Complex (MCC)"
+        },
+        {
+          "source": "Mitotic Checkpoint Complex (MCC)",
+          "relation": "composed of",
+          "target": "Mad2",
+          "quote": "Mitotic Checkpoint Complex (MCC), composed of the proteins Mad2, Bub3, BubR1, and Cdc20 itself"
+        },
+        {
+          "source": "Mitotic Checkpoint Complex (MCC)",
+          "relation": "composed of",
+          "target": "Bub3",
+          "quote": "Mitotic Checkpoint Complex (MCC), composed of the proteins Mad2, Bub3, BubR1, and Cdc20 itself"
+        },
+        {
+          "source": "Mitotic Checkpoint Complex (MCC)",
+          "relation": "composed of",
+          "target": "BubR1",
+          "quote": "Mitotic Checkpoint Complex (MCC), composed of the proteins Mad2, Bub3, BubR1, and Cdc20 itself"
+        },
+        {
+          "source": "Mitotic Checkpoint Complex (MCC)",
+          "relation": "composed of",
+          "target": "Cdc20",
+          "quote": "Mitotic Checkpoint Complex (MCC), composed of the proteins Mad2, Bub3, BubR1, and Cdc20 itself"
+        },
+        {
+          "source": "Cdc20",
+          "relation": "activating",
+          "target": "APC/C",
+          "quote": "Cdc20 is restrained from activating APC/C"
+        },
+        {
+          "source": "Mps1",
+          "relation": "dependence on",
+          "target": "Cdk1",
+          "quote": "regulation of Mps1 in SAC control and its dependence on Cdk1 activity"
+        }
+      ]
+    }
+  },
+  "rejected": [
+    {
+      "passage_id": "D03-P14",
+      "kind": "relation",
+      "item": {
+        "source": "SV40 large T antigen",
+        "relation": "binds to",
+        "target": "p53",
+        "quote": "large T antigen also binds to p53"
+      },
+      "reason": "source and target must both occur in the quote"
+    },
+    {
+      "passage_id": "D03-P14",
+      "kind": "relation",
+      "item": {
+        "source": "SV40 large T antigen",
+        "relation": "deregulates",
+        "target": "cell cycle",
+        "quote": "Deregulation of the cell cycle by large T antigen"
+      },
+      "reason": "source and target must both occur in the quote"
+    },
+    {
+      "passage_id": "D03-P14",
+      "kind": "relation",
+      "item": {
+        "source": "SV40 large T antigen",
+        "relation": "ensures progress to",
+        "target": "S phase",
+        "quote": "large T antigen ensures progress to the S phase"
+      },
+      "reason": "source and target must both occur in the quote"
+    },
+    {
+      "passage_id": "D07-P9",
+      "kind": "relation",
+      "item": {
+        "source": "Mitotic Checkpoint Complex (MCC)",
+        "relation": "forms at",
+        "target": "kinetochores",
+        "quote": "MCC forms at unattached kinetochores"
+      },
+      "reason": "source and target must both occur in the quote"
+    },
+    {
+      "passage_id": "D07-P9",
+      "kind": "relation",
+      "item": {
+        "source": "Plk1",
+        "relation": "requires the action of",
+        "target": "Mitotic Checkpoint Complex (MCC)",
+        "quote": "MCC formation requires the action of crucial SAC kinases like Plk1, Aurora B, and Mps1"
+      },
+      "reason": "source and target must both occur in the quote"
+    },
+    {
+      "passage_id": "D07-P9",
+      "kind": "relation",
+      "item": {
+        "source": "Aurora B",
+        "relation": "requires the action of",
+        "target": "Mitotic Checkpoint Complex (MCC)",
+        "quote": "MCC formation requires the action of crucial SAC kinases like Plk1, Aurora B, and Mps1"
+      },
+      "reason": "source and target must both occur in the quote"
+    },
+    {
+      "passage_id": "D07-P9",
+      "kind": "relation",
+      "item": {
+        "source": "Mps1",
+        "relation": "requires the action of",
+        "target": "Mitotic Checkpoint Complex (MCC)",
+        "quote": "MCC formation requires the action of crucial SAC kinases like Plk1, Aurora B, and Mps1"
+      },
+      "reason": "source and target must both occur in the quote"
+    }
+  ],
+  "missing_passages": []
+}
