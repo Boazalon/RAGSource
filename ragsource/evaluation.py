@@ -211,6 +211,8 @@ class InstrumentedLLM:
             self._budget.completion_tokens += response.completion_tokens
             obs.update(output=response.text, model=response.model,
                        usage={"input": response.prompt_tokens, "output": response.completion_tokens},
+                       cost={"input": response.prompt_tokens * self._budget.price_prompt,
+                             "output": response.completion_tokens * self._budget.price_completion},
                        metadata={"elapsed_seconds": round(response.elapsed_seconds, 3), "http_attempts": response.attempts})
             return response
 

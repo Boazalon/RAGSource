@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "RAG and GraphRAG question answering over a fixed collection, with verified citations"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "langfuse>=5.3.0",
     "sentence-transformers>=6.3,<7",
 ]
 

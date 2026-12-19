@@ -146,6 +146,7 @@ class TraceTests(unittest.TestCase):
         self.assertEqual(["D01-P1", "D02-P1"], retriever["output"]["candidate_ids"])
         self.assertIn("[D01-P1] p21 binds", generation["input"][1]["content"])  # passages sent are visible
         self.assertEqual({"input": 1000, "output": 50}, generation["usage"])
+        self.assertAlmostEqual(1000 * 2e-7, generation["cost"]["input"])
         self.assertEqual("citations_verified_by_code", root["scores"][0]["name"])
         self.assertEqual(record.evidence_ids, root["output"]["evidence_ids"])
 
