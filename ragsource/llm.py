@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 log = logging.getLogger("ragsource.llm")
 BASE_URL = "https://openrouter.ai/api/v1/chat/completions"
-DEFAULT_MODEL = "google/gemma-4-31b-it:free"
+DEFAULT_MODEL = "google/gemma-4-31b-it"  # paid ID fixed for both methods (D-013); no :free suffix, no fallback
 RETRYABLE = {429, 500, 502, 503, 504}
 
 

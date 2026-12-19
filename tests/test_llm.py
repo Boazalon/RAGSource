@@ -35,7 +35,7 @@ class OpenRouterClientTests(unittest.TestCase):
         t = Transport((200, OK_BODY))
         client(t).complete([{"role": "user", "content": "hi"}], seed=7)
         _, headers, payload, timeout = t.requests[0]
-        self.assertEqual(payload["model"], "google/gemma-4-31b-it:free")
+        self.assertEqual(payload["model"], "google/gemma-4-31b-it")
         self.assertEqual((payload["temperature"], payload["seed"], timeout), (0, 7, 60))
         self.assertNotIn("models", payload)
         self.assertNotIn("route", payload)
