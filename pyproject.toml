@@ -1,0 +1,11 @@
+[project]
+name = "ragsource"
+version = "0.1.0"
+description = "RAG and GraphRAG question answering over a fixed collection, with verified citations"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "sentence-transformers>=6.3,<7",
+]
+
+[tool.uv]
+package = false
