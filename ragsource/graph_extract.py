@@ -11,19 +11,27 @@ from dataclasses import dataclass, field
 ENTITY_TYPES = ("protein", "gene", "complex", "process", "phase", "structure", "disease", "virus", "other")
 MAX_RELATION_WORDS = 6
 
+PROMPT_VERSION = "2"
 INSTRUCTIONS = (
     "You extract a knowledge graph from short passages. Each passage starts with its ID in square brackets. "
     "Work on each passage separately and use ONLY that passage's own words: no outside knowledge, no entities "
     "or relations taken from another passage, no pronoun resolution.\n"
     "Reply with one JSON object and nothing else:\n"
     '{"passages": [{"passage_id": "<ID exactly as given>", '
-    '"entities": [{"name": "<name as written in the passage>", "type": "<one of: ' + ", ".join(ENTITY_TYPES) + '>", '
-    '"quote": "<exact words copied from the passage that mention it>"}], '
-    '"relations": [{"source": "<entity name>", "relation": "<short lowercase verb phrase, at most '
-    f'{MAX_RELATION_WORDS} words>", "target": "<entity name>", '
-    '"quote": "<one exact contiguous span copied from the passage that states the relation and contains both names>"}]}]}\n'
+    '"entities": [{"name": "<main name as written in the passage>", "type": "<one of: ' + ", ".join(ENTITY_TYPES) + '>", '
+    '"quote": "<exact words copied from the passage that mention it>", '
+    '"aliases": ["<other forms of the SAME entity written in this passage, e.g. an abbreviation or a shorter name, '
+    'copied exactly; empty list if none>"]}], '
+    '"relations": [{"source": "<entity name or alias>", "relation": "<finite verb phrase, at most '
+    f'{MAX_RELATION_WORDS} words>", "target": "<entity name or alias>", '
+    '"quote": "<one exact contiguous span copied from the passage that states the relation and contains a form '
+    '(name or alias) of both entities>"}]}]}\n'
     "Give exactly one object per passage, in the order given, with the passage ID copied exactly. "
-    "Every relation source and target must also appear in that passage's entities. "
+    "Every relation source and target must be an entity name or alias of that passage. "
+    "The relation label must start with a verb, for example 'binds to', 'is composed of', 'inhibits'; do not use "
+    "noun phrases such as 'interference with' or 'dependence on'. "
+    "If the passage says that something is restrained, prevented, inhibited, blocked, absent or does not happen, "
+    "the label must say so (for example 'is restrained from activating'); never state the opposite of the passage. "
     "A quote must be copied character for character; if you cannot quote support, leave the item out. "
     "A passage with nothing to extract gets empty lists."
 )
@@ -60,12 +68,20 @@ def _norm(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def _in(needle, haystack):
-    return _norm(needle).casefold() in _norm(haystack).casefold()
+def _form_in(form, text):
+    """True if ``form`` occurs in ``text`` as a whole token sequence (case-insensitive, no partial words)."""
+    pattern = r"(?<!\w)" + re.escape(_norm(form)) + r"(?!\w)"
+    return re.search(pattern, _norm(text), re.IGNORECASE) is not None
 
 
 def _name_key(name):
     return re.sub(r"[\s\-_]+", "", name).casefold()
+
+
+# A quote that says something is restrained, prevented, absent or inhibited must be reflected in the label.
+NEGATION_CUES = re.compile(
+    r"(?<!\w)(?:not|no|never|cannot|unable|without|fail\w*|prevent\w*|restrain\w*|block\w*|inhibit\w*|"
+    r"suppress\w*|repress\w*)(?!\w)", re.IGNORECASE)
 
 
 def parse_json(text):
@@ -86,10 +102,13 @@ def _text(value):
 def validate_extraction(data, passage_texts):
     """Check every proposed item against the passage it claims to come from.
 
-    ``passage_texts`` maps the IDs that were sent to their stored text. A quote must occur
-    verbatim (whitespace collapsed, case-sensitive) in that passage; an entity name must occur
-    in its own quote; a relation's source and target must occur in its quote and be accepted
-    entities of the same passage. Unknown passage IDs and unsupported items are rejected.
+    ``passage_texts`` maps the IDs that were sent to their stored text. Rules: a quote must occur
+    verbatim (whitespace collapsed, case-sensitive) in that passage; an entity name must occur in
+    its own quote as whole tokens; an alias must occur in the passage as whole tokens and belong to
+    exactly one entity of that passage; a relation endpoint must be the name or a validated alias of
+    an accepted entity, and the relation quote must contain a form (name or alias) of both ends;
+    if the quote carries a negation or restraint cue the label must carry one too.
+    Unknown passage IDs and unsupported items are rejected with a reason.
     """
     accepted, rejected = {}, []
     report = ExtractionReport(accepted=accepted, rejected=rejected, missing_passages=[])
@@ -107,7 +126,8 @@ def validate_extraction(data, passage_texts):
             continue
         text = passage_texts[pid]
         graph = accepted[pid] = PassageGraph(pid)
-        names = {}
+        forms = {}  # name/alias key -> index of the accepted entity that owns it
+        pending = []  # (entity index, raw aliases) claimed after all names
         for entity in block.get("entities") or []:
             report.proposed_entities += 1
             name, kind, quote = (_text(entity.get(k)) if isinstance(entity, dict) else None
@@ -118,29 +138,48 @@ def validate_extraction(data, passage_texts):
                 reject(pid, "entity", entity, f"type not in {ENTITY_TYPES}")
             elif _norm(quote) not in _norm(text):
                 reject(pid, "entity", entity, "quote is not verbatim in the passage")
-            elif not _in(name, quote):
+            elif not _form_in(name, quote):
                 reject(pid, "entity", entity, "name does not occur in its quote")
-            elif _name_key(name) in names:
+            elif _name_key(name) in forms:
                 reject(pid, "entity", entity, "duplicate entity in this passage")
             else:
-                names[_name_key(name)] = name
-                graph.entities.append({"name": name, "type": kind, "quote": quote})
+                forms[_name_key(name)] = len(graph.entities)
+                graph.entities.append({"name": name, "type": kind, "quote": quote, "aliases": []})
+                pending.append((len(graph.entities) - 1, entity.get("aliases")))
+        # Names take priority over aliases: aliases are claimed only after every name is registered.
+        for owner, raw in pending:
+            for alias in raw if isinstance(raw, list) else []:
+                name = graph.entities[owner]["name"]
+                if not _text(alias) or not _form_in(alias, text):
+                    reject(pid, "alias", {"entity": name, "alias": alias}, "alias does not occur in the passage")
+                elif _name_key(alias) in forms and forms[_name_key(alias)] != owner:
+                    reject(pid, "alias", {"entity": name, "alias": alias}, "alias already belongs to another entity")
+                elif _name_key(alias) not in forms:
+                    forms[_name_key(alias)] = owner
+                    graph.entities[owner]["aliases"].append(alias)
         for relation in block.get("relations") or []:
             report.proposed_relations += 1
             src, rel, dst, quote = (_text(relation.get(k)) if isinstance(relation, dict) else None
                                     for k in ("source", "relation", "target", "quote"))
             if not (src and rel and dst and quote):
                 reject(pid, "relation", relation, "missing source, relation, target or quote")
-            elif len(rel.split()) > MAX_RELATION_WORDS:
-                reject(pid, "relation", relation, f"relation longer than {MAX_RELATION_WORDS} words")
+                continue
+            ends = [forms.get(_name_key(src)), forms.get(_name_key(dst))]
+            if len(rel.split()) > MAX_RELATION_WORDS:
+                reason = f"relation longer than {MAX_RELATION_WORDS} words"
             elif _norm(quote) not in _norm(text):
-                reject(pid, "relation", relation, "quote is not verbatim in the passage")
-            elif not (_in(src, quote) and _in(dst, quote)):
-                reject(pid, "relation", relation, "source and target must both occur in the quote")
-            elif _name_key(src) not in names or _name_key(dst) not in names:
-                reject(pid, "relation", relation, "source or target is not an accepted entity of this passage")
+                reason = "quote is not verbatim in the passage"
+            elif None in ends:
+                reason = "source or target is not a name or validated alias of an accepted entity"
+            elif not all(any(_form_in(f, quote) for f in [graph.entities[i]["name"], *graph.entities[i]["aliases"]])
+                         for i in ends):
+                reason = "quote must contain a name or validated alias of both source and target"
+            elif NEGATION_CUES.search(quote) and not NEGATION_CUES.search(rel):
+                reason = "quote contains a negation or restraint cue that the relation label does not state"
             else:
-                graph.relations.append({"source": names[_name_key(src)], "relation": rel.strip(),
-                                        "target": names[_name_key(dst)], "quote": quote})
+                graph.relations.append({"source": graph.entities[ends[0]]["name"], "relation": rel.strip(),
+                                        "target": graph.entities[ends[1]]["name"], "quote": quote})
+                continue
+            reject(pid, "relation", relation, reason)
     report.missing_passages = [pid for pid in passage_texts if pid not in accepted]
     return report

@@ -53,7 +53,7 @@ class ValidateTests(unittest.TestCase):
         report = self.run_one(block("A-P1", [ent("p53", "binds to p53")],
                                     [rel("large T antigen", "binds", "p53", "large T antigen binds to p53")]))
         self.assertEqual(report.accepted["A-P1"].relations, [])
-        self.assertIn("not an accepted entity", report.rejected[0]["reason"])
+        self.assertIn("accepted entity", report.rejected[0]["reason"])
 
     def test_relation_quote_must_contain_both_names(self):
         report = self.run_one(block("A-P1", [ent("large T antigen", "large T antigen"), ent("p53", "p53")],
