@@ -16,5 +16,14 @@ class CitationResult:
 
 
 def resolve_citations(cited_ids, evidence_passages):
-    """Skeleton only: behaviour is added test-first."""
-    return CitationResult(citations=[], unknown_ids=[])
+    """Turn cited IDs into citations using only the evidence passages."""
+    by_id = {p["id"]: p for p in evidence_passages}
+    citations = []
+    seen = set()
+    for passage_id in cited_ids:
+        if passage_id in seen:
+            continue
+        seen.add(passage_id)
+        passage = by_id[passage_id]
+        citations.append(Citation(passage_id, passage["text"], passage["source_url"]))
+    return CitationResult(citations=citations, unknown_ids=[])
