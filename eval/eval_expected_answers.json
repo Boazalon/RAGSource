@@ -13,7 +13,9 @@
           "quote": "As p53 levels rise, the production of p21 is triggered. p21 enforces the halt in the cycle dictated by p53 by binding to and inhibiting the activity of the Cdk/cyclin complexes.",
           "role": "required",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D01-P7"
+          ]
         },
         {
           "doc_id": "D04",
@@ -21,7 +23,9 @@
           "quote": "The release from repression can be prevented by the cyclin-dependent kinase inhibitor p21/CDKN1A.",
           "role": "corroborating",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D04-P1"
+          ]
         }
       ]
     },
@@ -36,7 +40,9 @@
           "quote": "composed of the proteins Mad2, Bub3, BubR1, and Cdc20 itself",
           "role": "required",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D07-P9"
+          ]
         },
         {
           "doc_id": "D08",
@@ -44,7 +50,9 @@
           "quote": "The MCC is composed of Mad2, BubR1, Bub3, and the APC/C-co-activator Cdc20",
           "role": "corroborating",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D08-P8"
+          ]
         }
       ]
     },
@@ -62,7 +70,9 @@
             "ATM",
             "SSBs"
           ],
-          "passage_ids": []
+          "passage_ids": [
+            "D05-P7"
+          ]
         },
         {
           "doc_id": "D04",
@@ -72,7 +82,9 @@
           "distinguishing_terms": [
             "DREAM"
           ],
-          "passage_ids": []
+          "passage_ids": [
+            "D04-P2"
+          ]
         },
         {
           "doc_id": "D04",
@@ -82,7 +94,9 @@
           "distinguishing_terms": [
             "DREAM"
           ],
-          "passage_ids": []
+          "passage_ids": [
+            "D04-P2"
+          ]
         },
         {
           "doc_id": "D01",
@@ -90,7 +104,9 @@
           "quote": "When Rb is bound to E2F, production of proteins necessary for the G1/S transition is blocked.",
           "role": "corroborating",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D01-P8"
+          ]
         }
       ]
     },
@@ -107,7 +123,9 @@
           "distinguishing_terms": [
             "reactivated"
           ],
-          "passage_ids": []
+          "passage_ids": [
+            "D07-P14"
+          ]
         },
         {
           "doc_id": "D08",
@@ -117,7 +135,9 @@
           "distinguishing_terms": [
             "Cdh1"
           ],
-          "passage_ids": []
+          "passage_ids": [
+            "D08-P12"
+          ]
         }
       ]
     },
@@ -132,7 +152,9 @@
           "quote": "consists of 14 mostly highly conserved subunits",
           "role": "required",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D06-P12"
+          ]
         },
         {
           "doc_id": "D08",
@@ -140,7 +162,9 @@
           "quote": "It consists of 13 subunits",
           "role": "required",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D08-P10"
+          ]
         }
       ]
     },
@@ -155,7 +179,9 @@
           "quote": "cumulative phosphorylation of Rb (hypophosphorylation), by cyclin D-CDK4/6 in early G1 phase, partially inhibits Rb and proportionally increases the activity of E2F",
           "role": "required",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D05-P14"
+          ]
         },
         {
           "doc_id": "D05",
@@ -163,7 +189,9 @@
           "quote": "This mono-phosphorylation did not result in partial inactivation of Rb, nor promote E2F activity",
           "role": "required",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D05-P16"
+          ]
         },
         {
           "doc_id": "D05",
@@ -171,7 +199,9 @@
           "quote": "hyperphosphorylation of Rb by cyclin E-CDK2 in late G1 phase inactivates Rb to allow full E2F activity and S phase entry",
           "role": "required",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D05-P17"
+          ]
         }
       ]
     },

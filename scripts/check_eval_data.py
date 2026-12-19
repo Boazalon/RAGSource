@@ -105,8 +105,9 @@ for name, expect_n in (("eval", 8), ("dev", 8)):
             n = body.count(s["quote"])
             if n != 1:
                 err(f"{q['id']}: quote found {n}x in {s['doc_id']} / {s['section']}: {s['quote'][:50]}")
-            if s["passage_ids"]:
-                err(f"{q['id']}: passage_ids must stay empty until M3")
+            ids = s["passage_ids"]  # exact mapping is verified by scripts/map_eval_passages.py --check
+            if not ids or not all(re.fullmatch(re.escape(s["doc_id"]) + r"-P[0-9]+", i) for i in ids):
+                err(f"{q['id']}: passage_ids must be IDs of the supporting document, got {ids}")
         if any(a["expected_answer"][:60] in t for t, _ in docs.values()):
             err(f"{q['id']}: expected answer text found inside a document")
 for qtext, ids in all_questions.items():

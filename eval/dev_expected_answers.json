@@ -13,7 +13,9 @@
           "quote": "These checkpoints occur near the end of G1, at the G2/M transition, and during metaphase.",
           "role": "required",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D02-P2"
+          ]
         }
       ]
     },
@@ -28,7 +30,9 @@
           "quote": "The mutation leads to a ~100% lifetime risk of cancer, beginning in childhood.",
           "role": "required",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D03-P5"
+          ]
         }
       ]
     },
@@ -45,7 +49,9 @@
           "distinguishing_terms": [
             "polio"
           ],
-          "passage_ids": []
+          "passage_ids": [
+            "D03-P14"
+          ]
         },
         {
           "doc_id": "D04",
@@ -55,7 +61,9 @@
           "distinguishing_terms": [
             "E2F"
           ],
-          "passage_ids": []
+          "passage_ids": [
+            "D04-P10"
+          ]
         }
       ]
     },
@@ -72,7 +80,9 @@
           "distinguishing_terms": [
             "Apc11"
           ],
-          "passage_ids": []
+          "passage_ids": [
+            "D06-P13"
+          ]
         },
         {
           "doc_id": "D07",
@@ -82,7 +92,9 @@
           "distinguishing_terms": [
             "Mad2"
           ],
-          "passage_ids": []
+          "passage_ids": [
+            "D07-P9"
+          ]
         }
       ]
     },
@@ -97,7 +109,9 @@
           "quote": "also called the restriction point (in yeast)",
           "role": "required",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D02-P3"
+          ]
         },
         {
           "doc_id": "D02",
@@ -105,7 +119,9 @@
           "quote": "a point in the animal cell cycle at which the cell becomes “committed” to the cell cycle",
           "role": "required",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D02-P8"
+          ]
         },
         {
           "doc_id": "D05",
@@ -113,7 +129,9 @@
           "quote": "The concept of an S phase commitment point (the restriction point) was first reported in 1974",
           "role": "corroborating",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D05-P12"
+          ]
         }
       ]
     },
@@ -128,7 +146,9 @@
           "quote": "The levels of the four cyclin proteins fluctuate throughout the cell cycle in a predictable pattern.",
           "role": "required",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D01-P3"
+          ]
         },
         {
           "doc_id": "D05",
@@ -136,7 +156,9 @@
           "quote": "The three D-type cyclins, cyclin D1–3, associate with CDK4 and 6",
           "role": "required",
           "distinguishing_terms": [],
-          "passage_ids": []
+          "passage_ids": [
+            "D05-P3"
+          ]
         }
       ]
     },
