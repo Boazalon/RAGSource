@@ -173,8 +173,9 @@ def load_env_file(path):
         for line in Path(path).read_text().splitlines():
             if "=" in line and not line.lstrip().startswith("#"):
                 name, value = line.split("=", 1)
-                if value.strip():
-                    os.environ.setdefault(name.strip(), value.strip())
+                value = value.strip().strip('"\'')  # .env values may be quoted
+                if value:
+                    os.environ.setdefault(name.strip(), value)
 
 
 def main(argv=None):

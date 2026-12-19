@@ -1,0 +1,148 @@
+{
+ "label": "live",
+ "date": "2026-12-19",
+ "run_id": "12481f7f",
+ "revision": "fe2a351 (uncommitted changes)",
+ "protocol_id": "eval-protocol-v1",
+ "mode": "development",
+ "tracer": "langfuse",
+ "wall_seconds": 2.7,
+ "balance_before": {
+  "usage": 0.232078499,
+  "limit": 10,
+  "limit_remaining": 9.767921501
+ },
+ "balance_after": {
+  "usage": 0.232078499,
+  "limit": 10,
+  "limit_remaining": 9.767921501
+ },
+ "totals": {
+  "runs": 1,
+  "outcomes": {
+   "answered": 1
+  },
+  "http_requests": 1,
+  "prompt_tokens": 2150,
+  "completion_tokens": 143,
+  "estimated_cost_usd": 0.00048719999999999997,
+  "runs_without_cost": 0,
+  "elapsed_seconds": 1.6326854579965584
+ },
+ "records": [
+  {
+   "run_id": "12481f7f",
+   "protocol_id": "eval-protocol-v1",
+   "question_id": "DQ3",
+   "category": "multi_document",
+   "method": "graph",
+   "question": "How do SV40 large T antigen and its relatives interfere with p53 and with RB?",
+   "started_at": "2026-12-19T19:43:06",
+   "outcome": "answered",
+   "status": "answered",
+   "answer": "SV40 large T antigen interferes with p53 by binding to it, which prevents the transcription of proteins regulated by p53 and disables checkpoint functions, leading to uncontrollable cell division and cancerous tumors. Regarding RB, simian virus SV40 large tumor antigen and other oncoproteins from small DNA tumor viruses (such as adenovirus E1A and HPV E7) disrupt the interaction between RB and the E2F transcription factor family; additionally, large T antigen from Merkel cell polyomavirus (MCPyV) forms complexes with RB.",
+   "verified": true,
+   "note": "all cited IDs resolved against the evidence that was sent",
+   "citations": [
+    {
+     "passage_id": "D03-P14",
+     "source_url": "https://bio.libretexts.org/Bookshelves/Cell_and_Molecular_Biology/Basic_Cell_and_Molecular_Biology_(Bergtrom)/19%3A_Cell_Division_and_the_Cell_Cycle/19.05%3A_Disruption_of_the_Cell_Cycle_Checkpoints_Can_Cause_Cancer",
+     "text": "The infected cells themselves provide these factors, producing them only during the S phase. At that time, the SV40 large T antigen (made soon after infection) enters the host cell nucleus where it regulates transcription of genes essential to viral replication and viral particle formation. The large T antigen also binds to p53, interfering with transcription of proteins whose genes are regulated by p53. Unable to exercise checkpoint functions, the host cell divides uncontrollably, forming cancerous tumors. Deregulation of the cell cycle by large T antigen ensures progress to the S phase and unregulated co-replication of viral and host cell DNA."
+    },
+    {
+     "passage_id": "D04-P10",
+     "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9090780/",
+     "text": "Furthermore, RB function can be inactivated by other means than genetic aberrations. In addition to inactivating mutations or deletion of the RB1 gene, RB function can be abrogated by viral oncoproteins. Oncoproteins from small DNA tumor viruses such as adenovirus E1A protein, simian virus SV40 large tumor antigen, and human papillomavirus HPV E7 protein disrupt the interaction of RB with the E2F transcription factor family [, ]. Similarly, large T antigen expressed in cells infected with Merkel cell polyomavirus (MCPyV) contributes to the development of Merkel cell carcinoma (MCC) by forming complexes with RB []. Particularly HPV E7 has a substantial impact on the development of human cancer through interference with RB function. All tissues that are susceptible to HPV infection develop tumors."
+    }
+   ],
+   "unknown_ids": [],
+   "evidence_ids": [
+    "D03-P14",
+    "D03-P13",
+    "D04-P10",
+    "D01-P7",
+    "D03-P11",
+    "D03-P9",
+    "D03-P12",
+    "D04-P11",
+    "D03-P5",
+    "D04-P9",
+    "D05-P7",
+    "D03-P10",
+    "D01-P16",
+    "D04-P13"
+   ],
+   "evidence_tokens": 1974,
+   "model": "google/gemma-4-31b-it",
+   "prompt_tokens": 2150,
+   "completion_tokens": 143,
+   "http_requests": 1,
+   "elapsed_seconds": 1.6326854579965584,
+   "estimated_cost_usd": 0.00048719999999999997,
+   "error": null,
+   "relations_shown": [
+    {
+     "edge_id": "E0343",
+     "text": "SV40 large T antigen -[binds to]-> p53",
+     "passage_id": "D03-P14"
+    },
+    {
+     "edge_id": "E0344",
+     "text": "SV40 large T antigen -[deregulates]-> cell cycle",
+     "passage_id": "D03-P14"
+    },
+    {
+     "edge_id": "E0345",
+     "text": "SV40 large T antigen -[ensures progress to]-> S phase",
+     "passage_id": "D03-P14"
+    },
+    {
+     "edge_id": "E0330",
+     "text": "simian virus 40 -[is a viral contaminant of]-> polio vaccines",
+     "passage_id": "D03-P13"
+    },
+    {
+     "edge_id": "E0303",
+     "text": "RNA polymerase II -[transcribes]-> SV40 genes",
+     "passage_id": "D03-P13"
+    },
+    {
+     "edge_id": "E0190",
+     "text": "large T antigen -[forms complexes with]-> RB",
+     "passage_id": "D04-P10"
+    },
+    {
+     "edge_id": "E0331",
+     "text": "simian virus SV40 large tumor antigen -[disrupt the interaction of]-> RB",
+     "passage_id": "D04-P10"
+    },
+    {
+     "edge_id": "E0189",
+     "text": "large T antigen -[contributes to the development of]-> Merkel cell carcinoma",
+     "passage_id": "D04-P10"
+    },
+    {
+     "edge_id": "E0236",
+     "text": "p53 -[act primarily at]-> G1 checkpoint",
+     "passage_id": "D01-P7"
+    },
+    {
+     "edge_id": "E0237",
+     "text": "p53 -[are inactivated and/or destroyed]-> cell cycle",
+     "passage_id": "D03-P9"
+    }
+   ],
+   "linked_entities": [
+    "simian virus 40",
+    "large T antigen",
+    "SV40 genes",
+    "SV40 large T antigen",
+    "simian virus SV40 large tumor antigen",
+    "p53",
+    "RB"
+   ],
+   "trace_id": "633b19addf559f45ba386ff793444e00",
+   "raw_output": "{\"status\": \"answered\", \"answer\": \"SV40 large T antigen interferes with p53 by binding to it, which prevents the transcription of proteins regulated by p53 and disables checkpoint functions, leading to uncontrollable cell division and cancerous tumors. Regarding RB, simian virus SV40 large tumor antigen and other oncoproteins from small DNA tumor viruses (such as adenovirus E1A and HPV E7) disrupt the interaction between RB and the E2F transcription factor family; additionally, large T antigen from Merkel cell polyomavirus (MCPyV) forms complexes with RB.\", \"cited_ids\": [\"D03-P14\", \"D04-P10\"]}"
+  }
+ ]
+}

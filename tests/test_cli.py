@@ -144,5 +144,24 @@ class GraphSessionTests(unittest.TestCase):
         self.assertIn("Unknown or unavailable command", "\n".join(out))
 
 
+
+
+class EnvFileTests(unittest.TestCase):
+    def test_quoted_and_unquoted_values_are_loaded_without_the_quotes(self):
+        import os
+        import tempfile
+        from pathlib import Path
+
+        from ragsource.cli import load_env_file
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / ".env"
+            path.write_text('T_QUOTED="https://example.org"\nT_PLAIN=abc\nT_EMPTY=\n# T_COMMENT=x\n')
+            for name in ("T_QUOTED", "T_PLAIN", "T_EMPTY"):
+                os.environ.pop(name, None)
+            load_env_file(path)
+            self.assertEqual(("https://example.org", "abc", None),
+                             (os.environ.get("T_QUOTED"), os.environ.get("T_PLAIN"), os.environ.get("T_EMPTY")))
+
+
 if __name__ == "__main__":
     unittest.main()
