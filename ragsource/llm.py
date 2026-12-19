@@ -14,7 +14,15 @@ RETRYABLE = {429, 500, 502, 503, 504}
 
 
 class LLMError(Exception):
-    """The model call failed after the allowed attempts. The message never contains the key."""
+    """The model call failed after the allowed attempts. The message never contains the key.
+
+    ``status`` is None for network errors; ``retry_after`` (seconds) is None when the provider
+    sent none; ``elapsed`` and ``attempts`` are measured even though the call failed.
+    """
+
+    def __init__(self, message, status=None, retry_after=None, elapsed=None, attempts=0):
+        super().__init__(message)
+        self.status, self.retry_after, self.elapsed, self.attempts = status, retry_after, elapsed, attempts
 
 
 @dataclass(frozen=True)
@@ -31,22 +39,32 @@ def urllib_transport(url, headers, body, timeout):
     request = urllib.request.Request(url, data=body, headers=headers, method="POST")
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
-            return response.status, response.read()
+            return response.status, response.read(), {k.lower(): v for k, v in response.headers.items()}
     except urllib.error.HTTPError as error:
-        return error.code, error.read()
+        return error.code, error.read(), {k.lower(): v for k, v in error.headers.items()}
+
+
+def _retry_after(headers):
+    """Seconds from a numeric Retry-After header, else None (HTTP-date form is treated as unavailable)."""
+    value = (headers or {}).get("retry-after", "")
+    return int(value) if value.strip().isdigit() else None
 
 
 class OpenRouterClient:
-    def __init__(self, api_key=None, model=DEFAULT_MODEL, timeout=60, max_retries=2,
+    def __init__(self, api_key=None, model=DEFAULT_MODEL, timeout=60, max_retries=2, max_wait=30,
                  transport=urllib_transport, sleep=time.sleep, url=BASE_URL):
         self._api_key = api_key or os.environ.get("OPENROUTER_API_KEY", "")
         if not self._api_key:
             raise LLMError("OPENROUTER_API_KEY is not set")
-        self.model, self.timeout, self.max_retries = model, timeout, max_retries
+        self.model, self.timeout, self.max_retries, self.max_wait = model, timeout, max_retries, max_wait
         self._transport, self._sleep, self._url = transport, sleep, url
 
     def complete(self, messages, max_tokens=500, temperature=0, seed=None):
-        """Send one chat request. Retries only 429/5xx, at most ``max_retries`` times, each counted."""
+        """Send one chat request. Retries only 429/5xx, at most ``max_retries`` times, each counted.
+
+        A ``Retry-After`` of up to ``max_wait`` seconds is honoured; a longer one (or none beyond
+        the plain backoff) is not waited for and the failure is raised with ``retry_after`` set.
+        """
         payload = {"model": self.model, "messages": messages, "max_tokens": max_tokens,
                    "temperature": temperature, "response_format": {"type": "json_object"}}
         if seed is not None:
@@ -56,17 +74,23 @@ class OpenRouterClient:
         started = time.perf_counter()
         for attempt in range(1, self.max_retries + 2):
             try:
-                status, raw = self._transport(self._url, headers, body, self.timeout)
+                status, raw, *rest = self._transport(self._url, headers, body, self.timeout)
+                response_headers = rest[0] if rest else {}
             except OSError as error:  # network failure or timeout
-                status, raw = None, str(error).encode()
-            log.info("llm call model=%s attempt=%d status=%s", self.model, attempt, status)
+                status, raw, response_headers = None, str(error).encode(), {}
+            elapsed = time.perf_counter() - started
+            retry_after = _retry_after(response_headers)
+            log.info("llm call model=%s attempt=%d status=%s elapsed=%.2fs retry_after=%s", self.model, attempt,
+                     status, elapsed, "unavailable" if retry_after is None else retry_after)
             if status == 200:
-                return self._parse(raw, time.perf_counter() - started, attempt)
-            if status in RETRYABLE or status is None:
-                if attempt <= self.max_retries:
-                    self._sleep(2 ** (attempt - 1))
+                return self._parse(raw, elapsed, attempt)
+            if (status in RETRYABLE or status is None) and attempt <= self.max_retries:
+                wait = retry_after if retry_after is not None else 2 ** (attempt - 1)
+                if wait <= self.max_wait:
+                    self._sleep(wait)
                     continue
-            raise LLMError(f"model call failed after {attempt} attempt(s): status={status} {raw[:200]!r}")
+            raise LLMError(f"model call failed after {attempt} attempt(s): status={status} {raw[:200]!r}",
+                           status=status, retry_after=retry_after, elapsed=elapsed, attempts=attempt)
 
     def _parse(self, raw, elapsed, attempts):
         try:

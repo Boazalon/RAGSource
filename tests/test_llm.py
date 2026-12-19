@@ -67,6 +67,34 @@ class OpenRouterClientTests(unittest.TestCase):
         with self.assertRaises(LLMError):
             client(Transport((200, b'{"choices": []}'))).complete([])
 
+    def test_retry_after_within_limit_is_honoured(self):
+        waits = []
+        t = Transport((429, b"x", {"retry-after": "7"}), (200, OK_BODY))
+        c = OpenRouterClient(api_key=SECRET, transport=t, sleep=waits.append)
+        self.assertEqual(c.complete([]).attempts, 2)
+        self.assertEqual(waits, [7])
+
+    def test_retry_after_beyond_limit_is_not_waited_for_and_is_reported(self):
+        waits = []
+        t = Transport((429, b"x", {"retry-after": "600"}), (200, OK_BODY))
+        c = OpenRouterClient(api_key=SECRET, transport=t, sleep=waits.append, max_wait=30)
+        with self.assertRaises(LLMError) as ctx:
+            c.complete([])
+        self.assertEqual((waits, len(t.requests)), ([], 1))
+        self.assertEqual((ctx.exception.status, ctx.exception.retry_after, ctx.exception.attempts), (429, 600, 1))
+
+    def test_failed_call_still_reports_elapsed_time_and_missing_retry_after_as_none(self):
+        with self.assertRaises(LLMError) as ctx:
+            client(Transport((400, b"bad")), max_retries=0).complete([])
+        self.assertIsNone(ctx.exception.retry_after)
+        self.assertGreaterEqual(ctx.exception.elapsed, 0)
+
+    def test_zero_retries_means_exactly_one_request(self):
+        t = Transport((429, b"x"), (200, OK_BODY))
+        with self.assertRaises(LLMError):
+            client(t, max_retries=0).complete([])
+        self.assertEqual(len(t.requests), 1)
+
     def test_missing_key_raises(self):
         import os
         old = os.environ.pop("OPENROUTER_API_KEY", None)
