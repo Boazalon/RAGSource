@@ -1,0 +1,123 @@
+{
+ "label": "live",
+ "date": "2026-12-19",
+ "dataset": "ragsource-eval-protocol-v1",
+ "items_per_run": {
+  "rag": 8,
+  "graph": 8
+ },
+ "results": [
+  {
+   "question": "EQ1",
+   "method": "rag",
+   "trace_id": "4a0b144e9c13f4059f8c65212c54f0fa",
+   "passed": true,
+   "failed": []
+  },
+  {
+   "question": "EQ1",
+   "method": "graph",
+   "trace_id": "46c92bc6762716ce914782a545093890",
+   "passed": true,
+   "failed": []
+  },
+  {
+   "question": "EQ2",
+   "method": "rag",
+   "trace_id": "0f0c1f06e92a4a7af51bddcdc2b8a323",
+   "passed": true,
+   "failed": []
+  },
+  {
+   "question": "EQ2",
+   "method": "graph",
+   "trace_id": "6d808c456a6523645cc30df04b9a3eaf",
+   "passed": true,
+   "failed": []
+  },
+  {
+   "question": "EQ3",
+   "method": "rag",
+   "trace_id": "d21928f8bbe60518ef8680a693d8c758",
+   "passed": true,
+   "failed": []
+  },
+  {
+   "question": "EQ3",
+   "method": "graph",
+   "trace_id": "0db18546062498354c59383133b1db9e",
+   "passed": true,
+   "failed": []
+  },
+  {
+   "question": "EQ4",
+   "method": "rag",
+   "trace_id": "4098c572c98ed54e15f24d6cbadecc51",
+   "passed": true,
+   "failed": []
+  },
+  {
+   "question": "EQ4",
+   "method": "graph",
+   "trace_id": "a7e2e3ba3fdbb12bf599fe3f48f1a9f3",
+   "passed": true,
+   "failed": []
+  },
+  {
+   "question": "EQ5",
+   "method": "rag",
+   "trace_id": "f8211da33d487fa3e929dc830053f9f2",
+   "passed": true,
+   "failed": []
+  },
+  {
+   "question": "EQ5",
+   "method": "graph",
+   "trace_id": "e40f72aa04c7df801b0f98070bf85e92",
+   "passed": true,
+   "failed": []
+  },
+  {
+   "question": "EQ6",
+   "method": "rag",
+   "trace_id": "62bc3dfed572b6d0a887223640434241",
+   "passed": true,
+   "failed": []
+  },
+  {
+   "question": "EQ6",
+   "method": "graph",
+   "trace_id": "338259b21c4c0c5a35c63e01a6746fd7",
+   "passed": true,
+   "failed": []
+  },
+  {
+   "question": "EQ7",
+   "method": "rag",
+   "trace_id": "4159624d7a4cfd91a545a2c1e126943d",
+   "passed": true,
+   "failed": []
+  },
+  {
+   "question": "EQ7",
+   "method": "graph",
+   "trace_id": "48d8cb4113ac79e2f935e79e1688ff61",
+   "passed": true,
+   "failed": []
+  },
+  {
+   "question": "EQ8",
+   "method": "rag",
+   "trace_id": "7a921b6e44d316ae6661f2c2d7adce93",
+   "passed": true,
+   "failed": []
+  },
+  {
+   "question": "EQ8",
+   "method": "graph",
+   "trace_id": "421c8b38bec46805cdd123bb710c637b",
+   "passed": true,
+   "failed": []
+  }
+ ]
+}

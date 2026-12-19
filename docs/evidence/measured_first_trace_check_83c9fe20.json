@@ -1,0 +1,90 @@
+{
+ "label": "live",
+ "date": "2026-12-19",
+ "trace_id": "4a0b144e9c13f4059f8c65212c54f0fa",
+ "question": "EQ1",
+ "method": "rag",
+ "run_name": "measured-eval-protocol-v1-rag-83c9fe20",
+ "checks": [
+  {
+   "check": "three observations: span, retriever, generation",
+   "passed": true,
+   "detail": "['GENERATION', 'RETRIEVER', 'SPAN']"
+  },
+  {
+   "check": "root span is the trace root",
+   "passed": true,
+   "detail": "question EQ1 / rag"
+  },
+  {
+   "check": "retriever and generation are children of the root",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "generation input holds the question",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "generation input holds every passage ID sent",
+   "passed": true,
+   "detail": "14 passages"
+  },
+  {
+   "check": "generation input holds the fixed instructions",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "every passage sent was a retrieval candidate",
+   "passed": true,
+   "detail": "30 candidates"
+  },
+  {
+   "check": "remote usage equals local usage",
+   "passed": true,
+   "detail": "{'input': 2126, 'output': 126, 'total': 2252}"
+  },
+  {
+   "check": "generation model is the frozen model",
+   "passed": true,
+   "detail": "google/gemma-4-31b-it"
+  },
+  {
+   "check": "remote output equals the model's raw output",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "root output has the cited IDs of the local record",
+   "passed": true,
+   "detail": "['D01-P7', 'D01-P16', 'D04-P1']"
+  },
+  {
+   "check": "generation has a cost",
+   "passed": true,
+   "detail": "{'input': 0.0004252, 'output': 5.04e-05, 'total': 0.000475599999}"
+  },
+  {
+   "check": "exactly one experiment item points at the trace",
+   "passed": true,
+   "detail": "1"
+  },
+  {
+   "check": "the item is the dataset item of the question",
+   "passed": true,
+   "detail": "EQ1"
+  },
+  {
+   "check": "the item belongs to the linked dataset",
+   "passed": true,
+   "detail": "cmxupg95v041uad0ej2j51795"
+  },
+  {
+   "check": "the item belongs to the run of this method",
+   "passed": true,
+   "detail": "measured-eval-protocol-v1-rag-83c9fe20"
+  }
+ ]
+}

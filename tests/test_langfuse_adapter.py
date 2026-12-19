@@ -166,5 +166,31 @@ class LinkageTests(unittest.TestCase):
         self.assertFalse(check_linkage([good, good], record, "ds-1", "run-rag")[0][1])
 
 
+
+class ComparisonTableTests(unittest.TestCase):
+    def record(self, **over):
+        base = {"run_id": "r1", "protocol_id": "p", "question_id": "EQ1", "category": "direct", "method": "rag", "question": "q?",
+                "outcome": "answered", "status": "answered", "answer": "a", "verified": True, "note": "", "citations": [
+                    {"passage_id": "D01-P1", "source_url": "u", "text": "stored text"}], "unknown_ids": [], "evidence_ids": [],
+                "evidence_tokens": 1900, "prompt_tokens": 2100, "completion_tokens": 50, "http_requests": 1, "elapsed_seconds": 1.5,
+                "estimated_cost_usd": 0.0005, "error": None, "relations_shown": []}
+        return {**base, **over}
+
+    def test_judgment_columns_are_left_empty_and_unavailable_values_are_named(self):
+        from scripts.make_comparison import markdown, rows_for
+
+        failed = self.record(question_id="EQ2", outcome="error", status="", verified=False, citations=[], prompt_tokens=None,
+                             completion_tokens=None, estimated_cost_usd=None, evidence_tokens=None, error={"status": 429})
+        records = [self.record(), failed]
+        rows = rows_for(records, {})
+        self.assertEqual([("", ""), ("", "")], [(r["answer_correctness"], r["citation_support"]) for r in rows])
+        self.assertEqual(("unavailable", "unavailable"), (rows[1]["cost_usd"], rows[1]["prompt_tokens"]))
+        answers = {q: {"expected_answer": "ref", "supporting": []} for q in ("EQ1", "EQ2")}
+        text = markdown(records, rows, answers, {})
+        self.assertIn("1 failed or stopped", text)
+        self.assertIn("1 runs without usage", text)
+        self.assertIn("\"stored text\"", text)  # cited text comes from the saved passage
+
+
 if __name__ == "__main__":
     unittest.main()

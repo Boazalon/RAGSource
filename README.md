@@ -41,3 +41,5 @@ Both modes first compare the live pipeline with the frozen protocol and stop on 
 Langfuse setup: put `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_BASE_URL` in `.env`, then `uv run python -m scripts.upload_dataset` (uploads the eight items and reads them back) and `uv run python -m scripts.run_eval --dev DQ3 --method graph --tracer langfuse`.
 
 Check a trace remotely against its local report: `uv run python -m scripts.verify_trace docs/evidence/dev_trace_DQ3_graph_langfuse.json`.
+
+Measured run and scoring: `uv run python -m scripts.run_eval --measured --approved-by-student --tracer langfuse` (done once, run `83c9fe20`; do not rerun to improve results), `uv run python -m scripts.verify_measured_links eval/runs/measured_83c9fe20.jsonl` (reads every trace and link back from Langfuse), `uv run python -m scripts.make_comparison eval/runs/measured_83c9fe20.jsonl` (rebuilds the table in `eval/runs/comparison_83c9fe20.md` and `.csv` for manual scoring).

@@ -186,6 +186,8 @@ def main(argv=None):
                                      protocol, budget, tracer, e.get("trace_source"), run_id=run_id)]
         default_out = ROOT / "docs" / "evidence" / f"dev_trace_{args.dev}_{args.method}_{args.tracer}.json"
     tracer.flush()
+    if saved:
+        records = [RunRecord(**r) for r in saved] + records  # earlier records first, as run
     report = {"label": "live", "date": time.strftime("%Y-%m-%d"), "run_id": run_id, "revision": revision(),
               "protocol_id": protocol["protocol_id"], "mode": "measured" if args.measured else "development",
               "tracer": args.tracer, "wall_seconds": round(time.perf_counter() - started, 2),
@@ -202,8 +204,6 @@ def main(argv=None):
     out = Path(args.out) if args.out else default_out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text + "\n", encoding="utf8")
-    if saved:
-        records = [RunRecord(**r) for r in saved] + records  # earlier records first, as run
     for r in records:
         log.info("%s/%s outcome=%s status=%s verified=%s cited=%s requests=%d tokens=%s/%s cost=%s %.2fs trace=%s",
                  r.question_id, r.method, r.outcome, r.status, r.verified, [c["passage_id"] for c in r.citations],
