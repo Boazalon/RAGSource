@@ -26,7 +26,7 @@ from datetime import date
 from pathlib import Path
 
 from ragsource.collection import load_collection
-from ragsource.graph import merge_extractions, plan_batches, prompt_sha256, save_graph
+from ragsource.graph import apply_exclusions, merge_extractions, plan_batches, prompt_sha256, save_graph
 from ragsource.graph_extract import (INSTRUCTIONS, PROMPT_VERSION, ExtractionFormatError, build_messages,
                                      parse_json, validate_extraction)
 from ragsource.llm import LLMError, OpenRouterClient, urllib_transport
@@ -158,12 +158,46 @@ def run_full(run, passages, state, evidence_path):
                  state["requests"], state["estimated_usd"], len(state["passages"]), len(state["failed"]))
 
 
+EXCLUSIONS = ROOT / "docs/evidence/graph_exclusions.json"
+
+
+def merge_and_save(state, collection_sha):
+    """Merge saved extractions (minus reviewed exclusions) and write index/graph.json. No API call."""
+    exclusions = json.loads(EXCLUSIONS.read_text(encoding="utf8"))["excluded"] if EXCLUSIONS.exists() else []
+    extractions, unmatched = apply_exclusions(state["passages"], exclusions)
+    if unmatched:
+        raise SystemExit(f"exclusions that match no saved relation: {unmatched}")
+    graph = merge_extractions(extractions)
+    meta = {"collection_sha256": collection_sha, "model": MODEL, "prompt_sha256": state["meta"]["prompt_sha256"],
+            "prompt_version": PROMPT_VERSION, "n_passages_extracted": len(state["passages"]),
+            "passages_failed": sorted(state["failed"]), "dropped_self_loops": graph["dropped_self_loops"],
+            "excluded_relations": len(exclusions), "requests": state["requests"],
+            "estimated_usd": state["estimated_usd"], "built_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    (ROOT / "index").mkdir(exist_ok=True)
+    save_graph(ROOT / "index/graph.json", graph, meta)
+    log.info("graph saved: %d nodes, %d edges (%d relations excluded after review)", len(graph["nodes"]),
+             len(graph["edges"]), len(exclusions))
+    return graph
+
+
+def merge_only():
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    _, collection_sha = load_collection(ROOT)
+    state = json.loads((ROOT / SETTINGS["full"]["evidence"]).read_text(encoding="utf8"))
+    merge_and_save(state, collection_sha)
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--pilot", action="store_true")
     mode.add_argument("--full", action="store_true")
-    mode = "pilot" if parser.parse_args().pilot else "full"
+    mode.add_argument("--merge-only", action="store_true", help="re-merge saved evidence offline (no API call)")
+    args = parser.parse_args()
+    if args.merge_only:
+        return merge_only()
+    mode = "pilot" if args.pilot else "full"
     (ROOT / "logs").mkdir(exist_ok=True)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s",
                         handlers=[logging.StreamHandler(), logging.FileHandler(ROOT / "logs/graph_build.log")])
@@ -198,15 +232,7 @@ def main():
     log.info("%s: requests=%d estimated $%.5f passages=%d failed=%s stopped_by=%r", mode, state["requests"],
              state["estimated_usd"], len(state["passages"]), state["failed"], state["stopped_by"])
     if mode == "full":
-        graph = merge_extractions(state["passages"])
-        meta = {"collection_sha256": collection_sha, "model": MODEL, "prompt_sha256": state["meta"]["prompt_sha256"],
-                "prompt_version": PROMPT_VERSION, "n_passages_extracted": len(state["passages"]),
-                "n_passages_failed": sorted(state["failed"]), "dropped_self_loops": graph["dropped_self_loops"],
-                "built_at": time.strftime("%Y-%m-%dT%H:%M:%S"), "requests": state["requests"],
-                "estimated_usd": state["estimated_usd"]}
-        (ROOT / "index").mkdir(exist_ok=True)
-        save_graph(ROOT / "index/graph.json", graph, meta)
-        log.info("graph saved: %d nodes, %d edges", len(graph["nodes"]), len(graph["edges"]))
+        merge_and_save(state, collection_sha)
     return 0
 
 

@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from ragsource.graph import GraphMismatch, load_graph, merge_extractions, plan_batches, save_graph
+from ragsource.graph import (GraphMismatch, apply_exclusions, load_graph, merge_extractions, plan_batches,
+                             save_graph)
 
 
 def ent(name, kind="protein", aliases=(), quote="q"):
@@ -77,10 +78,32 @@ class MergeTests(unittest.TestCase):
     def test_output_is_deterministic(self):
         self.assertEqual(merge_extractions(EXTRACTIONS), merge_extractions(dict(reversed(list(EXTRACTIONS.items())))))
 
+    def test_aliases_that_differ_only_in_case_have_a_fixed_order(self):
+        # Found by the persistence check: sorting by casefold alone left ties in set-iteration order.
+        graph = merge_extractions({"D01-P1": {"entities": [ent("cyclin-dependent kinases", aliases=["cdk", "Cdk", "CDK"])],
+                                              "relations": []}})
+        self.assertEqual(graph["nodes"][0]["aliases"], ["CDK", "Cdk", "cdk"])
+
     def test_self_loops_are_dropped_and_counted(self):
         graph = merge_extractions({"A-P1": {"entities": [ent("X", aliases=["Y"]), ent("Y")],
                                             "relations": [rel("X", "is", "Y")]}})
         self.assertEqual((graph["edges"], graph["dropped_self_loops"]), ([], 1))
+
+
+class ExclusionTests(unittest.TestCase):
+    DATA = {"D07-P9": {"entities": [ent("Plk1"), ent("MCC", "complex")],
+                       "relations": [rel("Plk1", "requires", "MCC"), rel("MCC", "requires", "Plk1")]}}
+
+    def test_excluded_relation_is_dropped_and_others_kept(self):
+        filtered, unmatched = apply_exclusions(
+            self.DATA, [{"passage_id": "D07-P9", "source": "plk1", "relation": "Requires", "target": "MCC", "reason": "x"}])
+        self.assertEqual([(r["source"], r["target"]) for r in filtered["D07-P9"]["relations"]], [("MCC", "Plk1")])
+        self.assertEqual(unmatched, [])
+        self.assertEqual(len(self.DATA["D07-P9"]["relations"]), 2)  # the input is not modified
+
+    def test_exclusion_that_matches_nothing_is_reported(self):
+        _, unmatched = apply_exclusions(self.DATA, [{"passage_id": "D07-P9", "source": "A", "relation": "b", "target": "C"}])
+        self.assertEqual(len(unmatched), 1)
 
 
 class PersistenceTests(unittest.TestCase):

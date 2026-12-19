@@ -93,7 +93,7 @@ def merge_extractions(extractions):
         for i in members:
             forms.update(records[i][1].get("aliases", []))
         node = {"id": f"N{len(nodes) + 1:04d}", "name": name, "type": kind,
-                "aliases": sorted(forms - {name}, key=str.casefold),
+                "aliases": sorted(forms - {name}, key=lambda f: (f.casefold(), f)),
                 "mentions": sorted({(records[i][0], records[i][1]["quote"]) for i in members})}
         node["mentions"] = [{"passage_id": p, "quote": q} for p, q in node["mentions"]]
         nodes.append(node)
@@ -119,6 +119,27 @@ def merge_extractions(extractions):
         edge["passage_ids"] = sorted({e["passage_id"] for e in edge["evidence"]})
     return {"nodes": nodes, "edges": edge_list, "dropped_self_loops": dropped_self_loops,
             "skipped_alias_merges": skipped_alias_merges}
+
+
+def apply_exclusions(extractions, exclusions):
+    """Drop reviewed relations from ``extractions`` without touching the saved evidence.
+
+    ``exclusions``: dicts with passage_id, source, relation, target (and a reason). Matching ignores
+    case and spacing. Returns ``(filtered extractions, unmatched exclusions)``; an unmatched entry
+    means the review no longer fits the evidence and must be looked at.
+    """
+    wanted = {(e["passage_id"], _key(e["source"]), e["relation"].casefold(), _key(e["target"])): e for e in exclusions}
+    used, filtered = set(), {}
+    for pid, graph in extractions.items():
+        kept = []
+        for relation in graph["relations"]:
+            key = (pid, _key(relation["source"]), relation["relation"].casefold(), _key(relation["target"]))
+            if key in wanted:
+                used.add(key)
+            else:
+                kept.append(relation)
+        filtered[pid] = {**graph, "relations": kept}
+    return filtered, [e for k, e in wanted.items() if k not in used]
 
 
 def prompt_sha256(instructions):
