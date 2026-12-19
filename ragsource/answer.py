@@ -89,16 +89,21 @@ def _verdict(parsed, result):
 
 
 def answer_question(question, retrieve, llm, count_tokens, tokenizer_label, evidence_limit=EVIDENCE_LIMIT,
-                    max_format_retries=1):
+                    max_format_retries=1, progress=None):
     """Run the whole pipeline once. The model's text is never used as citation text."""
     started = time.perf_counter()
-    evidence = build_evidence(retrieve(question), count_tokens, evidence_limit)
+    say = progress or (lambda message: None)
+    say("retrieving passages")
+    ranked = retrieve(question)
+    evidence = build_evidence(ranked, count_tokens, evidence_limit)
+    say(f"evidence: {len(evidence.items)} passages, {evidence.tokens}/{evidence.limit} tokens")
     log.info("evidence: %d passages, %d/%d tokens (%s), skipped=%d", len(evidence.items), evidence.tokens,
              evidence.limit, tokenizer_label, len(evidence.skipped_ids))
     messages = build_messages(question, evidence.text)
     calls = prompt_tokens = completion_tokens = 0
     parsed, error, response = None, "", None
     for _ in range(max_format_retries + 1):
+        say("asking the model")
         response = llm.complete(messages)
         calls += response.attempts
         prompt_tokens += response.prompt_tokens
@@ -118,6 +123,7 @@ def answer_question(question, retrieve, llm, count_tokens, tokenizer_label, evid
     if parsed is None:
         return AnswerResult(status="failed", answer="", citations=[], unknown_ids=[], verified=False,
                             note=f"UNVERIFIED: no valid JSON from the model ({error})", **common)
+    say("checking citations")
     resolved = resolve_citations(parsed.cited_ids, evidence.items)
     verified, note = _verdict(parsed, resolved)
     return AnswerResult(status=parsed.status, answer=parsed.answer, citations=resolved.citations,
