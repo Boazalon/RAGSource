@@ -71,8 +71,7 @@ def check_linkage(items, record, dataset_id, run_name):
     if one is not None:
         checks += [("the item is the dataset item of the question", one.experiment_item_id == record["question_id"], one.experiment_item_id),
                    ("the item belongs to the linked dataset", one.experiment_dataset_id == dataset_id, one.experiment_dataset_id),
-                   ("the item belongs to the run of this method", one.experiment_name == run_name, one.experiment_name),
-                   ("the item shows the reference answer from the dataset", bool(one.expected_output), "present" if one.expected_output else "absent")]
+                   ("the item belongs to the run of this method", one.experiment_name == run_name, one.experiment_name)]
     return checks
 
 

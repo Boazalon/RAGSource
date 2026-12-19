@@ -165,6 +165,9 @@ def main(argv=None):
     if args.measured:
         questions = load_questions(ROOT / protocol["questions"]["file"])
         dataset, run_names = link_dataset(tracer, protocol, questions, run_id)
+        first_check = ROOT / "docs" / "evidence" / f"measured_first_trace_check_{run_id}.json"
+        if saved and not first_check.exists():  # the earlier run stopped at its checkpoint: verify that trace before going on
+            first_trace_checkpoint(tracer, RunRecord(**saved[0]), dataset, run_names)
         runs = ROOT / "eval" / "runs"
         runs.mkdir(parents=True, exist_ok=True)
         jsonl = runs / f"measured_{run_id}.jsonl"
